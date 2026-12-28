@@ -1,0 +1,2948 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>С Новым годом! — Наши моменты 2026</title>
+  <meta name="description" content="Тёплый архив наших воспоминаний по месяцам 2026 года." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Great Vibes, Cormorant Garamond, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Генератор QR-кода -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7F4EE',
+            card: '#FCFBF8',
+            ink: '#2E2A26',
+            gold: '#B7A27A',
+            'gold-light': '#C4B08A',
+            taupe: '#7A7268',
+            line: '#E6DED0',
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', '"Cormorant Garamond"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --paper: #F7F4EE;
+      --card: #FCFBF8;
+      --ink: #2E2A26;
+      --gold: #B7A27A;
+      --gold-light: #C4B08A;
+      --taupe: #7A7268;
+      --line: #E6DED0;
+    }
+
+    html, body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Тончайшая SVG-текстура зерна хлопковой бумаги */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.075'/%3E%3C/svg%3E");
+    }
+
+    /* Скрытие полосы прокрутки */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Деликатный скроллбар для админ-панели */
+    .thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(183, 162, 122, 0.35); border-radius: 999px; }
+
+    /* Появление секций при скролле */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Карточка воспоминания */
+    .memory-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 26px -18px rgba(46, 42, 38, 0.14), 0 2px 6px -4px rgba(183, 162, 122, 0.1);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.3s ease;
+    }
+    .memory-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(183, 162, 122, 0.65);
+      box-shadow: 0 18px 34px -22px rgba(46, 42, 38, 0.2), 0 4px 12px -6px rgba(183, 162, 122, 0.16);
+    }
+    .memory-card img, .memory-card video {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .memory-card:hover img, .memory-card:hover video {
+      transform: scale(1.03);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+    .twinkle { animation: twinkle 4.2s ease-in-out infinite; }
+    .twinkle-delay { animation-delay: 1.7s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-anim { animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Декоративная рамка QR-кода как на бумажной открытке */
+    .qr-ornament-frame {
+      position: relative;
+      border: 1px solid #D9CEBA;
+      background: #FCFBF8;
+      padding: 14px;
+      border-radius: 6px;
+    }
+    .qr-ornament-frame::before {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(183, 162, 122, 0.32);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    /* Тосты */
+    #toastWrap {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      max-width: calc(100vw - 32px);
+    }
+    .toast-item {
+      background: rgba(46, 42, 38, 0.95);
+      color: #FCFBF8;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      line-height: 1.4;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(196, 176, 138, 0.3);
+      box-shadow: 0 12px 28px rgba(46, 42, 38, 0.22);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      animation: fadeUp 0.22s ease forwards;
+    }
+    .toast-item.is-error {
+      background: rgba(122, 46, 38, 0.95);
+      border-color: rgba(255, 200, 190, 0.3);
+    }
+    .toast-item.is-success {
+      background: rgba(46, 42, 38, 0.96);
+      border-color: rgba(183, 162, 122, 0.65);
+    }
+
+    /* Надёжные полупрозрачные фоны (не зависят от шкалы прозрачности Tailwind) */
+    #stickyNav {
+      background-color: rgba(247, 244, 238, 0.92);
+    }
+    #lightbox {
+      background-color: rgba(28, 26, 23, 0.92);
+    }
+  </style>
+</head>
+<body class="relative min-h-screen selection:bg-gold-light/30 selection:text-ink">
+
+  <!-- Тонкая текстура зерна хлопковой бумаги -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Основная страница -->
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- 1. ШАПКА ОТКРЫТКИ -->
+    <header class="pt-14 pb-10 sm:pt-20 sm:pb-12 px-6 text-center max-w-[1080px] mx-auto w-full">
+      <!-- Минималистичная векторная иллюстрация: полумесяц + еловая веточка + звёзды -->
+      <div class="mb-5 reveal is-visible" aria-hidden="true">
+        <svg class="w-32 h-32 sm:w-36 sm:h-36 mx-auto text-gold" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Полумесяц -->
+          <path d="M108 32C82 32 61 53 61 79C61 105 82 126 108 126C116.5 126 124.5 123.7 131.4 119.7C119.6 129.6 104.2 134.8 87.8 132.4C64.2 128.9 46.2 108.6 46.2 84C46.2 57.1 68 35.2 94.9 35.2C99.5 35.2 103.9 35.8 108 37" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+          <!-- Четырёхлучевая звезда -->
+          <g class="twinkle" style="transform-origin: 118px 66px;">
+            <path d="M118 45V87M97 66H139" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/>
+            <path d="M108 56L128 76M128 56L108 76" stroke="currentColor" stroke-width="0.72" stroke-linecap="round" opacity="0.7"/>
+            <circle cx="118" cy="66" r="2.2" fill="currentColor" opacity="0.8"/>
+          </g>
+          <!-- Маленькие звёздочки-точки -->
+          <circle cx="52" cy="52" r="1.35" fill="currentColor" opacity="0.65"/>
+          <circle cx="143" cy="56" r="1.15" fill="currentColor" opacity="0.55"/>
+          <circle cx="38" cy="95" r="1.2" fill="currentColor" opacity="0.55"/>
+          <circle cx="131" cy="112" r="1.25" fill="currentColor" opacity="0.6"/>
+          <!-- Еловая веточка -->
+          <path d="M40 135C56 124 72 110 89 88" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+          <path d="M52 126L46 116M52 126L61 128" stroke="currentColor" stroke-width="0.88" stroke-linecap="round"/>
+          <path d="M59 120L52 109M59 120L69 122" stroke="currentColor" stroke-width="0.88" stroke-linecap="round"/>
+          <path d="M66 113L59 102M66 113L77 115" stroke="currentColor" stroke-width="0.88" stroke-linecap="round"/>
+          <path d="M73 106L66 94M73 106L84 108" stroke="currentColor" stroke-width="0.88" stroke-linecap="round"/>
+          <path d="M80 98L74 87M80 98L91 100" stroke="currentColor" stroke-width="0.88" stroke-linecap="round"/>
+          <path d="M86 91L82 82M86 91L95 92" stroke="currentColor" stroke-width="0.82" stroke-linecap="round"/>
+          <path d="M54 124C44 106 39 87 38 69" stroke="currentColor" stroke-width="1.0" stroke-linecap="round" opacity="0.86"/>
+          <path d="M49 114L41 107M49 114L53 105" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" opacity="0.86"/>
+          <path d="M45 104L37 97M45 104L50 95" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" opacity="0.86"/>
+          <path d="M42 93L34 87M42 93L47 84" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" opacity="0.86"/>
+          <path d="M40 82L33 77M40 82L45 74" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" opacity="0.86"/>
+        </svg>
+      </div>
+
+      <!-- Каллиграфический заголовок -->
+      <div class="relative inline-flex items-center justify-center reveal is-visible">
+        <h1 id="publicTitle" class="font-script text-[3.3rem] sm:text-[4.6rem] md:text-[5.2rem] leading-[1.12] text-ink tracking-wide">
+          С Новым годом!
+        </h1>
+        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-gold ml-1 -mt-6 twinkle twinkle-delay flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+          <path d="M12 2L13.6 9.4L21 11L13.6 12.6L12 20L10.4 12.6L3 11L10.4 9.4L12 2Z" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- Два абзаца тёплого текста -->
+      <div class="mt-6 max-w-xl mx-auto space-y-4 text-[1.18rem] sm:text-[1.35rem] leading-[1.62] text-ink/90 reveal is-visible">
+        <p id="publicPara1">Пусть этот год будет наполнен теплом, уютом и самыми радостными моментами.</p>
+        <p id="publicPara2">Спасибо за то, что была частью уходящего года. Пусть впереди ждёт много улыбок, вдохновения и счастливых дней!</p>
+      </div>
+
+      <!-- Тонкий разделитель с сердечком -->
+      <div class="flex items-center justify-center gap-4 my-9 max-w-[320px] mx-auto reveal is-visible" aria-hidden="true">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent to-gold-light/80"></div>
+        <svg class="w-3.5 h-3.5 text-gold flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <div class="h-px flex-1 bg-gradient-to-l from-transparent to-gold-light/80"></div>
+      </div>
+
+      <!-- Заголовок секции моментов -->
+      <h2 id="publicSectionHeading" class="font-serif text-[1.7rem] sm:text-[2.1rem] font-normal text-ink tracking-wide reveal is-visible">
+        Наши моменты по месяцам
+      </h2>
+    </header>
+
+    <!-- 2. ЛИПКАЯ МИНИМАЛИСТИЧНАЯ НАВИГАЦИЯ ПО МЕСЯЦАМ -->
+    <nav id="stickyNav" class="sticky top-0 z-30 bg-paper/90 backdrop-blur-md border-y border-line/80">
+      <div class="max-w-[1080px] mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+        <div id="monthNavBar" class="flex items-center gap-1 overflow-x-auto no-scrollbar w-full" role="tablist" aria-label="Фильтр по месяцам">
+          <!-- Генерируется JS -->
+        </div>
+      </div>
+    </nav>
+
+    <!-- 3. ЛЕНТА ВОСПОМИНАНИЙ ПО МЕСЯЦАМ -->
+    <main id="publicMain" class="flex-1 max-w-[1080px] mx-auto w-full px-4 sm:px-6 py-10 sm:py-14">
+      <div id="monthsList" class="space-y-14 sm:space-y-20">
+        <!-- Генерируется JS -->
+      </div>
+
+      <div id="publicEmpty" class="hidden text-center py-20">
+        <p class="font-script text-4xl text-gold mb-2">Пока пусто</p>
+        <p class="font-serif italic text-lg text-taupe">Здесь пока нет добавленных моментов.</p>
+      </div>
+    </main>
+
+    <!-- 4. QR-БЛОК И ФУТЕР -->
+    <footer class="mt-auto px-6 pt-6 pb-12 text-center max-w-[1080px] mx-auto w-full">
+      <!-- Блок с QR-кодом (скрывается настройкой в админке) -->
+      <div id="publicQrBlock" class="mb-12 flex flex-col items-center">
+        <div class="qr-ornament-frame shadow-[0_8px_24px_-16px_rgba(46,42,38,0.2)]">
+          <div id="publicQrCanvas" class="w-[144px] h-[144px] flex items-center justify-center bg-card"></div>
+        </div>
+        <p id="publicQrCaption" class="mt-4 font-serif italic text-lg sm:text-xl text-ink/85">
+          Отсканируй, чтобы посмотреть фото и видео
+        </p>
+      </div>
+
+      <!-- Подпись и год -->
+      <div class="flex items-center justify-center gap-2 text-xl sm:text-2xl text-ink">
+        <span id="publicFooterSign">С теплом</span>
+        <span aria-hidden="true">🤍</span>
+      </div>
+      <div class="mt-1 flex items-center justify-center gap-2 font-serif text-lg text-taupe tracking-widest">
+        <span class="text-gold text-xs" aria-hidden="true">✦</span>
+        <span id="publicFooterYear">2026</span>
+        <span class="text-gold text-xs" aria-hidden="true">✦</span>
+      </div>
+
+      <!-- Почти незаметная ссылка входа в админ-панель -->
+      <div class="mt-10 flex items-center justify-center">
+        <button
+          id="openAdminBtn"
+          type="button"
+          class="inline-flex items-center gap-2 font-sans text-[11px] text-taupe/65 hover:text-gold transition-colors py-1.5 px-3 rounded-full border border-transparent hover:border-line bg-transparent hover:bg-card/80"
+          title="Вход для владельца"
+        >
+          <span id="openAdminAvatarWrap" class="hidden w-5 h-5 rounded-full overflow-hidden border border-gold/50 flex-shrink-0">
+            <img id="openAdminAvatar" src="" alt="" class="w-full h-full object-cover" />
+          </span>
+          <svg id="openAdminLockSvg" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="4" y="11" width="16" height="10" rx="2"/>
+            <path d="M8 11V7a4 4 0 018 0v4" stroke-linecap="round"/>
+          </svg>
+          <span id="openAdminLabel">Войти</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 5. LIGHTBOX (полноэкранный просмотр фото и видео) -->
+  <div id="lightbox" class="fixed inset-0 z-[80] hidden items-center justify-center bg-[#1C1A17]/90 backdrop-blur-md p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Просмотр воспоминания">
+    <!-- Кнопка закрытия -->
+    <button id="lbClose" type="button" class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-card flex items-center justify-center transition-colors" aria-label="Закрыть">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <!-- Стрелки навигации (десктоп) -->
+    <button id="lbPrev" type="button" class="hidden sm:flex absolute left-4 md:left-7 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-card items-center justify-center transition-colors" aria-label="Предыдущий момент">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button id="lbNext" type="button" class="hidden sm:flex absolute right-4 md:right-7 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-card items-center justify-center transition-colors" aria-label="Следующий момент">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <!-- Контент лайтбокса -->
+    <div class="w-full max-w-4xl flex flex-col max-h-[92vh] modal-anim">
+      <div id="lbMediaWrap" class="w-full rounded-2xl overflow-hidden bg-black/40 border border-white/10 flex items-center justify-center min-h-[220px]"></div>
+
+      <div class="mt-4 flex items-start justify-between gap-4 text-card">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.14em] text-gold-light">
+            <span id="lbMonth"></span>
+            <span aria-hidden="true">·</span>
+            <span id="lbDate" class="text-card/75"></span>
+          </div>
+          <p id="lbCaption" class="mt-1 font-serif text-xl sm:text-2xl leading-snug text-card/95 break-words"></p>
+        </div>
+
+        <button id="lbFavBtn" type="button" class="flex-shrink-0 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 flex items-center justify-center transition-colors" aria-label="Любимый момент" title="Любимый момент">
+          <svg id="lbFavSvg" class="w-5 h-5 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex sm:hidden items-center justify-center gap-5 mt-4 text-card/85">
+        <button id="lbPrevMob" type="button" class="px-4 py-1.5 rounded-full bg-white/10 font-sans text-[11px]">← Назад</button>
+        <span id="lbCounter" class="font-sans text-[11px] text-gold-light">1 / 1</span>
+        <button id="lbNextMob" type="button" class="px-4 py-1.5 rounded-full bg-white/10 font-sans text-[11px]">Далее →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ (вместо confirm/alert) -->
+  <div id="confirmModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#1C1A17]/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="bg-card border border-line rounded-2xl w-full max-w-sm p-6 shadow-2xl modal-anim font-sans">
+      <h3 id="confirmTitle" class="text-base font-semibold text-ink">Подтвердите действие</h3>
+      <p id="confirmText" class="text-sm text-taupe mt-2 leading-relaxed"></p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-lg border border-line text-xs font-medium text-taupe hover:text-ink transition-colors">Отмена</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-lg bg-ink text-card text-xs font-medium hover:bg-ink/90 transition-colors">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. МОДАЛЬНОЕ ОКНО ДОБАВЛЕНИЯ ПО ССЫЛКЕ (в админке) -->
+  <div id="addUrlModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-[#1C1A17]/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="bg-card border border-line rounded-2xl w-full max-w-md p-6 shadow-2xl modal-anim font-sans space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold text-ink">Добавить фото или видео по ссылке</h3>
+        <button id="closeUrlModalBtn" type="button" class="text-taupe hover:text-ink p-1" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-taupe mb-1">Ссылка (фото, .mp4 или YouTube / Shorts)</label>
+          <input id="urlModalInput" type="url" placeholder="https://youtube.com/watch?v=... или https://..." class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:outline-none focus:border-gold" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-taupe mb-1">Тип</label>
+            <select id="urlModalType" class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:outline-none focus:border-gold">
+              <option value="auto">Автоопределение</option>
+              <option value="photo">Фото</option>
+              <option value="video">Видео</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-taupe mb-1">Длительность</label>
+            <input id="urlModalDuration" type="text" placeholder="0:24" class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-taupe mb-1">Дата (например: 14 февраля)</label>
+          <input id="urlModalDate" type="text" placeholder="14 февраля" class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-taupe mb-1">Подпись</label>
+          <input id="urlModalCaption" type="text" placeholder="Тёплый момент..." class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:outline-none focus:border-gold" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelUrlModalBtn" type="button" class="px-4 py-2 rounded-lg border border-line text-xs font-medium text-taupe hover:text-ink">Отмена</button>
+        <button id="saveUrlModalBtn" type="button" class="px-4 py-2 rounded-lg bg-ink text-card text-xs font-medium hover:bg-ink/90">Добавить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7b. МОДАЛЬНОЕ ОКНО ЗАМЕНЫ АККАУНТА GITHUB (вместо prompt) -->
+  <div id="replaceAccountModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-[#1C1A17]/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="bg-card border border-line rounded-2xl w-full max-w-sm p-6 shadow-2xl modal-anim font-sans space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold text-ink">Заменить аккаунт GitHub</h3>
+        <button id="closeReplaceAccBtn" type="button" class="text-taupe hover:text-ink p-1" aria-label="Закрыть">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-taupe mb-1">Новый username, @username или ссылка</label>
+        <input id="replaceAccInput" type="text" placeholder="@new_username" class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:outline-none focus:border-gold" />
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="cancelReplaceAccBtn" type="button" class="px-4 py-2 rounded-lg border border-line text-xs font-medium text-taupe hover:text-ink">Отмена</button>
+        <button id="saveReplaceAccBtn" type="button" class="px-4 py-2 rounded-lg bg-ink text-card text-xs font-medium hover:bg-ink/90">Найти и заменить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. ПОЛНОЭКРАННАЯ АДМИН-ПАНЕЛЬ -->
+  <div id="adminOverlay" class="fixed inset-0 z-[70] hidden flex-col bg-paper font-sans text-ink" role="dialog" aria-modal="true" aria-label="Админ-панель">
+
+    <!-- Верхняя шапка админки -->
+    <div class="bg-card border-b border-line px-4 sm:px-6 py-3 flex items-center justify-between gap-3 flex-shrink-0">
+      <div class="min-w-0 flex items-center gap-3">
+        <span class="font-script text-2xl sm:text-3xl text-ink leading-none pt-1">Архив</span>
+        <span id="adminStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-paper border border-line text-taupe truncate">
+          <span class="w-1.5 h-1.5 rounded-full bg-taupe/60"></span>
+          <span>Гостевой режим</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <button id="adminLogoutBtn" type="button" class="hidden px-3 py-1.5 rounded-lg border border-line text-xs font-medium text-taupe hover:text-red-700 hover:border-red-200 transition-colors">
+          Выйти
+        </button>
+        <button id="closeAdminBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-ink text-card text-xs font-medium hover:bg-ink/90 transition-colors">
+          К открытке
+        </button>
+      </div>
+    </div>
+
+    <!-- ЭКРАН ОТКАЗА В ДОСТУПЕ (если GitHub-аккаунт не в списке разрешённых) -->
+    <div id="adminDeniedView" class="hidden flex-1 overflow-y-auto thin-scroll flex items-center justify-center p-4 sm:p-6">
+      <div class="w-full max-w-md bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm text-center space-y-5 modal-anim">
+        <div class="w-16 h-16 mx-auto rounded-full overflow-hidden border-2 border-red-200 bg-paper flex items-center justify-center">
+          <img id="deniedAvatar" src="" alt="" class="w-full h-full object-cover hidden" />
+          <svg id="deniedFallbackSvg" class="w-7 h-7 text-red-700/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="space-y-1.5">
+          <p class="font-sans text-[10px] uppercase tracking-[0.18em] text-red-700 font-semibold">Доступ закрыт</p>
+          <h2 class="font-serif text-3xl text-ink">Нет прав на редактирование</h2>
+          <p class="text-xs text-taupe leading-relaxed pt-1">
+            Аккаунт <strong id="deniedLoginText" class="text-ink">@user</strong>
+            <span id="deniedIdText" class="text-taupe/80"></span>
+            не входит в список разрешённых для редактирования этой открытки.
+          </p>
+        </div>
+        <div class="bg-paper border border-line rounded-xl p-3 text-[11px] text-taupe leading-relaxed text-left">
+          Если браузер автоматически подставил прошлую сессию GitHub, сначала выйдите из него на
+          <a href="https://github.com/logout" target="_blank" rel="noopener noreferrer" class="underline text-ink hover:text-gold">github.com/logout</a>,
+          а затем нажмите «Войти под другим аккаунтом».
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <button id="deniedSwitchBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-[#24292F] text-white text-xs font-medium hover:bg-[#1b1f24] transition-colors">
+            Войти под другим аккаунтом
+          </button>
+          <button id="deniedCloseBtn" type="button" class="py-2.5 px-4 rounded-xl border border-line text-xs font-medium text-taupe hover:text-ink transition-colors">
+            Вернуться к открытке
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЭКРАН ВХОДА (если не авторизован) -->
+    <div id="adminAuthView" class="flex-1 overflow-y-auto thin-scroll flex items-center justify-center p-4 sm:p-6">
+      <div class="w-full max-w-md bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-5">
+        <div class="text-center">
+          <h2 class="font-serif text-3xl text-ink">Вход владельца</h2>
+          <p class="text-xs text-taupe mt-1">Авторизация нужна, чтобы только разрешённые аккаунты GitHub могли менять фото и тексты.</p>
+        </div>
+
+        <!-- Переключатель способа входа -->
+        <div class="grid grid-cols-2 gap-1 bg-paper p-1 rounded-xl border border-line text-xs font-medium">
+          <button type="button" id="authModeOAuthBtn" class="py-2 rounded-lg transition-colors bg-card text-ink shadow-sm">Через GitHub</button>
+          <button type="button" id="authModePatBtn" class="py-2 rounded-lg transition-colors text-taupe hover:text-ink">По токену (PAT)</button>
+        </div>
+
+        <!-- 1. ГЛАВНЫЙ СПОСОБ: OAuth-вход через GitHub (Firebase Auth GithubAuthProvider) -->
+        <div id="oauthLoginWrap" class="space-y-4">
+          <button
+            type="button"
+            id="ghOAuthBtn"
+            class="w-full py-3 px-4 rounded-xl bg-[#24292F] hover:bg-[#1B1F24] text-white text-sm font-medium flex items-center justify-center gap-2.5 shadow-sm transition-colors"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span id="ghOAuthBtnLabel">Войти через GitHub</span>
+          </button>
+
+          <label class="flex items-start gap-2 text-xs text-taupe cursor-pointer select-none">
+            <input id="oauthRepoScopeCheck" type="checkbox" checked class="mt-0.5 rounded border-line accent-[#2E2A26]" />
+            <span>Запросить право записи в репозиторий GitHub (scope <code>repo</code>)</span>
+          </label>
+
+          <div id="oauthRedirectHint" class="hidden bg-paper border border-line rounded-xl p-3 space-y-2 text-xs text-taupe">
+            <p>Всплывающее окно было заблокировано браузером.</p>
+            <button type="button" id="ghOAuthRedirectBtn" class="w-full py-2 rounded-lg border border-gold text-ink font-medium hover:bg-card transition-colors">
+              Войти через перенаправление
+            </button>
+          </div>
+
+          <p class="text-[11px] text-taupe text-center leading-relaxed">
+            Нужно войти в другой аккаунт?
+            <a href="https://github.com/logout" target="_blank" rel="noopener noreferrer" class="underline text-ink hover:text-gold">Выйти на github.com</a>
+          </p>
+
+          <p id="oauthLoginError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg p-2.5 leading-relaxed"></p>
+
+          <!-- Встроенная быстрая настройка Firebase Auth, если ещё не задан config -->
+          <div id="fbSetupBox" class="hidden bg-paper border border-gold/40 rounded-xl p-4 space-y-3 text-xs">
+            <p class="font-semibold text-ink">Быстрая настройка входа через GitHub (1 раз)</p>
+            <ol class="list-decimal list-inside space-y-1 text-[11px] text-taupe leading-relaxed">
+              <li>Создайте OAuth App в GitHub и скопируйте <strong>Client ID</strong> и <strong>Client Secret</strong>.</li>
+              <li>Вставьте их в Firebase Console → <strong>Authentication → Sign-in method → GitHub</strong>.</li>
+              <li>Добавьте домен сайта в <strong>Authorized domains</strong> и вставьте <code>firebaseConfig</code> ниже.</li>
+            </ol>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2 bg-card border border-line rounded-lg px-2.5 py-1.5">
+                <div class="min-w-0">
+                  <span class="block text-[10px] text-taupe">Authorized domain</span>
+                  <code id="setupDomainText" class="text-[11px] text-ink truncate block"></code>
+                </div>
+                <button type="button" id="copySetupDomainBtn" class="px-2 py-1 rounded border border-line text-[10px] text-ink hover:border-gold flex-shrink-0">Скопировать</button>
+              </div>
+              <div class="flex items-center justify-between gap-2 bg-card border border-line rounded-lg px-2.5 py-1.5">
+                <div class="min-w-0">
+                  <span class="block text-[10px] text-taupe">Callback URL (для GitHub OAuth App)</span>
+                  <code id="setupCallbackText" class="text-[11px] text-ink truncate block">https://&lt;authDomain&gt;/__/auth/handler</code>
+                </div>
+                <button type="button" id="copySetupCallbackBtn" class="px-2 py-1 rounded border border-line text-[10px] text-ink hover:border-gold flex-shrink-0">Скопировать</button>
+              </div>
+            </div>
+            <textarea id="fbManualConfigInput" rows="4" placeholder='{"apiKey":"...","authDomain":"project.firebaseapp.com","projectId":"..."}' class="w-full rounded-lg border border-line bg-card px-2.5 py-2 text-[11px] font-mono focus:outline-none focus:border-gold"></textarea>
+            <button type="button" id="fbApplyConfigBtn" class="w-full py-2 rounded-lg bg-ink text-card text-xs font-medium hover:bg-ink/90 transition-colors">
+              Сохранить и подключить Firebase
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. РЕЗЕРВНЫЙ СПОСОБ: вход по GitHub Fine-grained PAT -->
+        <form id="ghLoginForm" class="hidden space-y-3.5">
+          <div>
+            <label class="block text-xs font-medium text-taupe mb-1">Репозиторий (owner/repo)</label>
+            <input id="ghRepoInput" type="text" required placeholder="username/newyear-card" class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-taupe mb-1">Ветка</label>
+            <input id="ghBranchInput" type="text" value="main" required class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-taupe mb-1">GitHub Fine-grained Token (PAT)</label>
+            <input id="ghTokenInput" type="password" required placeholder="github_pat_..." class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold" />
+            <p class="text-[11px] text-taupe mt-1">Токен не сохраняется в коде сайта и не попадает в <code>data.json</code>.</p>
+          </div>
+          <label class="flex items-center gap-2 text-xs text-taupe cursor-pointer select-none">
+            <input id="ghRememberCheck" type="checkbox" class="rounded border-line accent-[#2E2A26]" />
+            <span>Запомнить токен в этом браузере</span>
+          </label>
+          <button type="submit" id="ghLoginSubmit" class="w-full py-2.5 rounded-lg bg-ink text-card text-xs font-medium hover:bg-ink/90 transition-colors">
+            Войти по токену GitHub
+          </button>
+          <p id="ghLoginError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg p-2.5"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- РАБОЧАЯ ОБЛАСТЬ АДМИН-ПАНЕЛИ (после авторизации) -->
+    <div id="adminWorkView" class="hidden flex-1 flex flex-col min-h-0">
+      <!-- Вкладки админки -->
+      <div class="bg-card border-b border-line px-4 sm:px-6 flex items-center gap-1 overflow-x-auto no-scrollbar flex-shrink-0">
+        <button type="button" data-atab="texts" class="admin-tab px-3.5 py-3 text-xs font-medium border-b-2 border-gold text-ink whitespace-nowrap">Тексты и стиль</button>
+        <button type="button" data-atab="media" class="admin-tab px-3.5 py-3 text-xs font-medium border-b-2 border-transparent text-taupe hover:text-ink whitespace-nowrap">Фото и видео</button>
+        <button type="button" data-atab="accounts" class="admin-tab px-3.5 py-3 text-xs font-medium border-b-2 border-transparent text-taupe hover:text-ink whitespace-nowrap">Аккаунты GitHub</button>
+        <button type="button" data-atab="qr" class="admin-tab px-3.5 py-3 text-xs font-medium border-b-2 border-transparent text-taupe hover:text-ink whitespace-nowrap">QR-код и экспорт</button>
+      </div>
+
+      <!-- Контент вкладок -->
+      <div class="flex-1 overflow-y-auto thin-scroll p-4 sm:p-6 pb-28">
+        <div class="max-w-4xl mx-auto space-y-5">
+
+          <!-- ВКЛАДКА 1: ТЕКСТЫ И СТИЛЬ -->
+          <section id="atab-texts" class="admin-panel space-y-5">
+            <div class="bg-card border border-line rounded-2xl p-4 sm:p-6 space-y-4">
+              <h3 class="text-sm font-semibold text-ink">Основные тексты открытки</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-taupe mb-1">Главный заголовок</label>
+                  <input id="inpHeroTitle" type="text" class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-taupe mb-1">Заголовок галереи</label>
+                  <input id="inpSectionHeading" type="text" class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-taupe mb-1">Первый абзац поздравления</label>
+                <textarea id="inpPara1" rows="2" class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-taupe mb-1">Второй абзац поздравления</label>
+                <textarea id="inpPara2" rows="2" class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold"></textarea>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="sm:col-span-1">
+                  <label class="block text-xs font-medium text-taupe mb-1">Подпись под QR-кодом</label>
+                  <input id="inpQrCaption" type="text" class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-taupe mb-1">Подпись в футере</label>
+                  <input id="inpFooterSign" type="text" class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-taupe mb-1">Год</label>
+                  <input id="inpFooterYear" type="text" class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold" />
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-5 pt-2 border-t border-line">
+                <label class="inline-flex items-center gap-2 text-xs text-ink cursor-pointer select-none">
+                  <input id="chkHideEmptyMonths" type="checkbox" class="rounded border-line accent-[#2E2A26]" />
+                  <span>Скрывать пустые месяцы</span>
+                </label>
+                <label class="inline-flex items-center gap-2 text-xs text-ink cursor-pointer select-none">
+                  <input id="chkShowQrBlock" type="checkbox" checked class="rounded border-line accent-[#2E2A26]" />
+                  <span>Показывать блок с QR-кодом внизу открытки</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="bg-card border border-line rounded-2xl p-4 sm:p-6 space-y-4">
+              <h3 class="text-sm font-semibold text-ink">Названия и описания месяцев</h3>
+              <div id="adminMonthsTextList" class="space-y-2.5"></div>
+            </div>
+          </section>
+
+          <!-- ВКЛАДКА 2: ФОТО И ВИДЕО -->
+          <section id="atab-media" class="admin-panel hidden space-y-5">
+            <!-- Выбор месяца -->
+            <div id="adminMonthPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+            <!-- Зона загрузки -->
+            <div id="dropZone" class="bg-card border-2 border-dashed border-line hover:border-gold/70 rounded-2xl p-5 sm:p-7 text-center transition-colors space-y-3">
+              <p class="font-serif text-2xl text-ink">Добавить воспоминание</p>
+              <p class="text-xs text-taupe max-w-md mx-auto">Перетащите фото или короткие видео сюда, выберите файлы с устройства или добавьте ссылку (включая YouTube / Shorts).</p>
+              <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                <label class="px-4 py-2 rounded-xl bg-ink text-card text-xs font-medium hover:bg-ink/90 transition-colors cursor-pointer">
+                  Выбрать файлы
+                  <input id="adminFileUpload" type="file" accept="image/*,video/*" multiple class="hidden" />
+                </label>
+                <button id="openAddUrlModalBtn" type="button" class="px-4 py-2 rounded-xl border border-gold text-xs font-medium text-ink hover:bg-paper transition-colors">
+                  Добавить по ссылке
+                </button>
+                <button id="clearDemoBtn" type="button" class="px-4 py-2 rounded-xl border border-line text-xs font-medium text-taupe hover:text-red-700 hover:border-red-200 transition-colors">
+                  Удалить демо-примеры
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-4 pt-1">
+                <label class="inline-flex items-center gap-2 text-[11px] text-taupe cursor-pointer select-none">
+                  <input id="chkCompressPhotos" type="checkbox" checked class="rounded border-line accent-[#2E2A26]" />
+                  <span>Сжимать фото перед загрузкой (быстрее открывается на телефоне)</span>
+                </label>
+              </div>
+              <p id="uploadProgressText" class="hidden text-xs font-medium text-gold"></p>
+            </div>
+
+            <!-- Список карточек выбранного месяца -->
+            <div id="adminMediaList" class="space-y-3"></div>
+          </section>
+
+          <!-- ВКЛАДКА 3: АККАУНТЫ GITHUB -->
+          <section id="atab-accounts" class="admin-panel hidden space-y-5">
+            <!-- Карточка текущего входа -->
+            <div class="bg-card border border-line rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-12 rounded-full overflow-hidden border border-gold/50 bg-paper flex-shrink-0 flex items-center justify-center">
+                  <img id="accCurrentAvatar" src="" alt="" class="w-full h-full object-cover hidden" />
+                  <span id="accCurrentFallback" class="font-serif text-lg text-gold">G</span>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span id="accCurrentLogin" class="text-sm font-semibold text-ink truncate">@user</span>
+                    <span id="accCurrentRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-gold/15 text-ink border border-gold/40">Владелец</span>
+                    <span id="accCurrentMethodBadge" class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-paper text-taupe border border-line">GitHub OAuth</span>
+                  </div>
+                  <p id="accCurrentMeta" class="text-[11px] text-taupe mt-0.5">ID: —</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 flex-shrink-0">
+                <button id="accSwitchAccountBtn" type="button" class="px-3.5 py-2 rounded-lg border border-gold text-xs font-medium text-ink hover:bg-paper transition-colors">
+                  Сменить аккаунт
+                </button>
+                <button id="accLogoutBtn" type="button" class="px-3.5 py-2 rounded-lg border border-red-200 text-xs font-medium text-red-700 hover:bg-red-50 transition-colors">
+                  Выйти
+                </button>
+              </div>
+            </div>
+
+            <!-- Управление списком разрешённых аккаунтов GitHub -->
+            <div class="bg-card border border-line rounded-2xl p-4 sm:p-6 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-semibold text-ink">Разрешённые аккаунты GitHub</h3>
+                  <p class="text-[11px] text-taupe mt-0.5">Проверка идёт по числовому GitHub ID (защита от смены никнейма) и по логину.</p>
+                </div>
+                <label class="inline-flex items-center gap-2 text-xs text-ink cursor-pointer select-none">
+                  <input id="chkEnforceAllowlist" type="checkbox" checked class="rounded border-line accent-[#2E2A26]" />
+                  <span>Строгий доступ по списку</span>
+                </label>
+              </div>
+
+              <!-- Форма добавления нового аккаунта -->
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="addGhUserInput" type="text" placeholder="@username или https://github.com/username" class="flex-1 rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold" />
+                <select id="addGhRoleSelect" class="rounded-lg border border-line bg-paper px-3 py-2 text-xs focus:outline-none focus:border-gold">
+                  <option value="editor">Редактор</option>
+                  <option value="owner">Владелец</option>
+                </select>
+                <button id="addGhUserBtn" type="button" class="px-4 py-2 rounded-lg bg-ink text-card text-xs font-medium hover:bg-ink/90 whitespace-nowrap">
+                  Найти и добавить
+                </button>
+              </div>
+
+              <!-- Список аккаунтов -->
+              <div id="allowedAccountsList" class="space-y-2.5"></div>
+
+              <div class="pt-2 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p class="text-[11px] text-taupe leading-relaxed">
+                  Чтобы второй человек мог сохранять файлы напрямую в GitHub Pages, его также нужно пригласить в Collaborators репозитория.
+                </p>
+                <a id="openCollaboratorsLink" href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-3.5 py-2 rounded-lg border border-line text-xs font-medium text-ink hover:border-gold whitespace-nowrap">
+                  Добавить коллаборатора →
+                </a>
+              </div>
+            </div>
+
+            <!-- Привязка репозитория GitHub Pages -->
+            <div class="bg-card border border-line rounded-2xl p-4 sm:p-6 space-y-4">
+              <h3 class="text-sm font-semibold text-ink">Привязка репозитория GitHub Pages</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="sm:col-span-1">
+                  <label class="block text-xs font-medium text-taupe mb-1">Репозиторий (owner/repo)</label>
+                  <input id="cfgRepoInput" type="text" placeholder="username/newyear-card" class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-taupe mb-1">Ветка</label>
+                  <input id="cfgBranchInput" type="text" value="main" class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-taupe mb-1">Папка для медиа</label>
+                  <input id="cfgMediaDirInput" type="text" value="media" class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold" />
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <button id="checkRepoBtn" type="button" class="px-4 py-2 rounded-lg border border-gold text-xs font-medium text-ink hover:bg-paper">Проверить репозиторий</button>
+                <span id="checkRepoResult" class="text-xs text-taupe"></span>
+              </div>
+            </div>
+
+            <!-- Сворачиваемый блок настройки Firebase OAuth и Firestore Rules -->
+            <details class="bg-card border border-line rounded-2xl p-4 sm:p-6 group">
+              <summary class="text-sm font-semibold text-ink cursor-pointer select-none flex items-center justify-between">
+                <span>Настройка входа через GitHub (Firebase OAuth) и правила безопасности</span>
+                <span class="text-taupe text-xs group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <div class="pt-4 space-y-4 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="bg-paper border border-line rounded-xl p-3 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <span class="block text-[10px] text-taupe">Authorized domain</span>
+                      <code id="accDomainText" class="text-[11px] text-ink truncate block"></code>
+                    </div>
+                    <button type="button" id="copyAccDomainBtn" class="px-2.5 py-1 rounded border border-line text-[10px] hover:border-gold">Копировать</button>
+                  </div>
+                  <div class="bg-paper border border-line rounded-xl p-3 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <span class="block text-[10px] text-taupe">Callback URL</span>
+                      <code id="accCallbackText" class="text-[11px] text-ink truncate block">https://&lt;authDomain&gt;/__/auth/handler</code>
+                    </div>
+                    <button type="button" id="copyAccCallbackBtn" class="px-2.5 py-1 rounded border border-line text-[10px] hover:border-gold">Копировать</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-taupe mb-1">Публичный firebaseConfig JSON (без client_secret и токенов)</label>
+                  <textarea id="accFbConfigInput" rows="3" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-[11px] font-mono focus:outline-none focus:border-gold"></textarea>
+                  <button type="button" id="accSaveFbConfigBtn" class="mt-2 px-4 py-1.5 rounded-lg bg-ink text-card text-xs font-medium hover:bg-ink/90">Сохранить firebaseConfig</button>
+                </div>
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-medium text-ink">Готовые Firestore Security Rules</span>
+                    <button type="button" id="copyFirestoreRulesBtn" class="px-3 py-1 rounded-lg border border-gold text-[11px] font-medium text-ink hover:bg-paper">Скопировать Rules</button>
+                  </div>
+                  <pre id="firestoreRulesPreview" class="bg-paper border border-line rounded-xl p-3 text-[10px] font-mono overflow-x-auto thin-scroll text-ink/90"></pre>
+                </div>
+                <p class="text-[11px] text-taupe leading-relaxed">
+                  <strong>Памятка по безопасности:</strong> на GitHub Pages запись защищает сам GitHub (владелец репозитория и приглашённые Collaborators), в Firestore — приведённые Security Rules. Секреты (<code>client_secret</code> и PAT-токены) никогда не сохраняются в коде сайта или в <code>data.json</code>.
+                </p>
+              </div>
+            </details>
+          </section>
+
+          <!-- ВКЛАДКА 4: QR-КОД И ЭКСПОРТ -->
+          <section id="atab-qr" class="admin-panel hidden space-y-5">
+            <div class="bg-card border border-line rounded-2xl p-4 sm:p-6 space-y-4">
+              <div>
+                <label class="block text-xs font-medium text-taupe mb-1">Ссылка на опубликованный сайт</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input id="adminQrUrl" type="url" class="flex-1 rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold" />
+                  <button id="adminQrGenBtn" type="button" class="px-4 py-2 rounded-lg bg-ink text-card text-xs font-medium hover:bg-ink/90">Обновить</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-taupe mb-1">Цвет QR-кода</label>
+                  <select id="adminQrDarkColor" class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold">
+                    <option value="#2E2A26">Графитово-чёрный (#2E2A26)</option>
+                    <option value="#8C734B">Золотисто-коричневый (#8C734B)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-taupe mb-1">Фон</label>
+                  <select id="adminQrLightColor" class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold">
+                    <option value="#FFFFFF">Чистый белый (#FFFFFF)</option>
+                    <option value="#F7F4EE">Кремовый (#F7F4EE)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center gap-6 pt-3 border-t border-line">
+                <div class="p-4 bg-white border border-line rounded-xl shadow-sm">
+                  <div id="adminQrPreview" class="w-[192px] h-[192px] flex items-center justify-center"></div>
+                </div>
+                <div class="space-y-3 text-center sm:text-left">
+                  <h4 class="font-serif text-2xl text-ink">QR-код для печати</h4>
+                  <p class="text-xs text-taupe leading-relaxed max-w-sm">
+                    Скачивается в высоком разрешении <strong>1024×1024 px</strong> с чистым отступом (quiet zone), чтобы легко сканировался с бумажной открытки любой камерой.
+                  </p>
+                  <button id="adminQrDownloadBtn" type="button" class="px-5 py-2.5 rounded-xl bg-ink text-card text-xs font-medium hover:bg-ink/90 transition-colors">
+                    Скачать QR в PNG (для печати)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-card border border-line rounded-2xl p-4 sm:p-6 space-y-3">
+              <h3 class="text-sm font-semibold text-ink">Экспорт и резервная копия</h3>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button id="exportDataBtn" type="button" class="px-4 py-2 rounded-lg border border-gold text-xs font-medium text-ink hover:bg-paper">Скачать data.json</button>
+                <label class="px-4 py-2 rounded-lg border border-line text-xs font-medium text-taupe hover:text-ink cursor-pointer">
+                  Импортировать data.json
+                  <input id="importDataInput" type="file" accept="application/json" class="hidden" />
+                </label>
+                <button id="copyConfigSnippetBtn" type="button" class="px-4 py-2 rounded-lg border border-line text-xs font-medium text-ink hover:border-gold">
+                  Скопировать сниппет конфига
+                </button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- Плавающая полоска несохранённых изменений -->
+      <div id="unsavedBar" class="hidden fixed bottom-0 left-0 right-0 z-[75] bg-ink text-card px-4 py-3 border-t border-gold/40 shadow-2xl">
+        <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-xs">
+            <span class="w-2 h-2 rounded-full bg-gold-light"></span>
+            <span>Есть несохранённые изменения</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="discardChangesBtn" type="button" class="px-3.5 py-2 rounded-lg border border-white/20 text-card text-xs font-medium hover:bg-white/10 transition-colors">
+              Сбросить
+            </button>
+            <button id="saveAllBtn" type="button" class="px-4 py-2 rounded-lg bg-gold text-ink text-xs font-semibold hover:bg-gold-light transition-colors">
+              Сохранить
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Скрытый input для замены файла у существующей карточки -->
+  <input id="replaceFileInput" type="file" accept="image/*,video/*" class="hidden" />
+
+  <!-- Тост-уведомления -->
+  <div id="toastWrap" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. ДАННЫЕ ПО УМОЛЧАНИЮ И МЕСЯЦЫ
+         ========================================================= */
+      const DEFAULT_MONTHS = [
+        { num: 1, key: '01', short: 'Янв', name: 'Январь', season: 'winter', quote: 'Начало года, тихие вечера и тёплые планы.' },
+        { num: 2, key: '02', short: 'Фев', name: 'Февраль', season: 'winter', quote: 'Хрустящий воздух, шарфы и ожидание весны.' },
+        { num: 3, key: '03', short: 'Мар', name: 'Март', season: 'spring', quote: 'Первое мягкое солнце и длинные прогулки.' },
+        { num: 4, key: '04', short: 'Апр', name: 'Апрель', season: 'spring', quote: 'Светлые утра, кофе с собой и лёгкость.' },
+        { num: 5, key: '05', short: 'Май', name: 'Май', season: 'spring', quote: 'Цветение, смех и тёплые вечера до темноты.' },
+        { num: 6, key: '06', short: 'Июн', name: 'Июнь', season: 'summer', quote: 'Начало лета и ощущение свободы.' },
+        { num: 7, key: '07', short: 'Июл', name: 'Июль', season: 'summer', quote: 'Золотые закаты и самые живые моменты.' },
+        { num: 8, key: '08', short: 'Авг', name: 'Август', season: 'summer', quote: 'Тёплый ветер, ягоды и звёздное небо.' },
+        { num: 9, key: '09', short: 'Сен', name: 'Сентябрь', season: 'autumn', quote: 'Уютные свитера и янтарный свет.' },
+        { num: 10, key: '10', short: 'Окт', name: 'Октябрь', season: 'autumn', quote: 'Шуршащие листья и любимые фильмы.' },
+        { num: 11, key: '11', short: 'Ноя', name: 'Ноябрь', season: 'autumn', quote: 'Горячий чай, свечи и душевные разговоры.' },
+        { num: 12, key: '12', short: 'Дек', name: 'Декабрь', season: 'winter', quote: 'Первый снег, огоньки и благодарность году.' },
+      ];
+
+      function createDefaultData() {
+        return {
+          config: {
+            heroTitle: 'С Новым годом!',
+            para1: 'Пусть этот год будет наполнен теплом, уютом и самыми радостными моментами.',
+            para2: 'Спасибо за то, что была частью уходящего года. Пусть впереди ждёт много улыбок, вдохновения и счастливых дней!',
+            sectionHeading: 'Наши моменты по месяцам',
+            qrCaption: 'Отсканируй, чтобы посмотреть фото и видео',
+            footerSign: 'С теплом',
+            footerYear: '2026',
+            hideEmptyMonths: false,
+            showQrBlock: true,
+            months: DEFAULT_MONTHS.map(m => ({ ...m })),
+          },
+          repo: {
+            owner: '',
+            repo: '',
+            branch: 'main',
+            mediaDir: 'media',
+          },
+          access: {
+            enforceAllowlist: true,
+            allowedGithubAccounts: [],
+          },
+          firebaseConfig: null,
+          items: [
+            { id: 'demo_1', month: 1, type: 'photo', date: '4 января', caption: 'Первые зимние прогулки и горячий шоколад', fav: true, demo: true, artVariant: 1, order: 1 },
+            { id: 'demo_2', month: 1, type: 'video', date: '18 января', caption: 'Вечерние огоньки и тихий снегопад', duration: '0:24', fav: false, demo: true, artVariant: 2, order: 2 },
+            { id: 'demo_3', month: 2, type: 'photo', date: '9 февраля', caption: 'Уютная кофейня у окна и долгий разговор', fav: false, demo: true, artVariant: 3, order: 1 },
+            { id: 'demo_4', month: 3, type: 'photo', date: '8 марта', caption: 'Первые весенние цветы и солнечный день', fav: true, demo: true, artVariant: 2, order: 1 },
+            { id: 'demo_5', month: 4, type: 'photo', date: '12 апреля', caption: 'Утренний кофе на скамейке под солнцем', fav: false, demo: true, artVariant: 3, order: 1 },
+            { id: 'demo_6', month: 5, type: 'photo', date: '7 мая', caption: 'Цветущие аллеи и лёгкий ветер', fav: false, demo: true, artVariant: 2, order: 1 },
+            { id: 'demo_7', month: 6, type: 'photo', date: '21 июня', caption: 'Самый длинный светлый вечер', fav: true, demo: true, artVariant: 1, order: 1 },
+            { id: 'demo_8', month: 7, type: 'video', date: '24 июля', caption: 'Вечер у воды и огни вдалеке', duration: '0:42', fav: false, demo: true, artVariant: 1, order: 1 },
+            { id: 'demo_9', month: 8, type: 'photo', date: '8 августа', caption: 'Августовский воздух и звёзды', fav: false, demo: true, artVariant: 2, order: 1 },
+            { id: 'demo_10', month: 9, type: 'photo', date: '10 сентября', caption: 'Мягкий сентябрьский свет и книги', fav: false, demo: true, artVariant: 1, order: 1 },
+            { id: 'demo_11', month: 10, type: 'photo', date: '14 октября', caption: 'Золотые листья и горячий латте', fav: true, demo: true, artVariant: 3, order: 1 },
+            { id: 'demo_12', month: 11, type: 'photo', date: '9 ноября', caption: 'Свечи, чай и тёплые воспоминания', fav: false, demo: true, artVariant: 2, order: 1 },
+            { id: 'demo_13', month: 12, type: 'photo', date: '12 декабря', caption: 'Первый пушистый снег и ёлочные огни', fav: true, demo: true, artVariant: 1, order: 1 },
+          ],
+        };
+      }
+
+      /* =========================================================
+         2. БЕЗОПАСНОСТЬ (XSS, URL, YouTube)
+         ========================================================= */
+      function escapeHtml(str) {
+        return String(str ?? '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+      }
+
+      function sanitizeUrl(url) {
+        const s = String(url || '').trim();
+        if (!s) return '';
+        if (s.startsWith('./') || s.startsWith('data:image/') || s.startsWith('https://') || s.startsWith('http://')) {
+          return s;
+        }
+        return '';
+      }
+
+      function getYouTubeId(url) {
+        if (!url) return null;
+        try {
+          const u = new URL(url);
+          if (u.hostname.includes('youtu.be')) {
+            return u.pathname.replace('/', '').split('?')[0] || null;
+          }
+          if (u.hostname.includes('youtube.com')) {
+            if (u.pathname.startsWith('/shorts/')) return u.pathname.split('/')[2] || null;
+            if (u.pathname.startsWith('/embed/')) return u.pathname.split('/')[2] || null;
+            return u.searchParams.get('v');
+          }
+        } catch {}
+        return null;
+      }
+
+      /* =========================================================
+         3. ВСТРОЕННЫЕ СЕЗОННЫЕ SVG-ИЛЛЮСТРАЦИИ (ДЕМО)
+         ========================================================= */
+      function getSeasonSvg(season = 'winter', variant = 1) {
+        const pal = {
+          winter: { a: '#ECEEEF', b: '#D9DFE0', c: '#C6CECA', l: '#7A8682', g: '#B7A27A' },
+          spring: { a: '#F3EAE6', b: '#E6DBD4', c: '#D6DDD2', l: '#899485', g: '#C29A8E' },
+          summer: { a: '#F5EFE3', b: '#EADBC8', c: '#DEC6AF', l: '#9E876C', g: '#C49A74' },
+          autumn: { a: '#EFE7D9', b: '#E1CFB6', c: '#C9AF90', l: '#8A6F54', g: '#B68A57' },
+        }[season] || { a: '#ECEEEF', b: '#D9DFE0', c: '#C6CECA', l: '#7A8682', g: '#B7A27A' };
+        const id = `sg_${season}_${variant}_${Math.random().toString(36).slice(2, 6)}`;
+        let motif = '';
+        if (season === 'winter') {
+          motif = variant === 1
+            ? `<circle cx="240" cy="108" r="34" fill="${pal.g}" fill-opacity="0.14"/>
+               <path d="M210 205C225 165 250 130 278 96" fill="none" stroke="${pal.g}" stroke-width="1.2" stroke-linecap="round"/>
+               <path d="M225 182L210 172M235 164L220 155M247 146L232 138M259 128L244 120" fill="none" stroke="${pal.g}" stroke-width="1" stroke-linecap="round"/>
+               <path d="M225 182L242 186M235 164L252 167M247 146L264 149" fill="none" stroke="${pal.g}" stroke-width="1" stroke-linecap="round"/>`
+            : `<path d="M200 72V188M142 130H258M159 89L241 171M241 89L159 171" fill="none" stroke="${pal.g}" stroke-width="1" opacity="0.5"/>
+               <circle cx="200" cy="130" r="50" stroke="${pal.l}" stroke-width="0.9" opacity="0.35" fill="none"/>`;
+        } else if (season === 'spring') {
+          motif = `<path d="M165 255C185 190 215 135 255 85" stroke="${pal.l}" stroke-width="1.2" fill="none"/>
+                   <circle cx="222" cy="138" r="14" fill="${pal.g}" fill-opacity="0.28"/>
+                   <circle cx="202" cy="168" r="10" fill="${pal.g}" fill-opacity="0.22"/>
+                   <circle cx="242" cy="112" r="11" fill="${pal.g}" fill-opacity="0.26"/>`;
+        } else if (season === 'summer') {
+          motif = `<circle cx="200" cy="138" r="46" fill="${pal.g}" fill-opacity="0.22"/>
+                   <path d="M60 205Q200 175 340 205" stroke="${pal.l}" stroke-width="1.1" opacity="0.45" fill="none"/>
+                   <path d="M85 228Q200 204 315 228" stroke="${pal.g}" stroke-width="0.9" opacity="0.45" fill="none"/>`;
+        } else {
+          motif = `<path d="M195 255C195 195 200 140 205 90" stroke="${pal.l}" stroke-width="1.2" fill="none"/>
+                   <path d="M200 190C165 182 145 155 158 128C182 135 198 160 200 190Z" fill="${pal.g}" fill-opacity="0.28"/>
+                   <path d="M202 165C238 158 258 130 245 104C220 112 204 136 202 165Z" fill="${pal.l}" fill-opacity="0.2"/>`;
+        }
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" class="w-full h-full block object-cover">
+          <defs><linearGradient id="${id}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${pal.a}"/><stop offset="55%" stop-color="${pal.b}"/><stop offset="100%" stop-color="${pal.c}"/>
+          </linearGradient></defs>
+          <rect width="400" height="300" fill="url(#${id})"/>
+          <rect x="14" y="14" width="372" height="272" rx="4" fill="none" stroke="${pal.g}" stroke-width="0.8" opacity="0.28"/>
+          ${motif}
+        </svg>`;
+      }
+
+      /* =========================================================
+         4. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+         ========================================================= */
+      const state = {
+        mode: 'guest', // 'guest' | 'github' | 'firebase'
+        authMethod: '', // 'oauth' | 'pat' | ''
+        authenticated: false,
+        deniedProfile: null,
+        currentProfile: null, // { id, login, name, avatarUrl, firebaseUid, role }
+        data: createDefaultData(),
+        savedSnapshot: null,
+        activeMonthFilter: 'all', // 'all' | 'fav' | 1..12
+        adminMonth: 1,
+        dirty: false,
+        visibleItems: [],
+        lbIndex: -1,
+        // GitHub
+        gh: { owner: '', repo: '', branch: 'main', mediaDir: 'media', token: '' },
+        // Firebase
+        fb: { config: null, app: null, auth: null, db: null, user: null, unsubMedia: null },
+        replaceItemId: null,
+      };
+
+      const STORAGE_GH_META = 'ny2026_gh_meta';
+      const STORAGE_GH_TOKEN_LOCAL = 'ny2026_gh_token_l';
+      const STORAGE_GH_TOKEN_SESSION = 'ny2026_gh_token_s';
+      const STORAGE_GH_OAUTH_TOKEN = 'ny2026_gh_oauth_t';
+      const STORAGE_FB_CONFIG = 'ny2026_fb_config';
+
+      let replaceAccountIdx = null;
+      let firebaseSdkPromise = null;
+
+      /* Тост-уведомления */
+      function toast(message, type = 'info') {
+        const wrap = document.getElementById('toastWrap');
+        if (!wrap) return;
+        const el = document.createElement('div');
+        el.className = 'toast-item' + (type === 'error' ? ' is-error' : type === 'success' ? ' is-success' : '');
+        el.textContent = String(message || '');
+        wrap.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          el.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, type === 'error' ? 4200 : 3000);
+      }
+
+      /* Идентификатор приложения в Firestore */
+      function getAppId() {
+        if (typeof __app_id !== 'undefined' && __app_id) {
+          return String(__app_id).replace(/[^a-zA-Z0-9_-]/g, '_');
+        }
+        return 'default-card-2026';
+      }
+
+      /* Динамическая загрузка Firebase Modular SDK */
+      async function loadFirebaseSdk() {
+        if (firebaseSdkPromise) return firebaseSdkPromise;
+        firebaseSdkPromise = (async () => {
+          const version = '10.12.5';
+          const [appMod, authMod, fsMod] = await Promise.all([
+            import(`https://www.gstatic.com/firebasejs/${version}/firebase-app.js`),
+            import(`https://www.gstatic.com/firebasejs/${version}/firebase-auth.js`),
+            import(`https://www.gstatic.com/firebasejs/${version}/firebase-firestore.js`),
+          ]);
+          return {
+            initializeApp: appMod.initializeApp,
+            getApps: appMod.getApps,
+            getAuth: authMod.getAuth,
+            GithubAuthProvider: authMod.GithubAuthProvider,
+            signInWithPopup: authMod.signInWithPopup,
+            signInWithRedirect: authMod.signInWithRedirect,
+            getRedirectResult: authMod.getRedirectResult,
+            signOut: authMod.signOut,
+            getFirestore: fsMod.getFirestore,
+            doc: fsMod.doc,
+            getDoc: fsMod.getDoc,
+            setDoc: fsMod.setDoc,
+            deleteDoc: fsMod.deleteDoc,
+            collection: fsMod.collection,
+            onSnapshot: fsMod.onSnapshot,
+          };
+        })();
+        try {
+          return await firebaseSdkPromise;
+        } catch (err) {
+          firebaseSdkPromise = null;
+          throw err;
+        }
+      }
+
+      function copyTextSafe(text, okMsg = 'Скопировано!') {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          toast(okMsg, 'success');
+        } catch {
+          toast('Не удалось скопировать', 'error');
+        }
+        ta.remove();
+      }
+
+      function confirmDialog(title, text) {
+        return new Promise((resolve) => {
+          const modal = document.getElementById('confirmModal');
+          document.getElementById('confirmTitle').textContent = title;
+          document.getElementById('confirmText').textContent = text;
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          const cleanup = (res) => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            okBtn.removeEventListener('click', onOk);
+            cancelBtn.removeEventListener('click', onCancel);
+            resolve(res);
+          };
+          const onOk = () => cleanup(true);
+          const onCancel = () => cleanup(false);
+          const okBtn = document.getElementById('confirmOkBtn');
+          const cancelBtn = document.getElementById('confirmCancelBtn');
+          okBtn.addEventListener('click', onOk);
+          cancelBtn.addEventListener('click', onCancel);
+        });
+      }
+
+      function markDirty(val = true) {
+        state.dirty = val;
+        const bar = document.getElementById('unsavedBar');
+        if (val && state.authenticated) {
+          bar.classList.remove('hidden');
+        } else {
+          bar.classList.add('hidden');
+        }
+      }
+
+      /* =========================================================
+         5. УТИЛИТЫ КОДИРОВАНИЯ UTF-8 → BASE64 И СЖАТИЯ ФОТО
+         ========================================================= */
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+        return btoa(binary);
+      }
+
+      function arrayBufferToBase64(buffer) {
+        const bytes = new Uint8Array(buffer);
+        let binary = '';
+        const chunk = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunk) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        return btoa(binary);
+      }
+
+      function safeFilename(name) {
+        const parts = String(name || 'file').split('.');
+        const ext = parts.length > 1 ? parts.pop().toLowerCase().replace(/[^a-z0-9]/g, '') : 'bin';
+        const base = Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        return `${base}.${ext || 'bin'}`;
+      }
+
+      function compressImage(file, maxDim = 1400, quality = 0.82, maxBytes = 0) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          const url = URL.createObjectURL(file);
+          img.onload = () => {
+            URL.revokeObjectURL(url);
+            let { width, height } = img;
+            let scale = Math.min(1, maxDim / Math.max(width, height));
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+
+            const render = (sc, q) => {
+              canvas.width = Math.max(1, Math.round(width * sc));
+              canvas.height = Math.max(1, Math.round(height * sc));
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              return canvas.toDataURL('image/jpeg', q);
+            };
+
+            let q = quality;
+            let dataUrl = render(scale, q);
+            if (maxBytes > 0) {
+              while (dataUrl.length * 0.75 > maxBytes && q > 0.35) {
+                q -= 0.08;
+                scale *= 0.88;
+                dataUrl = render(scale, q);
+              }
+            }
+            resolve(dataUrl);
+          };
+          img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Не удалось прочитать изображение')); };
+          img.src = url;
+        });
+      }
+
+      function dataUrlToBase64(dataUrl) {
+        return dataUrl.split(',')[1] || '';
+      }
+
+      /* =========================================================
+         6. GITHUB REST API КЛИЕНТ
+         ========================================================= */
+      function detectGithubFromLocation() {
+        const host = window.location.hostname;
+        if (host.endsWith('.github.io')) {
+          const owner = host.replace('.github.io', '');
+          const seg = window.location.pathname.split('/').filter(Boolean);
+          const repo = seg[0] || `${owner}.github.io`;
+          return { owner, repo };
+        }
+        return null;
+      }
+
+      async function ghRequest(path, options = {}) {
+        const token = state.gh.token;
+        const headers = {
+          'Accept': 'application/vnd.github+json',
+          ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
+          ...(options.headers || {}),
+        };
+        const res = await fetch(`https://api.github.com${path}`, { ...options, headers });
+        if (!res.ok) {
+          let detail = '';
+          try { const j = await res.json(); detail = j.message || ''; } catch {}
+          if (res.status === 401) throw new Error('Неверный токен GitHub (401).');
+          if (res.status === 403) throw new Error('Нет прав на запись или превышен лимит запросов (403).');
+          if (res.status === 404) throw new Error(`Не найдено в репозитории (404): ${detail}`);
+          if (res.status === 409) { const e = new Error('Конфликт версии файла (409).'); e.status = 409; throw e; }
+          throw new Error(`Ошибка GitHub API (${res.status}): ${detail}`);
+        }
+        return res.status === 204 ? null : res.json();
+      }
+
+      async function ghGetFileSha(filePath) {
+        try {
+          const { owner, repo, branch } = state.gh;
+          const res = await ghRequest(`/repos/${owner}/${repo}/contents/${filePath}?ref=${encodeURIComponent(branch)}`);
+          return res && res.sha ? res.sha : null;
+        } catch (e) {
+          if (String(e.message).includes('404')) return null;
+          throw e;
+        }
+      }
+
+      async function ghPutFile(filePath, base64Content, message, retries = 1) {
+        const { owner, repo, branch } = state.gh;
+        const sha = await ghGetFileSha(filePath);
+        const body = { message, content: base64Content, branch };
+        if (sha) body.sha = sha;
+        try {
+          return await ghRequest(`/repos/${owner}/${repo}/contents/${filePath}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+          });
+        } catch (err) {
+          if (err.status === 409 && retries > 0) {
+            return ghPutFile(filePath, base64Content, message, retries - 1);
+          }
+          throw err;
+        }
+      }
+
+      async function ghDeleteFile(filePath, message) {
+        const { owner, repo, branch } = state.gh;
+        const sha = await ghGetFileSha(filePath);
+        if (!sha) return;
+        await ghRequest(`/repos/${owner}/${repo}/contents/${filePath}`, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message, sha, branch }),
+        });
+      }
+
+      async function ghSaveDataJson() {
+        const jsonStr = JSON.stringify(state.data, null, 2);
+        const b64 = utf8ToBase64(jsonStr);
+        await ghPutFile('data.json', b64, 'Обновление архива воспоминаний (data.json)', 2);
+        state.savedSnapshot = JSON.stringify(state.data);
+        markDirty(false);
+        toast('Сохранено в GitHub! На сайте обновится примерно через 30–60 секунд.', 'success');
+      }
+
+      async function ghLoadPublicData() {
+        try {
+          const res = await fetch(`./data.json?v=${Date.now()}`, { cache: 'no-store' });
+          if (res.ok) {
+            const json = await res.json();
+            if (json && json.config && Array.isArray(json.items)) {
+              state.data = json;
+              return true;
+            }
+          }
+        } catch {}
+        return false;
+      }
+
+      /* =========================================================
+         7. FIREBASE MODULAR SDK (ДИНАМИЧЕСКИЙ IMPORT В TRY/CATCH)
+         ========================================================= */
+      function getGlobalFirebaseConfig() {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          try {
+            return typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+          } catch {}
+        }
+        if (state.data && state.data.firebaseConfig && state.data.firebaseConfig.apiKey) {
+          return state.data.firebaseConfig;
+        }
+        try {
+          const saved = localStorage.getItem(STORAGE_FB_CONFIG);
+          if (saved) return JSON.parse(saved);
+        } catch {}
+        return null;
+      }
+
+      function normalizeAccessData(data) {
+        if (!data.access) data.access = { enforceAllowlist: true, allowedGithubAccounts: [] };
+        if (!Array.isArray(data.access.allowedGithubAccounts)) data.access.allowedGithubAccounts = [];
+        if (typeof data.access.enforceAllowlist !== 'boolean') data.access.enforceAllowlist = true;
+        if (!data.repo) data.repo = { owner: '', repo: '', branch: 'main', mediaDir: 'media' };
+        return data;
+      }
+
+      async function fetchGithubUserProfile(token) {
+        const res = await fetch('https://api.github.com/user', {
+          headers: {
+            'Accept': 'application/vnd.github+json',
+            'Authorization': `Bearer ${token}`,
+          },
+        });
+        if (!res.ok) throw new Error(`Ошибка проверки профиля GitHub (${res.status}).`);
+        const u = await res.json();
+        return {
+          id: Number(u.id) || null,
+          login: String(u.login || ''),
+          name: String(u.name || u.login || ''),
+          avatarUrl: String(u.avatar_url || ''),
+        };
+      }
+
+      async function verifyAllowlistAndEnter(profile, method, hasRepoPush = false) {
+        normalizeAccessData(state.data);
+        const acc = state.data.access;
+        const list = acc.allowedGithubAccounts;
+        const loginLow = String(profile.login || '').toLowerCase();
+
+        // Первый вход при пустом списке: автоматически назначаем владельцем
+        if (list.length === 0) {
+          if (method === 'pat' && !hasRepoPush) {
+            throw new Error('Для первичной привязки нужны права записи (push) в репозиторий GitHub.');
+          }
+          const ownerEntry = {
+            id: profile.id || null,
+            login: profile.login,
+            name: profile.name || profile.login,
+            avatarUrl: profile.avatarUrl || '',
+            role: 'owner',
+            addedAt: new Date().toISOString().slice(0, 10),
+            firebaseUid: profile.firebaseUid || '',
+          };
+          list.push(ownerEntry);
+          state.currentProfile = { ...ownerEntry };
+          state.authenticated = true;
+          state.deniedProfile = null;
+          state.authMethod = method;
+          if (state.fb.db && state.fb.user) {
+            try { await fbSaveAccess(); } catch {}
+          } else {
+            markDirty(true);
+          }
+          toast(`Добро пожаловать, @${profile.login}! Вы назначены владельцем.`, 'success');
+          updateAdminUiState();
+          return true;
+        }
+
+        // Проверка по строгому списку (числовой ID приоритетнее логина)
+        const match = list.find(entry => {
+          if (entry.id && profile.id && Number(entry.id) > 0 && Number(profile.id) > 0) {
+            return Number(entry.id) === Number(profile.id);
+          }
+          return String(entry.login || '').toLowerCase() === loginLow;
+        });
+
+        if (acc.enforceAllowlist && !match) {
+          // Немедленный выход и показ экрана «Доступ закрыт»
+          state.gh.token = '';
+          sessionStorage.removeItem(STORAGE_GH_OAUTH_TOKEN);
+          sessionStorage.removeItem(STORAGE_GH_TOKEN_SESSION);
+          localStorage.removeItem(STORAGE_GH_TOKEN_LOCAL);
+          if (state.fb.auth && state.fb.user) {
+            try { const fb = await loadFirebaseSdk(); await fb.signOut(state.fb.auth); } catch {}
+          }
+          state.authenticated = false;
+          state.currentProfile = null;
+          state.deniedProfile = profile;
+          updateAdminUiState();
+          return false;
+        }
+
+        // Совпало (или allowlist временно выключен)
+        if (match) {
+          let changed = false;
+          if (profile.login && match.login !== profile.login) { match.login = profile.login; changed = true; }
+          if (profile.avatarUrl && match.avatarUrl !== profile.avatarUrl) { match.avatarUrl = profile.avatarUrl; changed = true; }
+          if (profile.name && match.name !== profile.name) { match.name = profile.name; changed = true; }
+          if (profile.firebaseUid && match.firebaseUid !== profile.firebaseUid) { match.firebaseUid = profile.firebaseUid; changed = true; }
+          if (profile.id && !match.id) { match.id = profile.id; changed = true; }
+          state.currentProfile = { ...match };
+          if (changed) markDirty(true);
+        } else {
+          state.currentProfile = { ...profile, role: 'editor' };
+        }
+
+        state.authenticated = true;
+        state.deniedProfile = null;
+        state.authMethod = method;
+        toast(`Вход выполнен: @${profile.login}`, 'success');
+        updateAdminUiState();
+        return true;
+      }
+
+      async function fbSaveAccess() {
+        if (!state.fb.db) return;
+        const fb = await loadFirebaseSdk();
+        const appId = getAppId();
+        const ref = fb.doc(state.fb.db, 'artifacts', appId, 'public', 'data', 'card_config', 'access');
+        await fb.setDoc(ref, {
+          enforceAllowlist: Boolean(state.data.access.enforceAllowlist),
+          allowedGithubAccounts: state.data.access.allowedGithubAccounts || [],
+          updatedAt: Date.now(),
+        });
+      }
+
+      async function initFirebase(config) {
+        try {
+          const fb = await loadFirebaseSdk();
+          state.fb.config = config;
+          state.fb.app = fb.getApps().length ? fb.getApps()[0] : fb.initializeApp(config);
+          state.fb.auth = fb.getAuth(state.fb.app);
+          state.fb.db = fb.getFirestore(state.fb.app);
+          state.mode = 'firebase';
+
+          const appId = getAppId();
+          const configRef = fb.doc(state.fb.db, 'artifacts', appId, 'public', 'data', 'card_config', 'main');
+          const accessRef = fb.doc(state.fb.db, 'artifacts', appId, 'public', 'data', 'card_config', 'access');
+
+          try {
+            const [snap, accSnap] = await Promise.all([fb.getDoc(configRef), fb.getDoc(accessRef)]);
+            if (snap.exists()) {
+              const d = snap.data();
+              if (d.config) state.data.config = { ...state.data.config, ...d.config };
+            }
+            if (accSnap.exists()) {
+              const ad = accSnap.data();
+              if (Array.isArray(ad.allowedGithubAccounts)) state.data.access.allowedGithubAccounts = ad.allowedGithubAccounts;
+              if (typeof ad.enforceAllowlist === 'boolean') state.data.access.enforceAllowlist = ad.enforceAllowlist;
+            }
+          } catch {}
+
+          // Обработка возврата после signInWithRedirect
+          try {
+            const redRes = await fb.getRedirectResult(state.fb.auth);
+            if (redRes && redRes.user) {
+              await handleFirebaseOAuthResult(redRes);
+            }
+          } catch (rErr) {
+            console.warn('Redirect result error:', rErr);
+          }
+
+          // Чтение элементов галереи
+          const mediaCol = fb.collection(state.fb.db, 'artifacts', appId, 'public', 'data', 'card_media');
+          if (state.fb.unsubMedia) state.fb.unsubMedia();
+          state.fb.unsubMedia = fb.onSnapshot(mediaCol, (qs) => {
+            const list = [];
+            qs.forEach(docSnap => list.push({ id: docSnap.id, ...docSnap.data() }));
+            if (list.length > 0) {
+              state.data.items = list.sort((a, b) => (a.month - b.month) || ((a.order || 0) - (b.order || 0)));
+              renderPublic();
+              if (state.authenticated) renderAdminMedia();
+            }
+          }, (err) => console.warn('Firestore snapshot error:', err));
+
+          return true;
+        } catch (err) {
+          console.warn('Не удалось инициализировать Firebase:', err);
+          return false;
+        }
+      }
+
+      async function handleFirebaseOAuthResult(result) {
+        const fb = await loadFirebaseSdk();
+        const cred = fb.GithubAuthProvider.credentialFromResult(result);
+        const accessToken = cred?.accessToken || '';
+        if (accessToken) {
+          state.gh.token = accessToken;
+          sessionStorage.setItem(STORAGE_GH_OAUTH_TOKEN, accessToken);
+        }
+        state.fb.user = result.user;
+
+        let profile = {
+          id: null,
+          login: result?.additionalUserInfo?.username || result.user?.providerData?.[0]?.displayName || '',
+          name: result.user?.displayName || '',
+          avatarUrl: result.user?.photoURL || '',
+          firebaseUid: result.user?.uid || '',
+        };
+
+        if (accessToken) {
+          try {
+            const ghProf = await fetchGithubUserProfile(accessToken);
+            profile = { ...profile, ...ghProf, firebaseUid: result.user?.uid || '' };
+          } catch {}
+        }
+
+        await verifyAllowlistAndEnter(profile, 'oauth', Boolean(accessToken));
+      }
+
+      async function fbSaveConfig() {
+        const fb = await loadFirebaseSdk();
+        const appId = getAppId();
+        const configRef = fb.doc(state.fb.db, 'artifacts', appId, 'public', 'data', 'card_config', 'main');
+        await fb.setDoc(configRef, {
+          config: state.data.config,
+          repo: state.data.repo,
+          updatedAt: Date.now(),
+        }, { merge: true });
+        await fbSaveAccess();
+        markDirty(false);
+        state.savedSnapshot = JSON.stringify(state.data);
+        toast('Сохранено в Firebase!', 'success');
+      }
+
+      async function fbSaveItem(item) {
+        const fb = await loadFirebaseSdk();
+        const appId = getAppId();
+        const ref = fb.doc(state.fb.db, 'artifacts', appId, 'public', 'data', 'card_media', item.id);
+        await fb.setDoc(ref, item);
+      }
+
+      async function fbDeleteItem(itemId) {
+        const fb = await loadFirebaseSdk();
+        const appId = getAppId();
+        const ref = fb.doc(state.fb.db, 'artifacts', appId, 'public', 'data', 'card_media', itemId);
+        await fb.deleteDoc(ref);
+      }
+
+      /* =========================================================
+         8. РЕНДЕР ПУБЛИЧНОЙ ЧАСТИ
+         ========================================================= */
+      function renderPublic() {
+        const cfg = state.data.config;
+        document.getElementById('publicTitle').textContent = cfg.heroTitle || 'С Новым годом!';
+        document.getElementById('publicPara1').textContent = cfg.para1 || '';
+        document.getElementById('publicPara2').textContent = cfg.para2 || '';
+        document.getElementById('publicSectionHeading').textContent = cfg.sectionHeading || 'Наши моменты по месяцам';
+        document.getElementById('publicQrCaption').textContent = cfg.qrCaption || '';
+        document.getElementById('publicFooterSign').textContent = cfg.footerSign || 'С теплом';
+        document.getElementById('publicFooterYear').textContent = cfg.footerYear || '2026';
+
+        const qrBlock = document.getElementById('publicQrBlock');
+        qrBlock.classList.toggle('hidden', cfg.showQrBlock === false);
+        if (cfg.showQrBlock !== false) renderPublicQr();
+
+        renderPublicNav();
+        renderPublicMonths();
+      }
+
+      function renderPublicNav() {
+        const bar = document.getElementById('monthNavBar');
+        const months = state.data.config.months || DEFAULT_MONTHS;
+        const pills = [
+          { id: 'all', label: 'Все' },
+          { id: 'fav', label: '♥ Любимые' },
+          ...months.map(m => ({ id: String(m.num), label: m.short })),
+        ];
+        bar.innerHTML = pills.map(p => {
+          const active = String(state.activeMonthFilter) === p.id;
+          return `<button type="button" data-mf="${p.id}" class="flex-shrink-0 px-3 py-1 rounded-full font-sans text-[11px] tracking-[0.04em] transition-all border ${active ? 'bg-gold/20 text-ink font-medium border-gold-light/80' : 'text-taupe hover:text-ink border-transparent'}">${escapeHtml(p.label)}</button>`;
+        }).join('');
+
+        bar.querySelectorAll('[data-mf]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = btn.dataset.mf;
+            state.activeMonthFilter = val;
+            renderPublicNav();
+            renderPublicMonths();
+            if (val !== 'all' && val !== 'fav') {
+              const sec = document.getElementById(`month-sec-${val}`);
+              if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+      }
+
+      function pluralMoments(n) {
+        const m10 = n % 10, m100 = n % 100;
+        if (m10 === 1 && m100 !== 11) return `${n} момент`;
+        if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return `${n} момента`;
+        return `${n} моментов`;
+      }
+
+      function renderPublicMonths() {
+        const container = document.getElementById('monthsList');
+        const emptyEl = document.getElementById('publicEmpty');
+        const cfg = state.data.config;
+        const months = cfg.months || DEFAULT_MONTHS;
+
+        const filtered = state.data.items.filter(it => {
+          if (state.activeMonthFilter === 'fav') return Boolean(it.fav);
+          if (state.activeMonthFilter !== 'all') return String(it.month) === String(state.activeMonthFilter);
+          return true;
+        });
+
+        state.visibleItems = [];
+        let html = '';
+
+        const targetMonths = (state.activeMonthFilter === 'all' || state.activeMonthFilter === 'fav')
+          ? months
+          : months.filter(m => String(m.num) === String(state.activeMonthFilter));
+
+        targetMonths.forEach(m => {
+          const list = filtered
+            .filter(it => Number(it.month) === Number(m.num))
+            .sort((a, b) => (a.order || 0) - (b.order || 0));
+
+          if (list.length === 0 && (cfg.hideEmptyMonths || state.activeMonthFilter === 'fav')) return;
+          if (list.length === 0 && state.activeMonthFilter === 'all' && cfg.hideEmptyMonths) return;
+
+          state.visibleItems.push(...list);
+
+          html += `
+            <section id="month-sec-${m.num}" class="scroll-mt-20 reveal">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 mb-6 border-b border-line/80">
+                <div class="flex items-baseline gap-3">
+                  <span class="font-serif text-3xl sm:text-4xl text-gold leading-none">${escapeHtml(m.key)}</span>
+                  <div>
+                    <h3 class="font-serif text-2xl sm:text-3xl text-ink leading-tight">${escapeHtml(m.name)}</h3>
+                    <p class="font-serif italic text-base sm:text-lg text-taupe mt-0.5">${escapeHtml(m.quote || '')}</p>
+                  </div>
+                </div>
+                <span class="font-sans text-[10px] uppercase tracking-[0.16em] text-taupe/80 sm:pb-1">${pluralMoments(list.length)}</span>
+              </div>
+              ${list.length === 0
+                ? `<p class="font-serif italic text-taupe/70 py-4">В этом месяце пока нет фото или видео.</p>`
+                : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">${list.map(it => renderPublicCard(it, m.season)).join('')}</div>`
+              }
+            </section>
+          `;
+        });
+
+        container.innerHTML = html;
+        emptyEl.classList.toggle('hidden', state.visibleItems.length > 0 || !cfg.hideEmptyMonths);
+
+        container.querySelectorAll('.memory-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const idx = state.visibleItems.findIndex(x => x.id === card.dataset.id);
+            if (idx !== -1) openLightbox(idx);
+          });
+        });
+
+        observeReveals();
+      }
+
+      function renderPublicCard(item, season) {
+        const src = sanitizeUrl(item.src);
+        const ytId = getYouTubeId(item.src);
+        let mediaHtml = '';
+
+        if (item.demo || (!src && !ytId)) {
+          mediaHtml = getSeasonSvg(season, item.artVariant || 1);
+        } else if (item.type === 'photo') {
+          mediaHtml = `<img src="${escapeHtml(src)}" alt="${escapeHtml(item.caption)}" loading="lazy" class="w-full h-full object-cover" />`;
+        } else if (ytId) {
+          mediaHtml = `<img src="https://img.youtube.com/vi/${escapeHtml(ytId)}/hqdefault.jpg" alt="${escapeHtml(item.caption)}" loading="lazy" class="w-full h-full object-cover" />`;
+        } else {
+          mediaHtml = `<video src="${escapeHtml(src)}" muted playsinline preload="metadata" class="w-full h-full object-cover"></video>`;
+        }
+
+        const videoOverlay = item.type === 'video'
+          ? `<div class="absolute inset-0 flex items-center justify-center bg-ink/10 pointer-events-none">
+               <div class="w-11 h-11 rounded-full bg-card/90 backdrop-blur-sm border border-gold-light/70 flex items-center justify-center text-ink shadow-sm">
+                 <svg class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+               </div>
+             </div>
+             ${item.duration ? `<span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-full bg-ink/70 text-card font-sans text-[10px]">${escapeHtml(item.duration)}</span>` : ''}`
+          : '';
+
+        const favBadge = item.fav
+          ? `<span class="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-card/90 flex items-center justify-center text-gold shadow-sm">
+               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+             </span>`
+          : '';
+
+        return `
+          <article class="memory-card rounded-xl p-2.5 cursor-pointer flex flex-col" data-id="${escapeHtml(item.id)}">
+            <div class="relative aspect-[4/3] rounded-lg overflow-hidden bg-paper border border-line/60">
+              ${mediaHtml}
+              ${videoOverlay}
+              ${favBadge}
+            </div>
+            <div class="pt-2.5 px-1 pb-0.5">
+              <span class="font-sans text-[10px] uppercase tracking-[0.14em] text-gold">${escapeHtml(item.date || '')}</span>
+              <h4 class="font-serif text-[1.1rem] text-ink leading-snug truncate">${escapeHtml(item.caption || 'Тёплый момент')}</h4>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderPublicQr() {
+        const box = document.getElementById('publicQrCanvas');
+        box.innerHTML = '';
+        if (typeof QRCode === 'undefined') {
+          box.innerHTML = `<span class="font-sans text-[10px] text-taupe text-center px-2">QR</span>`;
+          return;
+        }
+        try {
+          new QRCode(box, {
+            text: window.location.href,
+            width: 144,
+            height: 144,
+            colorDark: '#2E2A26',
+            colorLight: '#FCFBF8',
+            correctLevel: QRCode.CorrectLevel.H,
+          });
+        } catch {}
+      }
+
+      let revealObs = null;
+      function observeReveals() {
+        if (!('IntersectionObserver' in window)) {
+          document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+          return;
+        }
+        if (revealObs) revealObs.disconnect();
+        revealObs = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('is-visible'); revealObs.unobserve(e.target); }
+          });
+        }, { threshold: 0.06 });
+        document.querySelectorAll('.reveal:not(.is-visible)').forEach(el => revealObs.observe(el));
+      }
+
+      /* =========================================================
+         9. LIGHTBOX
+         ========================================================= */
+      const lb = document.getElementById('lightbox');
+      function openLightbox(idx) {
+        state.lbIndex = idx;
+        renderLightbox();
+        lb.classList.remove('hidden');
+        lb.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLightbox() {
+        lb.classList.add('hidden');
+        lb.classList.remove('flex');
+        document.body.style.overflow = '';
+        document.getElementById('lbMediaWrap').innerHTML = '';
+      }
+      function stepLightbox(dir) {
+        if (!state.visibleItems.length) return;
+        state.lbIndex = (state.lbIndex + dir + state.visibleItems.length) % state.visibleItems.length;
+        renderLightbox();
+      }
+      function renderLightbox() {
+        const it = state.visibleItems[state.lbIndex];
+        if (!it) return;
+        const m = (state.data.config.months || DEFAULT_MONTHS).find(x => Number(x.num) === Number(it.month)) || DEFAULT_MONTHS[0];
+        const wrap = document.getElementById('lbMediaWrap');
+        const src = sanitizeUrl(it.src);
+        const ytId = getYouTubeId(it.src);
+
+        if (it.demo || (!src && !ytId)) {
+          wrap.innerHTML = `<div class="relative w-full aspect-[4/3] max-h-[62vh] overflow-hidden">${getSeasonSvg(m.season, it.artVariant || 1)}
+            <div class="absolute inset-0 flex items-center justify-center bg-ink/20 p-6 text-center">
+              <div class="bg-[#1C1A17]/75 border border-white/15 rounded-xl px-5 py-3 text-card">
+                <p class="font-sans text-[10px] uppercase tracking-widest text-gold-light mb-1">Демо-иллюстрация</p>
+                <p class="font-serif text-lg">Замените этот пример в админ-панели («Войти» внизу сайта).</p>
+              </div>
+            </div>
+          </div>`;
+        } else if (it.type === 'photo') {
+          wrap.innerHTML = `<img src="${escapeHtml(src)}" alt="${escapeHtml(it.caption)}" class="max-h-[68vh] w-auto max-w-full object-contain" />`;
+        } else if (ytId) {
+          wrap.innerHTML = `<div class="w-full aspect-video max-h-[68vh] bg-black"><iframe src="https://www.youtube.com/embed/${escapeHtml(ytId)}?autoplay=1&rel=0" class="w-full h-full" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen frameborder="0"></iframe></div>`;
+        } else {
+          wrap.innerHTML = `<video src="${escapeHtml(src)}" controls playsinline autoplay class="max-h-[68vh] w-full object-contain bg-black"></video>`;
+        }
+
+        document.getElementById('lbMonth').textContent = m.name;
+        document.getElementById('lbDate').textContent = it.date || '';
+        document.getElementById('lbCaption').textContent = it.caption || '';
+        document.getElementById('lbCounter').textContent = `${state.lbIndex + 1} / ${state.visibleItems.length}`;
+        document.getElementById('lbFavSvg').setAttribute('fill', it.fav ? 'currentColor' : 'none');
+      }
+
+      document.getElementById('lbClose').addEventListener('click', closeLightbox);
+      document.getElementById('lbPrev').addEventListener('click', () => stepLightbox(-1));
+      document.getElementById('lbNext').addEventListener('click', () => stepLightbox(1));
+      document.getElementById('lbPrevMob').addEventListener('click', () => stepLightbox(-1));
+      document.getElementById('lbNextMob').addEventListener('click', () => stepLightbox(1));
+      lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+      document.getElementById('lbFavBtn').addEventListener('click', async () => {
+        const it = state.visibleItems[state.lbIndex];
+        if (!it) return;
+        it.fav = !it.fav;
+        document.getElementById('lbFavSvg').setAttribute('fill', it.fav ? 'currentColor' : 'none');
+        if (state.authenticated) {
+          if (state.mode === 'firebase') await fbSaveItem(it);
+          else markDirty(true);
+        }
+        renderPublicMonths();
+        toast(it.fav ? 'Добавлено в любимые ♥' : 'Убрано из любимых');
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (lb.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+      });
+      let touchX = 0;
+      lb.addEventListener('touchstart', (e) => { if (e.changedTouches[0]) touchX = e.changedTouches[0].screenX; }, { passive: true });
+      lb.addEventListener('touchend', (e) => {
+        if (!e.changedTouches[0]) return;
+        const d = e.changedTouches[0].screenX - touchX;
+        if (Math.abs(d) > 55) stepLightbox(d > 0 ? -1 : 1);
+      }, { passive: true });
+
+      /* =========================================================
+         10. АДМИН-ПАНЕЛЬ: АВТОРИЗАЦИЯ И ИНТЕРФЕЙС
+         ========================================================= */
+      const adminOverlay = document.getElementById('adminOverlay');
+
+      document.getElementById('openAdminBtn').addEventListener('click', () => {
+        adminOverlay.classList.remove('hidden');
+        adminOverlay.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        updateAdminUiState();
+      });
+
+      document.getElementById('closeAdminBtn').addEventListener('click', () => {
+        adminOverlay.classList.add('hidden');
+        adminOverlay.classList.remove('flex');
+        document.body.style.overflow = '';
+      });
+
+      function updateAdminUiState() {
+        const badge = document.getElementById('adminStatusBadge');
+        const logoutBtn = document.getElementById('adminLogoutBtn');
+        const openLabel = document.getElementById('openAdminLabel');
+        const openAvatarWrap = document.getElementById('openAdminAvatarWrap');
+        const openAvatar = document.getElementById('openAdminAvatar');
+        const openLockSvg = document.getElementById('openAdminLockSvg');
+        const authView = document.getElementById('adminAuthView');
+        const deniedView = document.getElementById('adminDeniedView');
+        const workView = document.getElementById('adminWorkView');
+
+        // Заполнение подсказок Callback URL и Authorized Domain
+        const host = window.location.hostname || 'localhost';
+        const fbCfg = state.fb.config || getGlobalFirebaseConfig();
+        const cbUrl = fbCfg?.authDomain ? `https://${fbCfg.authDomain}/__/auth/handler` : 'https://<authDomain>/__/auth/handler';
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setTxt('setupDomainText', host);
+        setTxt('setupCallbackText', cbUrl);
+        setTxt('accDomainText', host);
+        setTxt('accCallbackText', cbUrl);
+
+        if (state.deniedProfile) {
+          authView.classList.add('hidden');
+          workView.classList.add('hidden');
+          deniedView.classList.remove('hidden');
+          logoutBtn.classList.add('hidden');
+          document.getElementById('deniedLoginText').textContent = `@${state.deniedProfile.login || 'unknown'}`;
+          document.getElementById('deniedIdText').textContent = state.deniedProfile.id ? ` (#${state.deniedProfile.id})` : '';
+          const av = document.getElementById('deniedAvatar');
+          const fbSvg = document.getElementById('deniedFallbackSvg');
+          if (state.deniedProfile.avatarUrl) {
+            av.src = state.deniedProfile.avatarUrl; av.classList.remove('hidden'); fbSvg.classList.add('hidden');
+          } else {
+            av.classList.add('hidden'); fbSvg.classList.remove('hidden');
+          }
+          return;
+        }
+
+        deniedView.classList.add('hidden');
+
+        if (state.authenticated) {
+          authView.classList.add('hidden');
+          workView.classList.remove('hidden');
+          logoutBtn.classList.remove('hidden');
+          const p = state.currentProfile || {};
+          openLabel.textContent = p.login ? `@${p.login} · Админ-панель` : 'Админ-панель';
+          if (p.avatarUrl) {
+            openAvatar.src = p.avatarUrl;
+            openAvatarWrap.classList.remove('hidden');
+            openLockSvg.classList.add('hidden');
+          } else {
+            openAvatarWrap.classList.add('hidden');
+            openLockSvg.classList.remove('hidden');
+          }
+          const methodTxt = state.authMethod === 'oauth' ? 'GitHub OAuth' : 'GitHub PAT';
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span><span>@${escapeHtml(p.login || 'владелец')} · ${methodTxt}</span>`;
+
+          populateAdminTexts();
+          renderAdminMonthPills();
+          renderAdminMedia();
+          renderAccountsTab();
+          initAdminQrUrl();
+          renderAdminQr();
+        } else {
+          authView.classList.remove('hidden');
+          workView.classList.add('hidden');
+          logoutBtn.classList.add('hidden');
+          openLabel.textContent = 'Войти';
+          openAvatarWrap.classList.add('hidden');
+          openLockSvg.classList.remove('hidden');
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-taupe/60"></span><span>Гостевой режим</span>`;
+          // Автоподстановка GitHub repo
+          const det = detectGithubFromLocation();
+          const savedMeta = JSON.parse(localStorage.getItem(STORAGE_GH_META) || 'null');
+          const repoInp = document.getElementById('ghRepoInput');
+          if (!repoInp.value) {
+            if (state.data.repo?.owner && state.data.repo?.repo) repoInp.value = `${state.data.repo.owner}/${state.data.repo.repo}`;
+            else if (savedMeta?.owner && savedMeta?.repo) repoInp.value = `${savedMeta.owner}/${savedMeta.repo}`;
+            else if (det) repoInp.value = `${det.owner}/${det.repo}`;
+          }
+          if (savedMeta?.branch) document.getElementById('ghBranchInput').value = savedMeta.branch;
+          // Показать блок быстрой настройки, если Firebase ещё не подключён
+          document.getElementById('fbSetupBox').classList.toggle('hidden', Boolean(fbCfg));
+        }
+      }
+
+      // Кнопки экрана отказа
+      document.getElementById('deniedSwitchBtn').addEventListener('click', () => {
+        state.deniedProfile = null;
+        updateAdminUiState();
+      });
+      document.getElementById('deniedCloseBtn').addEventListener('click', () => {
+        state.deniedProfile = null;
+        adminOverlay.classList.add('hidden');
+        adminOverlay.classList.remove('flex');
+        document.body.style.overflow = '';
+        updateAdminUiState();
+      });
+
+      // Переключение режима входа: OAuth / PAT
+      const authModeOAuthBtn = document.getElementById('authModeOAuthBtn');
+      const authModePatBtn = document.getElementById('authModePatBtn');
+      authModeOAuthBtn.addEventListener('click', () => {
+        document.getElementById('oauthLoginWrap').classList.remove('hidden');
+        document.getElementById('ghLoginForm').classList.add('hidden');
+        authModeOAuthBtn.classList.add('bg-card', 'text-ink', 'shadow-sm');
+        authModeOAuthBtn.classList.remove('text-taupe');
+        authModePatBtn.classList.remove('bg-card', 'text-ink', 'shadow-sm');
+        authModePatBtn.classList.add('text-taupe');
+      });
+      authModePatBtn.addEventListener('click', () => {
+        document.getElementById('oauthLoginWrap').classList.add('hidden');
+        document.getElementById('ghLoginForm').classList.remove('hidden');
+        authModePatBtn.classList.add('bg-card', 'text-ink', 'shadow-sm');
+        authModePatBtn.classList.remove('text-taupe');
+        authModeOAuthBtn.classList.remove('bg-card', 'text-ink', 'shadow-sm');
+        authModeOAuthBtn.classList.add('text-taupe');
+      });
+
+      // Копирование домена / callback URL
+      document.getElementById('copySetupDomainBtn').addEventListener('click', () => copyTextSafe(window.location.hostname || 'localhost', 'Домен скопирован'));
+      document.getElementById('copySetupCallbackBtn').addEventListener('click', () => copyTextSafe(document.getElementById('setupCallbackText').textContent, 'Callback URL скопирован'));
+      document.getElementById('copyAccDomainBtn').addEventListener('click', () => copyTextSafe(window.location.hostname || 'localhost', 'Домен скопирован'));
+      document.getElementById('copyAccCallbackBtn').addEventListener('click', () => copyTextSafe(document.getElementById('accCallbackText').textContent, 'Callback URL скопирован'));
+
+      // Главный вход через GitHub OAuth (Firebase Auth GithubAuthProvider)
+      async function startGithubOAuth(useRedirect = false) {
+        const errEl = document.getElementById('oauthLoginError');
+        const redHint = document.getElementById('oauthRedirectHint');
+        errEl.classList.add('hidden');
+        redHint.classList.add('hidden');
+
+        const cfg = state.fb.config || getGlobalFirebaseConfig();
+        if (!cfg) {
+          document.getElementById('fbSetupBox').classList.remove('hidden');
+          errEl.textContent = 'Сначала вставьте firebaseConfig JSON ниже, чтобы активировать вход через GitHub.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const btn = document.getElementById('ghOAuthBtn');
+        const lbl = document.getElementById('ghOAuthBtnLabel');
+        btn.disabled = true; lbl.textContent = 'Открытие GitHub...';
+        try {
+          if (!state.fb.auth) await initFirebase(cfg);
+          const fb = await loadFirebaseSdk();
+          const provider = new fb.GithubAuthProvider();
+          if (document.getElementById('oauthRepoScopeCheck').checked) {
+            provider.addScope('repo');
+          }
+          provider.setCustomParameters({ allow_signup: 'false' });
+
+          if (useRedirect) {
+            await fb.signInWithRedirect(state.fb.auth, provider);
+            return;
+          }
+          const result = await fb.signInWithPopup(state.fb.auth, provider);
+          await handleFirebaseOAuthResult(result);
+        } catch (err) {
+          if (err.code === 'auth/popup-blocked') {
+            redHint.classList.remove('hidden');
+          } else if (err.code === 'auth/unauthorized-domain') {
+            errEl.textContent = `Домен ${window.location.hostname} не добавлен в Firebase Console → Authentication → Settings → Authorized domains.`;
+            errEl.classList.remove('hidden');
+          } else if (err.code === 'auth/popup-closed-by-user') {
+            errEl.textContent = 'Окно входа было закрыто.';
+            errEl.classList.remove('hidden');
+          } else {
+            errEl.textContent = err.message || 'Ошибка входа через GitHub.';
+            errEl.classList.remove('hidden');
+          }
+        } finally {
+          btn.disabled = false; lbl.textContent = 'Войти через GitHub';
+        }
+      }
+      document.getElementById('ghOAuthBtn').addEventListener('click', () => startGithubOAuth(false));
+      document.getElementById('ghOAuthRedirectBtn').addEventListener('click', () => startGithubOAuth(true));
+
+      // Ручное подключение Firebase Config из окна входа
+      document.getElementById('fbApplyConfigBtn').addEventListener('click', async () => {
+        try {
+          const cfg = JSON.parse(document.getElementById('fbManualConfigInput').value.trim());
+          if (!cfg.apiKey || !cfg.authDomain) throw new Error();
+          localStorage.setItem(STORAGE_FB_CONFIG, JSON.stringify(cfg));
+          state.data.firebaseConfig = cfg;
+          const ok = await initFirebase(cfg);
+          if (ok) { toast('Firebase подключён! Теперь нажмите «Войти через GitHub».', 'success'); updateAdminUiState(); }
+          else toast('Не удалось подключиться к Firebase', 'error');
+        } catch {
+          toast('Некорректный JSON конфигурации Firebase (нужны apiKey и authDomain)', 'error');
+        }
+      });
+
+      // Резервный вход по GitHub PAT
+      document.getElementById('ghLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('ghLoginError');
+        errEl.classList.add('hidden');
+        const repoStr = document.getElementById('ghRepoInput').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
+        const [owner, repo] = repoStr.split('/');
+        const branch = document.getElementById('ghBranchInput').value.trim() || 'main';
+        const token = document.getElementById('ghTokenInput').value.trim();
+        const remember = document.getElementById('ghRememberCheck').checked;
+
+        if (!owner || !repo) {
+          errEl.textContent = 'Укажите репозиторий в формате owner/repo.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        const btn = document.getElementById('ghLoginSubmit');
+        btn.disabled = true; btn.textContent = 'Проверка...';
+        try {
+          const profile = await fetchGithubUserProfile(token);
+          state.gh = { owner, repo, branch, mediaDir: state.data.repo?.mediaDir || 'media', token };
+          const info = await ghRequest(`/repos/${owner}/${repo}`);
+          const hasPush = Boolean(info.permissions && info.permissions.push === true);
+          if (!hasPush) {
+            throw new Error('У этого токена нет прав на запись (Contents: Read and write) в указанный репозиторий.');
+          }
+          state.data.repo = { owner, repo, branch, mediaDir: state.gh.mediaDir };
+          localStorage.setItem(STORAGE_GH_META, JSON.stringify({ owner, repo, branch }));
+          if (remember) {
+            localStorage.setItem(STORAGE_GH_TOKEN_LOCAL, token);
+            sessionStorage.removeItem(STORAGE_GH_TOKEN_SESSION);
+          } else {
+            sessionStorage.setItem(STORAGE_GH_TOKEN_SESSION, token);
+            localStorage.removeItem(STORAGE_GH_TOKEN_LOCAL);
+          }
+          state.mode = 'github';
+          await verifyAllowlistAndEnter(profile, 'pat', hasPush);
+        } catch (err) {
+          state.gh.token = '';
+          errEl.textContent = err.message || 'Ошибка входа в GitHub.';
+          errEl.classList.remove('hidden');
+        } finally {
+          btn.disabled = false; btn.textContent = 'Войти по токену GitHub';
+        }
+      });
+
+      // Выход
+      async function doLogout(openAuthAfter = false) {
+        state.gh.token = '';
+        localStorage.removeItem(STORAGE_GH_TOKEN_LOCAL);
+        sessionStorage.removeItem(STORAGE_GH_TOKEN_SESSION);
+        sessionStorage.removeItem(STORAGE_GH_OAUTH_TOKEN);
+        if (state.fb.auth && state.fb.user) {
+          try { const fb = await loadFirebaseSdk(); await fb.signOut(state.fb.auth); } catch {}
+        }
+        state.authenticated = false;
+        state.currentProfile = null;
+        state.deniedProfile = null;
+        markDirty(false);
+        toast(openAuthAfter ? 'Вы вышли. Выберите другой аккаунт GitHub.' : 'Вы вышли. Токен удалён с устройства.');
+        updateAdminUiState();
+      }
+      document.getElementById('adminLogoutBtn').addEventListener('click', () => doLogout(false));
+      document.getElementById('accLogoutBtn').addEventListener('click', () => doLogout(false));
+      document.getElementById('accSwitchAccountBtn').addEventListener('click', () => doLogout(true));
+
+      // Вкладки админки
+      document.querySelectorAll('.admin-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.admin-tab').forEach(t => {
+            t.classList.remove('border-gold', 'text-ink');
+            t.classList.add('border-transparent', 'text-taupe');
+          });
+          tab.classList.add('border-gold', 'text-ink');
+          tab.classList.remove('border-transparent', 'text-taupe');
+          document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById(`atab-${tab.dataset.atab}`).classList.remove('hidden');
+          if (tab.dataset.atab === 'qr') renderAdminQr();
+          if (tab.dataset.atab === 'accounts') renderAccountsTab();
+        });
+      });
+
+      /* --- Вкладка 3: Аккаунты GitHub --- */
+      function parseGithubUsernameInput(raw) {
+        return String(raw || '').trim()
+          .replace(/^https?:\/\/github\.com\//i, '')
+          .replace(/^@/, '')
+          .split('/')[0]
+          .split('?')[0]
+          .trim();
+      }
+
+      async function lookupGithubUser(username) {
+        try {
+          const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, {
+            headers: { 'Accept': 'application/vnd.github+json' },
+          });
+          if (res.status === 404) return { error: 'Пользователь GitHub не найден.' };
+          if (!res.ok) return { id: null, login: username, name: username, avatarUrl: '', unverified: true };
+          const u = await res.json();
+          return {
+            id: Number(u.id) || null,
+            login: String(u.login || username),
+            name: String(u.name || u.login || username),
+            avatarUrl: String(u.avatar_url || ''),
+            unverified: false,
+          };
+        } catch {
+          return { id: null, login: username, name: username, avatarUrl: '', unverified: true };
+        }
+      }
+
+      function generateFirestoreRules() {
+        const list = state.data.access?.allowedGithubAccounts || [];
+        const uids = list.map(a => a.firebaseUid).filter(Boolean).map(u => `'${u}'`).join(', ');
+        const ids = list.map(a => a.id).filter(Boolean).map(i => `'${i}'`).join(', ');
+        return `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAllowedEditor() {
+      return request.auth != null && (
+        request.auth.uid in [${uids}] ||
+        (request.auth.token.firebase.identities['github.com'] != null &&
+         request.auth.token.firebase.identities['github.com'].hasAny([${ids}]))
+      );
+    }
+    match /artifacts/{appId}/public/data/{doc=**} {
+      allow read: if true;
+      allow write: if isAllowedEditor();
+    }
+  }
+}`;
+      }
+
+      function renderAccountsTab() {
+        normalizeAccessData(state.data);
+        const p = state.currentProfile || {};
+        document.getElementById('accCurrentLogin').textContent = p.login ? `@${p.login}` : 'Не определено';
+        document.getElementById('accCurrentRoleBadge').textContent = p.role === 'owner' ? 'Владелец' : 'Редактор';
+        document.getElementById('accCurrentMethodBadge').textContent = state.authMethod === 'oauth' ? 'GitHub OAuth' : 'GitHub Token (PAT)';
+        document.getElementById('accCurrentMeta').textContent = `ID: ${p.id || 'не проверен'}${p.firebaseUid ? ' · UID привязан' : ''}`;
+        const av = document.getElementById('accCurrentAvatar');
+        const fb = document.getElementById('accCurrentFallback');
+        if (p.avatarUrl) { av.src = p.avatarUrl; av.classList.remove('hidden'); fb.classList.add('hidden'); }
+        else { av.classList.add('hidden'); fb.classList.remove('hidden'); }
+
+        document.getElementById('chkEnforceAllowlist').checked = Boolean(state.data.access.enforceAllowlist);
+
+        const repo = state.data.repo || {};
+        document.getElementById('cfgRepoInput').value = (repo.owner && repo.repo) ? `${repo.owner}/${repo.repo}` : '';
+        document.getElementById('cfgBranchInput').value = repo.branch || 'main';
+        document.getElementById('cfgMediaDirInput').value = repo.mediaDir || 'media';
+        document.getElementById('openCollaboratorsLink').href = (repo.owner && repo.repo)
+          ? `https://github.com/${repo.owner}/${repo.repo}/settings/access`
+          : 'https://github.com';
+
+        const fbCfg = state.fb.config || getGlobalFirebaseConfig();
+        document.getElementById('accFbConfigInput').value = fbCfg ? JSON.stringify(fbCfg, null, 2) : '';
+        document.getElementById('firestoreRulesPreview').textContent = generateFirestoreRules();
+
+        const listEl = document.getElementById('allowedAccountsList');
+        const list = state.data.access.allowedGithubAccounts;
+        if (!list.length) {
+          listEl.innerHTML = `<p class="text-xs text-taupe bg-paper border border-line rounded-xl p-3">Список пока пуст.</p>`;
+          return;
+        }
+        listEl.innerHTML = list.map((a, idx) => `
+          <div class="bg-paper border border-line rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-full overflow-hidden border border-line bg-card flex-shrink-0 flex items-center justify-center">
+                ${a.avatarUrl ? `<img src="${escapeHtml(a.avatarUrl)}" class="w-full h-full object-cover" />` : `<span class="text-xs text-gold font-serif">${escapeHtml((a.login || '?')[0].toUpperCase())}</span>`}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-semibold text-ink">@${escapeHtml(a.login)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] border ${a.role === 'owner' ? 'bg-gold/15 border-gold/50 text-ink' : 'bg-card border-line text-taupe'}">
+                    ${a.role === 'owner' ? 'Владелец' : 'Редактор'}
+                  </span>
+                </div>
+                <p class="text-[10px] text-taupe">ID: ${a.id ? escapeHtml(a.id) : 'не проверен'} · добавлен ${escapeHtml(a.addedAt || '—')}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <button type="button" data-accrep="${idx}" class="px-2.5 py-1 rounded-lg border border-line bg-card hover:border-gold text-ink">Заменить</button>
+              ${a.role !== 'owner' ? `<button type="button" data-accown="${idx}" class="px-2.5 py-1 rounded-lg border border-line bg-card hover:border-gold text-taupe hover:text-ink">Сделать владельцем</button>` : ''}
+              <button type="button" data-accdel="${idx}" class="px-2.5 py-1 rounded-lg border border-line bg-card text-red-700 hover:bg-red-50">Удалить</button>
+            </div>
+          </div>
+        `).join('');
+
+        // Открытие модального окна замены аккаунта GitHub (вместо старого незакрытого prompt-обработчика)
+        listEl.querySelectorAll('[data-accrep]').forEach(btn => btn.addEventListener('click', () => {
+          replaceAccountIdx = Number(btn.dataset.accrep);
+          const inp = document.getElementById('replaceAccInput');
+          inp.value = '';
+          const modal = document.getElementById('replaceAccountModal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          inp.focus();
+        }));
+
+        listEl.querySelectorAll('[data-accown]').forEach(btn => btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.accown);
+          state.data.access.allowedGithubAccounts.forEach((x, i) => { x.role = i === idx ? 'owner' : 'editor'; });
+          markDirty(true);
+          renderAccountsTab();
+          toast('Роль владельца передана. Не забудьте сохранить.');
+        }));
+
+        listEl.querySelectorAll('[data-accdel]').forEach(btn => btn.addEventListener('click', async () => {
+          const idx = Number(btn.dataset.accdel);
+          const listArr = state.data.access.allowedGithubAccounts;
+          if (listArr.length <= 1) return toast('Нельзя удалить последний единственный аккаунт.', 'error');
+          const target = listArr[idx];
+          const ok = await confirmDialog('Удалить аккаунт?', `Аккаунт @${target.login} больше не сможет входить в админ-панель.`);
+          if (!ok) return;
+          listArr.splice(idx, 1);
+          markDirty(true);
+          renderAccountsTab();
+          toast('Аккаунт удалён из списка. Нажмите «Сохранить».');
+        }));
+      }
+
+      document.getElementById('chkEnforceAllowlist').addEventListener('change', (e) => {
+        state.data.access.enforceAllowlist = e.target.checked;
+        markDirty(true);
+      });
+
+      document.getElementById('addGhUserBtn').addEventListener('click', async () => {
+        const inp = document.getElementById('addGhUserInput');
+        const uname = parseGithubUsernameInput(inp.value);
+        if (!uname) return toast('Введите GitHub username', 'error');
+        const btn = document.getElementById('addGhUserBtn');
+        btn.disabled = true; btn.textContent = 'Поиск...';
+        try {
+          const found = await lookupGithubUser(uname);
+          if (found.error) return toast(found.error, 'error');
+          const exists = state.data.access.allowedGithubAccounts.some(a =>
+            (found.id && a.id && Number(a.id) === Number(found.id)) || a.login.toLowerCase() === found.login.toLowerCase()
+          );
+          if (exists) return toast(`@${found.login} уже есть в списке`, 'error');
+          state.data.access.allowedGithubAccounts.push({
+            id: found.id,
+            login: found.login,
+            name: found.name,
+            avatarUrl: found.avatarUrl,
+            role: document.getElementById('addGhRoleSelect').value,
+            addedAt: new Date().toISOString().slice(0, 10),
+            firebaseUid: '',
+          });
+          inp.value = '';
+          markDirty(true);
+          renderAccountsTab();
+          toast(found.unverified ? `Добавлен @${found.login} (ID не проверен из-за лимита API)` : `Добавлен @${found.login}`, 'success');
+        } finally {
+          btn.disabled = false; btn.textContent = 'Найти и добавить';
+        }
+      });
+
+      document.getElementById('checkRepoBtn').addEventListener('click', async () => {
+        const resEl = document.getElementById('checkRepoResult');
+        const raw = document.getElementById('cfgRepoInput').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
+        const [owner, repo] = raw.split('/');
+        const branch = document.getElementById('cfgBranchInput').value.trim() || 'main';
+        const mediaDir = document.getElementById('cfgMediaDirInput').value.trim() || 'media';
+        if (!owner || !repo) return toast('Укажите репозиторий в формате owner/repo', 'error');
+        resEl.textContent = 'Проверка...';
+        try {
+          state.gh.owner = owner; state.gh.repo = repo; state.gh.branch = branch; state.gh.mediaDir = mediaDir;
+          const info = await ghRequest(`/repos/${owner}/${repo}`);
+          const canPush = Boolean(info.permissions && info.permissions.push);
+          state.data.repo = { owner, repo, branch, mediaDir };
+          markDirty(true);
+          resEl.textContent = canPush ? `✓ Репозиторий доступен (есть права записи)` : `⚠ Только чтение (нет прав push)`;
+          resEl.className = canPush ? 'text-xs text-emerald-700' : 'text-xs text-amber-700';
+          document.getElementById('openCollaboratorsLink').href = `https://github.com/${owner}/${repo}/settings/access`;
+        } catch (err) {
+          resEl.textContent = err.message;
+          resEl.className = 'text-xs text-red-700';
+        }
+      });
+
+      document.getElementById('accSaveFbConfigBtn').addEventListener('click', async () => {
+        try {
+          const cfg = JSON.parse(document.getElementById('accFbConfigInput').value.trim());
+          localStorage.setItem(STORAGE_FB_CONFIG, JSON.stringify(cfg));
+          state.data.firebaseConfig = cfg;
+          markDirty(true);
+          await initFirebase(cfg);
+          updateAdminUiState();
+          toast('firebaseConfig обновлён', 'success');
+        } catch {
+          toast('Некорректный JSON', 'error');
+        }
+      });
+
+      document.getElementById('copyFirestoreRulesBtn').addEventListener('click', () => {
+        copyTextSafe(generateFirestoreRules(), 'Firestore Security Rules скопированы');
+      });
+
+      document.getElementById('copyConfigSnippetBtn').addEventListener('click', () => {
+        const snippet = {
+          repo: state.data.repo,
+          access: state.data.access,
+          firebaseConfig: state.data.firebaseConfig || getGlobalFirebaseConfig() || null,
+        };
+        copyTextSafe(JSON.stringify(snippet, null, 2), 'Сниппет конфига скопирован');
+      });
+
+      document.getElementById('discardChangesBtn').addEventListener('click', () => {
+        if (state.savedSnapshot) {
+          state.data = JSON.parse(state.savedSnapshot);
+          markDirty(false);
+          renderPublic();
+          populateAdminTexts();
+          renderAdminMonthPills();
+          renderAdminMedia();
+          renderAccountsTab();
+          toast('Несохранённые изменения сброшены');
+        }
+      });
+
+      /* Модалка замены аккаунта GitHub (вместо prompt) */
+      const replaceAccountModal = document.getElementById('replaceAccountModal');
+      const closeReplaceAccModal = () => {
+        replaceAccountIdx = null;
+        replaceAccountModal.classList.add('hidden');
+        replaceAccountModal.classList.remove('flex');
+      };
+      document.getElementById('closeReplaceAccBtn').addEventListener('click', closeReplaceAccModal);
+      document.getElementById('cancelReplaceAccBtn').addEventListener('click', closeReplaceAccModal);
+      document.getElementById('saveReplaceAccBtn').addEventListener('click', async () => {
+        if (replaceAccountIdx === null) return closeReplaceAccModal();
+        const raw = document.getElementById('replaceAccInput').value;
+        const uname = parseGithubUsernameInput(raw);
+        if (!uname) return toast('Некорректный логин', 'error');
+        const btn = document.getElementById('saveReplaceAccBtn');
+        btn.disabled = true; btn.textContent = 'Поиск...';
+        try {
+          const found = await lookupGithubUser(uname);
+          if (found.error) return toast(found.error, 'error');
+          state.data.access.allowedGithubAccounts[replaceAccountIdx] = {
+            ...state.data.access.allowedGithubAccounts[replaceAccountIdx],
+            id: found.id,
+            login: found.login,
+            name: found.name,
+            avatarUrl: found.avatarUrl,
+            firebaseUid: '',
+            addedAt: new Date().toISOString().slice(0, 10),
+          };
+          markDirty(true);
+          renderAccountsTab();
+          closeReplaceAccModal();
+          toast(`Заменено на @${found.login}. Не забудьте нажать «Сохранить».`, 'success');
+        } finally {
+          btn.disabled = false; btn.textContent = 'Найти и заменить';
+        }
+      });
+
+      /* --- Вкладка 1: Тексты --- */
+      function populateAdminTexts() {
+        const cfg = state.data.config;
+        document.getElementById('inpHeroTitle').value = cfg.heroTitle || '';
+        document.getElementById('inpSectionHeading').value = cfg.sectionHeading || '';
+        document.getElementById('inpPara1').value = cfg.para1 || '';
+        document.getElementById('inpPara2').value = cfg.para2 || '';
+        document.getElementById('inpQrCaption').value = cfg.qrCaption || '';
+        document.getElementById('inpFooterSign').value = cfg.footerSign || '';
+        document.getElementById('inpFooterYear').value = cfg.footerYear || '2026';
+        document.getElementById('chkHideEmptyMonths').checked = Boolean(cfg.hideEmptyMonths);
+        document.getElementById('chkShowQrBlock').checked = cfg.showQrBlock !== false;
+
+        const list = document.getElementById('adminMonthsTextList');
+        list.innerHTML = (cfg.months || DEFAULT_MONTHS).map((m, idx) => `
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-paper border border-line rounded-xl p-2.5">
+            <span class="sm:col-span-1 font-serif text-gold text-lg text-center">${escapeHtml(m.key)}</span>
+            <input type="text" data-mname="${idx}" value="${escapeHtml(m.name)}" class="sm:col-span-3 rounded-lg border border-line bg-card px-2.5 py-1.5 text-sm focus:outline-none focus:border-gold" />
+            <input type="text" data-mquote="${idx}" value="${escapeHtml(m.quote || '')}" placeholder="Поэтичное описание..." class="sm:col-span-8 rounded-lg border border-line bg-card px-2.5 py-1.5 text-sm focus:outline-none focus:border-gold" />
+          </div>
+        `).join('');
+
+        // Авто-отслеживание правок
+        document.querySelectorAll('#atab-texts input, #atab-texts textarea').forEach(el => {
+          el.oninput = () => { syncTextsFromInputs(); markDirty(true); };
+          el.onchange = () => { syncTextsFromInputs(); markDirty(true); };
+        });
+      }
+
+      function syncTextsFromInputs() {
+        const cfg = state.data.config;
+        cfg.heroTitle = document.getElementById('inpHeroTitle').value;
+        cfg.sectionHeading = document.getElementById('inpSectionHeading').value;
+        cfg.para1 = document.getElementById('inpPara1').value;
+        cfg.para2 = document.getElementById('inpPara2').value;
+        cfg.qrCaption = document.getElementById('inpQrCaption').value;
+        cfg.footerSign = document.getElementById('inpFooterSign').value;
+        cfg.footerYear = document.getElementById('inpFooterYear').value;
+        cfg.hideEmptyMonths = document.getElementById('chkHideEmptyMonths').checked;
+        cfg.showQrBlock = document.getElementById('chkShowQrBlock').checked;
+        document.querySelectorAll('[data-mname]').forEach(el => { cfg.months[Number(el.dataset.mname)].name = el.value; });
+        document.querySelectorAll('[data-mquote]').forEach(el => { cfg.months[Number(el.dataset.mquote)].quote = el.value; });
+        renderPublic();
+      }
+
+      /* --- Вкладка 2: Фото и видео --- */
+      function renderAdminMonthPills() {
+        const wrap = document.getElementById('adminMonthPills');
+        const months = state.data.config.months || DEFAULT_MONTHS;
+        wrap.innerHTML = months.map(m => {
+          const count = state.data.items.filter(x => Number(x.month) === Number(m.num)).length;
+          const active = Number(state.adminMonth) === Number(m.num);
+          return `<button type="button" data-am="${m.num}" class="flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs border transition-colors ${active ? 'bg-ink text-card border-ink' : 'bg-card text-taupe border-line hover:text-ink'}">
+            <span>${escapeHtml(m.short)}</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] ${active ? 'bg-white/20 text-card' : 'bg-paper text-taupe'}">${count}</span>
+          </button>`;
+        }).join('');
+        wrap.querySelectorAll('[data-am]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.adminMonth = Number(btn.dataset.am);
+            renderAdminMonthPills();
+            renderAdminMedia();
+          });
+        });
+      }
+
+      function renderAdminMedia() {
+        const listEl = document.getElementById('adminMediaList');
+        const items = state.data.items
+          .filter(x => Number(x.month) === Number(state.adminMonth))
+          .sort((a, b) => (a.order || 0) - (b.order || 0));
+
+        if (items.length === 0) {
+          listEl.innerHTML = `<div class="bg-card border border-line rounded-2xl p-8 text-center text-sm text-taupe">В этом месяце пока нет фото или видео.</div>`;
+          return;
+        }
+
+        const monthsOpts = (state.data.config.months || DEFAULT_MONTHS)
+          .map(m => `<option value="${m.num}" ${Number(m.num) === Number(state.adminMonth) ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('');
+
+        listEl.innerHTML = items.map((it, idx) => {
+          const src = sanitizeUrl(it.src);
+          const ytId = getYouTubeId(it.src);
+          let thumb = '';
+          if (it.demo || (!src && !ytId)) thumb = `<div class="w-full h-full flex items-center justify-center bg-paper text-[10px] text-taupe">демо</div>`;
+          else if (it.type === 'photo') thumb = `<img src="${escapeHtml(src)}" class="w-full h-full object-cover" />`;
+          else if (ytId) thumb = `<img src="https://img.youtube.com/vi/${escapeHtml(ytId)}/default.jpg" class="w-full h-full object-cover" />`;
+          else thumb = `<video src="${escapeHtml(src)}" muted class="w-full h-full object-cover"></video>`;
+
+          return `
+            <div class="bg-card border border-line rounded-xl p-3 flex flex-col sm:flex-row gap-3 items-start sm:items-center" data-row="${escapeHtml(it.id)}">
+              <div class="w-24 h-18 aspect-[4/3] rounded-lg overflow-hidden bg-paper border border-line flex-shrink-0">${thumb}</div>
+              <div class="flex-1 min-w-0 w-full space-y-2">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <input type="text" data-ecap="${escapeHtml(it.id)}" value="${escapeHtml(it.caption || '')}" placeholder="Подпись..." class="sm:col-span-2 rounded-lg border border-line bg-paper px-2.5 py-1.5 text-xs focus:outline-none focus:border-gold" />
+                  <input type="text" data-edate="${escapeHtml(it.id)}" value="${escapeHtml(it.date || '')}" placeholder="Дата..." class="rounded-lg border border-line bg-paper px-2.5 py-1.5 text-xs focus:outline-none focus:border-gold" />
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                  <button type="button" data-efav="${escapeHtml(it.id)}" class="px-2.5 py-1 rounded-lg border ${it.fav ? 'border-gold bg-gold/15 text-ink' : 'border-line text-taupe'}">
+                    ${it.fav ? '♥ Любимое' : '♡ В любимые'}
+                  </button>
+                  <select data-emove="${escapeHtml(it.id)}" class="rounded-lg border border-line bg-paper px-2 py-1 text-[11px] focus:outline-none">${monthsOpts}</select>
+                  <button type="button" data-eup="${escapeHtml(it.id)}" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 rounded-lg border border-line disabled:opacity-35">↑</button>
+                  <button type="button" data-edown="${escapeHtml(it.id)}" ${idx === items.length - 1 ? 'disabled' : ''} class="px-2 py-1 rounded-lg border border-line disabled:opacity-35">↓</button>
+                  <button type="button" data-erep="${escapeHtml(it.id)}" class="px-2.5 py-1 rounded-lg border border-line text-taupe hover:text-ink">Заменить файл</button>
+                  <button type="button" data-edel="${escapeHtml(it.id)}" class="px-2.5 py-1 rounded-lg border border-line text-red-700 hover:bg-red-50 ml-auto">Удалить</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Слушатели
+        listEl.querySelectorAll('[data-ecap]').forEach(el => el.addEventListener('change', () => {
+          const it = state.data.items.find(x => x.id === el.dataset.ecap);
+          if (it) { it.caption = el.value; onItemChanged(it); }
+        }));
+        listEl.querySelectorAll('[data-edate]').forEach(el => el.addEventListener('change', () => {
+          const it = state.data.items.find(x => x.id === el.dataset.edate);
+          if (it) { it.date = el.value; onItemChanged(it); }
+        }));
+        listEl.querySelectorAll('[data-efav]').forEach(el => el.addEventListener('click', () => {
+          const it = state.data.items.find(x => x.id === el.dataset.efav);
+          if (it) { it.fav = !it.fav; onItemChanged(it); renderAdminMedia(); }
+        }));
+        listEl.querySelectorAll('[data-emove]').forEach(el => el.addEventListener('change', () => {
+          const it = state.data.items.find(x => x.id === el.dataset.emove);
+          if (it) { it.month = Number(el.value); onItemChanged(it); renderAdminMonthPills(); renderAdminMedia(); }
+        }));
+        listEl.querySelectorAll('[data-eup]').forEach(el => el.addEventListener('click', () => reorderItem(el.dataset.eup, -1)));
+        listEl.querySelectorAll('[data-edown]').forEach(el => el.addEventListener('click', () => reorderItem(el.dataset.edown, 1)));
+        listEl.querySelectorAll('[data-erep]').forEach(el => el.addEventListener('click', () => {
+          state.replaceItemId = el.dataset.erep;
+          document.getElementById('replaceFileInput').click();
+        }));
+        listEl.querySelectorAll('[data-edel]').forEach(el => el.addEventListener('click', () => deleteItemFlow(el.dataset.edel)));
+      }
+
+      async function onItemChanged(item) {
+        if (state.mode === 'firebase' && state.authenticated) {
+          try { await fbSaveItem(item); toast('Изменение сохранено'); } catch (e) { toast(e.message, 'error'); }
+        } else {
+          markDirty(true);
+        }
+        renderPublicMonths();
+      }
+
+      function reorderItem(id, dir) {
+        const list = state.data.items.filter(x => Number(x.month) === Number(state.adminMonth)).sort((a, b) => (a.order || 0) - (b.order || 0));
+        const idx = list.findIndex(x => x.id === id);
+        const target = idx + dir;
+        if (idx === -1 || target < 0 || target >= list.length) return;
+        const tmp = list[idx]; list[idx] = list[target]; list[target] = tmp;
+        list.forEach((x, i) => { x.order = i + 1; });
+        markDirty(true);
+        renderAdminMedia();
+        renderPublicMonths();
+      }
+
+      async function deleteItemFlow(id) {
+        const it = state.data.items.find(x => x.id === id);
+        if (!it) return;
+        const ok = await confirmDialog('Удалить элемент?', `«${it.caption || 'Без подписи'}» будет удалено из архива.`);
+        if (!ok) return;
+        try {
+          if (state.mode === 'github' && it.src && it.src.startsWith('./media/')) {
+            await ghDeleteFile(it.src.replace('./', ''), `Удаление ${it.src}`);
+          } else if (state.mode === 'firebase') {
+            await fbDeleteItem(id);
+          }
+          state.data.items = state.data.items.filter(x => x.id !== id);
+          if (state.mode === 'github') markDirty(true);
+          renderAdminMonthPills();
+          renderAdminMedia();
+          renderPublicMonths();
+          toast('Удалено');
+        } catch (err) {
+          toast(err.message || 'Ошибка удаления', 'error');
+        }
+      }
+
+      // Очистка всех демо-примеров
+      document.getElementById('clearDemoBtn').addEventListener('click', async () => {
+        const demos = state.data.items.filter(x => x.demo);
+        if (!demos.length) return toast('Демо-примеров уже нет.');
+        const ok = await confirmDialog('Удалить все демо-примеры?', `Будет удалено ${demos.length} встроенных примеров. Ваши реальные фото не затронутся.`);
+        if (!ok) return;
+        if (state.mode === 'firebase') {
+          for (const d of demos) { try { await fbDeleteItem(d.id); } catch {} }
+        }
+        state.data.items = state.data.items.filter(x => !x.demo);
+        if (state.mode === 'github') markDirty(true);
+        renderAdminMonthPills();
+        renderAdminMedia();
+        renderPublicMonths();
+        toast('Демо-примеры удалены');
+      });
+
+      // Загрузка файлов (с телефона / ПК / drag-and-drop)
+      async function handleFilesUpload(files, replaceId = null) {
+        if (!files || !files.length) return;
+        const prog = document.getElementById('uploadProgressText');
+        prog.classList.remove('hidden');
+        const compress = document.getElementById('chkCompressPhotos').checked;
+        const monthObj = (state.data.config.months || DEFAULT_MONTHS).find(m => Number(m.num) === Number(state.adminMonth)) || DEFAULT_MONTHS[0];
+
+        try {
+          for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            prog.textContent = `Загрузка ${i + 1} из ${files.length}...`;
+            const isVideo = file.type.startsWith('video/');
+
+            if (isVideo && state.mode === 'firebase') {
+              toast('В режиме Firebase тяжёлые видео лучше добавлять по ссылке (YouTube/mp4).', 'error');
+              continue;
+            }
+            if (isVideo && file.size > 20 * 1024 * 1024) {
+              toast(`Видео «${file.name}» больше 20 МБ — для GitHub лучше загрузить его на YouTube по ссылке.`, 'error');
+              continue;
+            }
+
+            let finalSrc = '';
+            if (state.mode === 'github') {
+              let b64 = '';
+              if (!isVideo && compress) {
+                const dUrl = await compressImage(file, 1400, 0.82);
+                b64 = dataUrlToBase64(dUrl);
+              } else {
+                const buf = await file.arrayBuffer();
+                b64 = arrayBufferToBase64(buf);
+              }
+              const fname = safeFilename(file.name);
+              const mediaDir = (state.data.repo?.mediaDir || state.gh.mediaDir || 'media').replace(/^\/+|\/+$/g, '') || 'media';
+              const repoPath = `${mediaDir}/${monthObj.key}/${fname}`;
+              await ghPutFile(repoPath, b64, `Добавлен файл ${fname}`);
+              finalSrc = `./${repoPath}`;
+            } else {
+              // Firebase: сжатие <= 220 КБ
+              finalSrc = await compressImage(file, 960, 0.78, 220 * 1024);
+            }
+
+            if (replaceId) {
+              const target = state.data.items.find(x => x.id === replaceId);
+              if (target) {
+                target.src = finalSrc;
+                target.type = isVideo ? 'video' : 'photo';
+                target.demo = false;
+                if (state.mode === 'firebase') await fbSaveItem(target);
+                else markDirty(true);
+              }
+            } else {
+              const newItem = {
+                id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                month: monthObj.num,
+                type: isVideo ? 'video' : 'photo',
+                src: finalSrc,
+                date: monthObj.name,
+                caption: 'Тёплый момент',
+                fav: false,
+                demo: false,
+                order: state.data.items.filter(x => Number(x.month) === Number(monthObj.num)).length + 1,
+              };
+              state.data.items.push(newItem);
+              if (state.mode === 'firebase') await fbSaveItem(newItem);
+              else markDirty(true);
+            }
+          }
+          renderAdminMonthPills();
+          renderAdminMedia();
+          renderPublicMonths();
+          toast('Файлы успешно загружены!', 'success');
+        } catch (err) {
+          toast(err.message || 'Ошибка загрузки', 'error');
+        } finally {
+          prog.classList.add('hidden');
+          state.replaceItemId = null;
+        }
+      }
+
+      document.getElementById('adminFileUpload').addEventListener('change', (e) => {
+        handleFilesUpload(Array.from(e.target.files || []));
+        e.target.value = '';
+      });
+      document.getElementById('replaceFileInput').addEventListener('change', (e) => {
+        handleFilesUpload(Array.from(e.target.files || []), state.replaceItemId);
+        e.target.value = '';
+      });
+
+      const dropZone = document.getElementById('dropZone');
+      dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('bg-paper', 'border-gold'); });
+      dropZone.addEventListener('dragleave', () => dropZone.classList.remove('bg-paper', 'border-gold'));
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('bg-paper', 'border-gold');
+        handleFilesUpload(Array.from(e.dataTransfer.files || []));
+      });
+
+      // Модалка «Добавить по ссылке»
+      const addUrlModal = document.getElementById('addUrlModal');
+      document.getElementById('openAddUrlModalBtn').addEventListener('click', () => {
+        addUrlModal.classList.remove('hidden'); addUrlModal.classList.add('flex');
+      });
+      const closeUrlModal = () => { addUrlModal.classList.add('hidden'); addUrlModal.classList.remove('flex'); };
+      document.getElementById('closeUrlModalBtn').addEventListener('click', closeUrlModal);
+      document.getElementById('cancelUrlModalBtn').addEventListener('click', closeUrlModal);
+      document.getElementById('saveUrlModalBtn').addEventListener('click', async () => {
+        const url = document.getElementById('urlModalInput').value.trim();
+        if (!url || !sanitizeUrl(url)) return toast('Введите корректную ссылку (http/https)', 'error');
+        let type = document.getElementById('urlModalType').value;
+        if (type === 'auto') {
+          type = (getYouTubeId(url) || /\.(mp4|webm|mov)(\?|$)/i.test(url)) ? 'video' : 'photo';
+        }
+        const monthObj = (state.data.config.months || DEFAULT_MONTHS).find(m => Number(m.num) === Number(state.adminMonth)) || DEFAULT_MONTHS[0];
+        const newItem = {
+          id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          month: monthObj.num,
+          type,
+          src: url,
+          duration: document.getElementById('urlModalDuration').value.trim(),
+          date: document.getElementById('urlModalDate').value.trim() || monthObj.name,
+          caption: document.getElementById('urlModalCaption').value.trim() || 'Тёплый момент',
+          fav: false,
+          demo: false,
+          order: state.data.items.filter(x => Number(x.month) === Number(monthObj.num)).length + 1,
+        };
+        state.data.items.push(newItem);
+        if (state.mode === 'firebase') await fbSaveItem(newItem);
+        else markDirty(true);
+        document.getElementById('urlModalInput').value = '';
+        document.getElementById('urlModalDuration').value = '';
+        document.getElementById('urlModalDate').value = '';
+        document.getElementById('urlModalCaption').value = '';
+        document.getElementById('urlModalType').value = 'auto';
+        closeUrlModal();
+        renderAdminMonthPills();
+        renderAdminMedia();
+        renderPublicMonths();
+        toast('Добавлено!', 'success');
+      });
+
+      // Кнопка «Сохранить» в плавающей полоске
+      document.getElementById('saveAllBtn').addEventListener('click', async () => {
+        const btn = document.getElementById('saveAllBtn');
+        btn.disabled = true; btn.textContent = 'Сохранение...';
+        try {
+          if (state.mode === 'github') await ghSaveDataJson();
+          else if (state.mode === 'firebase') await fbSaveConfig();
+        } catch (err) {
+          toast(err.message || 'Ошибка сохранения', 'error');
+        } finally {
+          btn.disabled = false; btn.textContent = 'Сохранить';
+        }
+      });
+
+      /* --- Вкладка 3: QR-код --- */
+      function initAdminQrUrl() {
+        const inp = document.getElementById('adminQrUrl');
+        if (!inp.value) {
+          inp.value = (state.mode === 'github' && state.gh.owner && state.gh.repo)
+            ? `https://${state.gh.owner}.github.io/${state.gh.repo}/`
+            : window.location.href;
+        }
+      }
+      function renderAdminQr() {
+        const box = document.getElementById('adminQrPreview');
+        box.innerHTML = '';
+        const url = document.getElementById('adminQrUrl').value.trim() || window.location.href;
+        if (typeof QRCode === 'undefined') {
+          box.innerHTML = `<span class="text-xs text-taupe text-center">Библиотека QR недоступна</span>`;
+          return;
+        }
+        new QRCode(box, {
+          text: url,
+          width: 192,
+          height: 192,
+          colorDark: document.getElementById('adminQrDarkColor').value,
+          colorLight: document.getElementById('adminQrLightColor').value,
+          correctLevel: QRCode.CorrectLevel.H,
+        });
+      }
+      document.getElementById('adminQrGenBtn').addEventListener('click', renderAdminQr);
+      document.getElementById('adminQrDarkColor').addEventListener('change', renderAdminQr);
+      document.getElementById('adminQrLightColor').addEventListener('change', renderAdminQr);
+      document.getElementById('adminQrDownloadBtn').addEventListener('click', () => {
+        const box = document.getElementById('adminQrPreview');
+        const srcEl = box.querySelector('canvas') || box.querySelector('img');
+        if (!srcEl) return toast('Сначала создайте QR-код', 'error');
+        const out = document.createElement('canvas');
+        const size = 1024, pad = 96;
+        out.width = size + pad * 2;
+        out.height = size + pad * 2;
+        const ctx = out.getContext('2d');
+        ctx.fillStyle = document.getElementById('adminQrLightColor').value;
+        ctx.fillRect(0, 0, out.width, out.height);
+        ctx.drawImage(srcEl, pad, pad, size, size);
+        const a = document.createElement('a');
+        a.download = 'qr-novy-god-2026-print.png';
+        a.href = out.toDataURL('image/png');
+        a.click();
+        toast('QR-код скачан (1024×1024 PNG)', 'success');
+      });
+
+      /* --- Вкладка 4: Экспорт / Импорт data.json --- */
+      document.getElementById('exportDataBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'data.json';
+        a.click();
+        toast('Бэкап data.json скачан');
+      });
+      document.getElementById('importDataInput').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const json = JSON.parse(await file.text());
+          if (!json.config || !Array.isArray(json.items)) throw new Error();
+          state.data = json;
+          markDirty(true);
+          renderPublic();
+          populateAdminTexts();
+          renderAdminMonthPills();
+          renderAdminMedia();
+          toast('data.json импортирован. Не забудьте нажать «Сохранить изменения».', 'success');
+        } catch {
+          toast('Некорректный файл data.json', 'error');
+        }
+        e.target.value = '';
+      });
+
+      /* =========================================================
+         11. ЗАПУСК ПРИЛОЖЕНИЯ
+         ========================================================= */
+      async function boot() {
+        try {
+          await ghLoadPublicData();
+          normalizeAccessData(state.data);
+          state.savedSnapshot = JSON.stringify(state.data);
+          if (state.data.repo?.owner && state.data.repo?.repo) {
+            state.gh.owner = state.data.repo.owner;
+            state.gh.repo = state.data.repo.repo;
+            state.gh.branch = state.data.repo.branch || 'main';
+            state.gh.mediaDir = state.data.repo.mediaDir || 'media';
+          }
+
+          const fbCfg = getGlobalFirebaseConfig();
+          if (fbCfg) {
+            await initFirebase(fbCfg);
+          }
+
+          // Проверка сохранённого GitHub токена (если Firebase не выполнил OAuth-вход)
+          if (!state.authenticated) {
+            const savedToken = localStorage.getItem(STORAGE_GH_TOKEN_LOCAL) || sessionStorage.getItem(STORAGE_GH_TOKEN_SESSION) || sessionStorage.getItem(STORAGE_GH_OAUTH_TOKEN);
+            const savedMeta = JSON.parse(localStorage.getItem(STORAGE_GH_META) || 'null');
+            if (savedToken && savedMeta?.owner && savedMeta?.repo) {
+              state.gh = { ...savedMeta, mediaDir: state.data.repo?.mediaDir || 'media', token: savedToken };
+              state.mode = 'github';
+              try {
+                const profile = await fetchGithubUserProfile(savedToken);
+                await verifyAllowlistAndEnter(profile, sessionStorage.getItem(STORAGE_GH_OAUTH_TOKEN) ? 'oauth' : 'pat', true);
+              } catch {}
+            }
+          }
+        } catch (err) {
+          console.warn('Ошибка при запуске:', err);
+        } finally {
+          renderPublic();
+        }
+      }
+
+      window.addEventListener('load', boot);
+    })();
+  </script>
+</body>
+</html>

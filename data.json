@@ -1,0 +1,279 @@
+{
+  "config": {
+    "heroTitle": "С Новым 2027 годом!",
+    "para1": "Пусть этот год будет наполнен теплом, уютом и самыми радостными моментами.",
+    "para2": "Спасибо за то, что была частью уходящего года. Пусть впереди ждёт много улыбок, вдохновения и счастливых дней!",
+    "sectionHeading": "Наши моменты по месяцам",
+    "qrCaption": "Отсканируй, чтобы посмотреть фото и видео",
+    "footerSign": "С теплом",
+    "footerYear": "2026",
+    "hideEmptyMonths": false,
+    "showQrBlock": true,
+    "months": [
+      {
+        "num": 1,
+        "key": "01",
+        "short": "Янв",
+        "name": "Январь",
+        "season": "winter",
+        "quote": "Начало года, тихие вечера и тёплые планы."
+      },
+      {
+        "num": 2,
+        "key": "02",
+        "short": "Фев",
+        "name": "Февраль",
+        "season": "winter",
+        "quote": "Хрустящий воздух, шарфы и ожидание весны."
+      },
+      {
+        "num": 3,
+        "key": "03",
+        "short": "Мар",
+        "name": "Март",
+        "season": "spring",
+        "quote": "Первое мягкое солнце и длинные прогулки."
+      },
+      {
+        "num": 4,
+        "key": "04",
+        "short": "Апр",
+        "name": "Апрель",
+        "season": "spring",
+        "quote": "Светлые утра, кофе с собой и лёгкость."
+      },
+      {
+        "num": 5,
+        "key": "05",
+        "short": "Май",
+        "name": "Май",
+        "season": "spring",
+        "quote": "Цветение, смех и тёплые вечера до темноты."
+      },
+      {
+        "num": 6,
+        "key": "06",
+        "short": "Июн",
+        "name": "Июнь",
+        "season": "summer",
+        "quote": "Начало лета и ощущение свободы."
+      },
+      {
+        "num": 7,
+        "key": "07",
+        "short": "Июл",
+        "name": "Июль",
+        "season": "summer",
+        "quote": "Золотые закаты и самые живые моменты."
+      },
+      {
+        "num": 8,
+        "key": "08",
+        "short": "Авг",
+        "name": "Август",
+        "season": "summer",
+        "quote": "Тёплый ветер, ягоды и звёздное небо."
+      },
+      {
+        "num": 9,
+        "key": "09",
+        "short": "Сен",
+        "name": "Сентябрь",
+        "season": "autumn",
+        "quote": "Уютные свитера и янтарный свет."
+      },
+      {
+        "num": 10,
+        "key": "10",
+        "short": "Окт",
+        "name": "Октябрь",
+        "season": "autumn",
+        "quote": "Шуршащие листья и любимые фильмы."
+      },
+      {
+        "num": 11,
+        "key": "11",
+        "short": "Ноя",
+        "name": "Ноябрь",
+        "season": "autumn",
+        "quote": "Горячий чай, свечи и душевные разговоры."
+      },
+      {
+        "num": 12,
+        "key": "12",
+        "short": "Дек",
+        "name": "Декабрь",
+        "season": "winter",
+        "quote": "Первый снег, огоньки и благодарность году."
+      }
+    ]
+  },
+  "repo": {
+    "owner": "",
+    "repo": "",
+    "branch": "main",
+    "mediaDir": "media"
+  },
+  "access": {
+    "enforceAllowlist": true,
+    "allowedGithubAccounts": [
+      {
+        "id": 105499501,
+        "login": "DenchikStart",
+        "name": "DenchikStart",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/105499501?v=4",
+        "role": "owner",
+        "addedAt": "2026-12-28",
+        "firebaseUid": ""
+      }
+    ]
+  },
+  "firebaseConfig": null,
+  "items": [
+    {
+      "id": "demo_1",
+      "month": 1,
+      "type": "photo",
+      "date": "4 января",
+      "caption": "Первые зимние прогулки и горячий шоколад",
+      "fav": true,
+      "demo": true,
+      "artVariant": 1,
+      "order": 1
+    },
+    {
+      "id": "demo_2",
+      "month": 1,
+      "type": "video",
+      "date": "18 января",
+      "caption": "Вечерние огоньки и тихий снегопад",
+      "duration": "0:24",
+      "fav": false,
+      "demo": true,
+      "artVariant": 2,
+      "order": 2
+    },
+    {
+      "id": "demo_3",
+      "month": 2,
+      "type": "photo",
+      "date": "9 февраля",
+      "caption": "Уютная кофейня у окна и долгий разговор",
+      "fav": false,
+      "demo": true,
+      "artVariant": 3,
+      "order": 1
+    },
+    {
+      "id": "demo_4",
+      "month": 3,
+      "type": "photo",
+      "date": "8 марта",
+      "caption": "Первые весенние цветы и солнечный день",
+      "fav": true,
+      "demo": true,
+      "artVariant": 2,
+      "order": 1
+    },
+    {
+      "id": "demo_5",
+      "month": 4,
+      "type": "photo",
+      "date": "12 апреля",
+      "caption": "Утренний кофе на скамейке под солнцем",
+      "fav": false,
+      "demo": true,
+      "artVariant": 3,
+      "order": 1
+    },
+    {
+      "id": "demo_6",
+      "month": 5,
+      "type": "photo",
+      "date": "7 мая",
+      "caption": "Цветущие аллеи и лёгкий ветер",
+      "fav": false,
+      "demo": true,
+      "artVariant": 2,
+      "order": 1
+    },
+    {
+      "id": "demo_7",
+      "month": 6,
+      "type": "photo",
+      "date": "21 июня",
+      "caption": "Самый длинный светлый вечер",
+      "fav": true,
+      "demo": true,
+      "artVariant": 1,
+      "order": 1
+    },
+    {
+      "id": "demo_8",
+      "month": 7,
+      "type": "video",
+      "date": "24 июля",
+      "caption": "Вечер у воды и огни вдалеке",
+      "duration": "0:42",
+      "fav": false,
+      "demo": true,
+      "artVariant": 1,
+      "order": 1
+    },
+    {
+      "id": "demo_9",
+      "month": 8,
+      "type": "photo",
+      "date": "8 августа",
+      "caption": "Августовский воздух и звёзды",
+      "fav": false,
+      "demo": true,
+      "artVariant": 2,
+      "order": 1
+    },
+    {
+      "id": "demo_10",
+      "month": 9,
+      "type": "photo",
+      "date": "10 сентября",
+      "caption": "Мягкий сентябрьский свет и книги",
+      "fav": false,
+      "demo": true,
+      "artVariant": 1,
+      "order": 1
+    },
+    {
+      "id": "demo_11",
+      "month": 10,
+      "type": "photo",
+      "date": "14 октября",
+      "caption": "Золотые листья и горячий латте",
+      "fav": true,
+      "demo": true,
+      "artVariant": 3,
+      "order": 1
+    },
+    {
+      "id": "demo_12",
+      "month": 11,
+      "type": "photo",
+      "date": "9 ноября",
+      "caption": "Свечи, чай и тёплые воспоминания",
+      "fav": false,
+      "demo": true,
+      "artVariant": 2,
+      "order": 1
+    },
+    {
+      "id": "demo_13",
+      "month": 12,
+      "type": "photo",
+      "date": "12 декабря",
+      "caption": "Первый пушистый снег и ёлочные огни",
+      "fav": true,
+      "demo": true,
+      "artVariant": 1,
+      "order": 1
+    }
+  ]
+}

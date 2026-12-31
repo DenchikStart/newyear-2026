@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>С Новым годом! — Наши моменты 2026</title>
   <meta name="description" content="Тёплый архив наших воспоминаний по месяцам 2026 года." />
+  <meta name="theme-color" content="#F7F4EE" />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%23F7F4EE' stroke='%23C4B08A' stroke-width='3'/%3E%3Cpath d='M27.42 18.21A16 16 0 1 0 45.79 36.58A13 13 0 0 1 27.42 18.21Z' fill='%23B7A27A'/%3E%3Cpath d='M44 13l1.7 5.3L51 20l-5.3 1.7L44 27l-1.7-5.3L37 20l5.3-1.7z' fill='%232E2A26'/%3E%3C/svg%3E" />
-  
+  <!-- Иконка вкладки (favicon) в стиле открытки: полумесяц и звезда -->
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%23F7F4EE' stroke='%23C4B08A' stroke-width='3'/%3E%3Cpath d='M27.42 18.21A16 16 0 1 0 45.79 36.58A13 13 0 0 1 27.42 18.21Z' fill='%23B7A27A'/%3E%3Cpath d='M44 13l1.7 5.3L51 20l-5.3 1.7L44 27l-1.7-5.3L37 20l5.3-1.7z' fill='%232E2A26'/%3E%3C/svg%3E" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -50,7 +53,7 @@
       --gold: #B7A27A;
       --gold-light: #C4B08A;
       --taupe: #7A7268;
-      --line: #E6DED0;
+      --line: '#E6DED0';
     }
 
     html, body {
@@ -92,7 +95,7 @@
     /* Карточка воспоминания */
     .memory-card {
       background: var(--card);
-      border: 1px solid var(--line);
+      border: 1px solid #E6DED0;
       box-shadow: 0 8px 26px -18px rgba(46, 42, 38, 0.14), 0 2px 6px -4px rgba(183, 162, 122, 0.1);
       transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.3s ease;
     }
@@ -175,7 +178,7 @@
       border-color: rgba(183, 162, 122, 0.65);
     }
 
-    /* Надёжные полупрозрачные фоны (не зависят от шкалы прозрачности Tailwind) */
+    /* Надёжные полупрозрачные фоны */
     #stickyNav {
       background-color: rgba(247, 244, 238, 0.92);
     }
@@ -197,20 +200,16 @@
       <!-- Минималистичная векторная иллюстрация: полумесяц + еловая веточка + звёзды -->
       <div class="mb-5 reveal is-visible" aria-hidden="true">
         <svg class="w-32 h-32 sm:w-36 sm:h-36 mx-auto text-gold" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Полумесяц -->
           <path d="M108 32C82 32 61 53 61 79C61 105 82 126 108 126C116.5 126 124.5 123.7 131.4 119.7C119.6 129.6 104.2 134.8 87.8 132.4C64.2 128.9 46.2 108.6 46.2 84C46.2 57.1 68 35.2 94.9 35.2C99.5 35.2 103.9 35.8 108 37" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
-          <!-- Четырёхлучевая звезда -->
           <g class="twinkle" style="transform-origin: 118px 66px;">
             <path d="M118 45V87M97 66H139" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/>
             <path d="M108 56L128 76M128 56L108 76" stroke="currentColor" stroke-width="0.72" stroke-linecap="round" opacity="0.7"/>
             <circle cx="118" cy="66" r="2.2" fill="currentColor" opacity="0.8"/>
           </g>
-          <!-- Маленькие звёздочки-точки -->
           <circle cx="52" cy="52" r="1.35" fill="currentColor" opacity="0.65"/>
           <circle cx="143" cy="56" r="1.15" fill="currentColor" opacity="0.55"/>
           <circle cx="38" cy="95" r="1.2" fill="currentColor" opacity="0.55"/>
           <circle cx="131" cy="112" r="1.25" fill="currentColor" opacity="0.6"/>
-          <!-- Еловая веточка -->
           <path d="M40 135C56 124 72 110 89 88" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
           <path d="M52 126L46 116M52 126L61 128" stroke="currentColor" stroke-width="0.88" stroke-linecap="round"/>
           <path d="M59 120L52 109M59 120L69 122" stroke="currentColor" stroke-width="0.88" stroke-linecap="round"/>
@@ -260,17 +259,13 @@
     <!-- 2. ЛИПКАЯ МИНИМАЛИСТИЧНАЯ НАВИГАЦИЯ ПО МЕСЯЦАМ -->
     <nav id="stickyNav" class="sticky top-0 z-30 bg-paper/90 backdrop-blur-md border-y border-line/80">
       <div class="max-w-[1080px] mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-        <div id="monthNavBar" class="flex items-center gap-1 overflow-x-auto no-scrollbar w-full" role="tablist" aria-label="Фильтр по месяцам">
-          <!-- Генерируется JS -->
-        </div>
+        <div id="monthNavBar" class="flex items-center gap-1 overflow-x-auto no-scrollbar w-full" role="tablist" aria-label="Фильтр по месяцам"></div>
       </div>
     </nav>
 
     <!-- 3. ЛЕНТА ВОСПОМИНАНИЙ ПО МЕСЯЦАМ -->
     <main id="publicMain" class="flex-1 max-w-[1080px] mx-auto w-full px-4 sm:px-6 py-10 sm:py-14">
-      <div id="monthsList" class="space-y-14 sm:space-y-20">
-        <!-- Генерируется JS -->
-      </div>
+      <div id="monthsList" class="space-y-14 sm:space-y-20"></div>
 
       <div id="publicEmpty" class="hidden text-center py-20">
         <p class="font-script text-4xl text-gold mb-2">Пока пусто</p>
@@ -280,7 +275,6 @@
 
     <!-- 4. QR-БЛОК И ФУТЕР -->
     <footer class="mt-auto px-6 pt-6 pb-12 text-center max-w-[1080px] mx-auto w-full">
-      <!-- Блок с QR-кодом (скрывается настройкой в админке) -->
       <div id="publicQrBlock" class="mb-12 flex flex-col items-center">
         <div class="qr-ornament-frame shadow-[0_8px_24px_-16px_rgba(46,42,38,0.2)]">
           <div id="publicQrCanvas" class="w-[144px] h-[144px] flex items-center justify-center bg-card"></div>
@@ -290,7 +284,6 @@
         </p>
       </div>
 
-      <!-- Подпись и год -->
       <div class="flex items-center justify-center gap-2 text-xl sm:text-2xl text-ink">
         <span id="publicFooterSign">С теплом</span>
         <span aria-hidden="true">🤍</span>
@@ -301,7 +294,6 @@
         <span class="text-gold text-xs" aria-hidden="true">✦</span>
       </div>
 
-      <!-- Почти незаметная ссылка входа в админ-панель -->
       <div class="mt-10 flex items-center justify-center">
         <button
           id="openAdminBtn"
@@ -322,16 +314,14 @@
     </footer>
   </div>
 
-  <!-- 5. LIGHTBOX (полноэкранный просмотр фото и видео) -->
+  <!-- 5. LIGHTBOX -->
   <div id="lightbox" class="fixed inset-0 z-[80] hidden items-center justify-center bg-[#1C1A17]/90 backdrop-blur-md p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Просмотр воспоминания">
-    <!-- Кнопка закрытия -->
     <button id="lbClose" type="button" class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-card flex items-center justify-center transition-colors" aria-label="Закрыть">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>
       </svg>
     </button>
 
-    <!-- Стрелки навигации (десктоп) -->
     <button id="lbPrev" type="button" class="hidden sm:flex absolute left-4 md:left-7 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-card items-center justify-center transition-colors" aria-label="Предыдущий момент">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -343,7 +333,6 @@
       </svg>
     </button>
 
-    <!-- Контент лайтбокса -->
     <div class="w-full max-w-4xl flex flex-col max-h-[92vh] modal-anim">
       <div id="lbMediaWrap" class="w-full rounded-2xl overflow-hidden bg-black/40 border border-white/10 flex items-center justify-center min-h-[220px]"></div>
 
@@ -372,7 +361,7 @@
     </div>
   </div>
 
-  <!-- 6. МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ (вместо confirm/alert) -->
+  <!-- 6. МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ -->
   <div id="confirmModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#1C1A17]/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
     <div class="bg-card border border-line rounded-2xl w-full max-w-sm p-6 shadow-2xl modal-anim font-sans">
       <h3 id="confirmTitle" class="text-base font-semibold text-ink">Подтвердите действие</h3>
@@ -384,7 +373,7 @@
     </div>
   </div>
 
-  <!-- 7. МОДАЛЬНОЕ ОКНО ДОБАВЛЕНИЯ ПО ССЫЛКЕ (в админке) -->
+  <!-- 7. МОДАЛЬНОЕ ОКНО ДОБАВЛЕНИЯ ПО ССЫЛКЕ -->
   <div id="addUrlModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-[#1C1A17]/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
     <div class="bg-card border border-line rounded-2xl w-full max-w-md p-6 shadow-2xl modal-anim font-sans space-y-4">
       <div class="flex items-center justify-between">
@@ -393,7 +382,7 @@
       </div>
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-medium text-taupe mb-1">Ссылка (фото, .mp4 или YouTube / Shorts)</label>
+          <label class="block text-xs font-medium text-taupe mb-1">HTTPS-ссылка (фото, .mp4 или YouTube / Shorts)</label>
           <input id="urlModalInput" type="url" placeholder="https://youtube.com/watch?v=... или https://..." class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink focus:outline-none focus:border-gold" />
         </div>
         <div class="grid grid-cols-2 gap-3">
@@ -426,7 +415,7 @@
     </div>
   </div>
 
-  <!-- 7b. МОДАЛЬНОЕ ОКНО ЗАМЕНЫ АККАУНТА GITHUB (вместо prompt) -->
+  <!-- 7b. МОДАЛЬНОЕ ОКНО ЗАМЕНЫ АККАУНТА GITHUB -->
   <div id="replaceAccountModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-[#1C1A17]/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
     <div class="bg-card border border-line rounded-2xl w-full max-w-sm p-6 shadow-2xl modal-anim font-sans space-y-4">
       <div class="flex items-center justify-between">
@@ -447,7 +436,6 @@
   <!-- 8. ПОЛНОЭКРАННАЯ АДМИН-ПАНЕЛЬ -->
   <div id="adminOverlay" class="fixed inset-0 z-[70] hidden flex-col bg-paper font-sans text-ink" role="dialog" aria-modal="true" aria-label="Админ-панель">
 
-    <!-- Верхняя шапка админки -->
     <div class="bg-card border-b border-line px-4 sm:px-6 py-3 flex items-center justify-between gap-3 flex-shrink-0">
       <div class="min-w-0 flex items-center gap-3">
         <span class="font-script text-2xl sm:text-3xl text-ink leading-none pt-1">Архив</span>
@@ -466,7 +454,7 @@
       </div>
     </div>
 
-    <!-- ЭКРАН ОТКАЗА В ДОСТУПЕ (если GitHub-аккаунт не в списке разрешённых) -->
+    <!-- ЭКРАН ОТКАЗА В ДОСТУПЕ -->
     <div id="adminDeniedView" class="hidden flex-1 overflow-y-auto thin-scroll flex items-center justify-center p-4 sm:p-6">
       <div class="w-full max-w-md bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm text-center space-y-5 modal-anim">
         <div class="w-16 h-16 mx-auto rounded-full overflow-hidden border-2 border-red-200 bg-paper flex items-center justify-center">
@@ -500,7 +488,7 @@
       </div>
     </div>
 
-    <!-- ЭКРАН ВХОДА (если не авторизован) -->
+    <!-- ЭКРАН ВХОДА -->
     <div id="adminAuthView" class="flex-1 overflow-y-auto thin-scroll flex items-center justify-center p-4 sm:p-6">
       <div class="w-full max-w-md bg-card border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-5">
         <div class="text-center">
@@ -508,13 +496,12 @@
           <p class="text-xs text-taupe mt-1">Авторизация нужна, чтобы только разрешённые аккаунты GitHub могли менять фото и тексты.</p>
         </div>
 
-        <!-- Переключатель способа входа -->
         <div class="grid grid-cols-2 gap-1 bg-paper p-1 rounded-xl border border-line text-xs font-medium">
           <button type="button" id="authModeOAuthBtn" class="py-2 rounded-lg transition-colors bg-card text-ink shadow-sm">Через GitHub</button>
           <button type="button" id="authModePatBtn" class="py-2 rounded-lg transition-colors text-taupe hover:text-ink">По токену (PAT)</button>
         </div>
 
-        <!-- 1. ГЛАВНЫЙ СПОСОБ: OAuth-вход через GitHub (Firebase Auth GithubAuthProvider) -->
+        <!-- 1. OAuth-вход через GitHub (Firebase Auth) -->
         <div id="oauthLoginWrap" class="space-y-4">
           <button
             type="button"
@@ -527,9 +514,10 @@
             <span id="ghOAuthBtnLabel">Войти через GitHub</span>
           </button>
 
+          <!-- F-07: scope repo отключён по умолчанию (для Firebase он не нужен) -->
           <label class="flex items-start gap-2 text-xs text-taupe cursor-pointer select-none">
-            <input id="oauthRepoScopeCheck" type="checkbox" checked class="mt-0.5 rounded border-line accent-[#2E2A26]" />
-            <span>Запросить право записи в репозиторий GitHub (scope <code>repo</code>)</span>
+            <input id="oauthRepoScopeCheck" type="checkbox" class="mt-0.5 rounded border-line accent-[#2E2A26]" />
+            <span>Запросить право записи в репозитории GitHub (scope <code>repo</code> — не требуется для режима Firebase)</span>
           </label>
 
           <div id="oauthRedirectHint" class="hidden bg-paper border border-line rounded-xl p-3 space-y-2 text-xs text-taupe">
@@ -546,13 +534,12 @@
 
           <p id="oauthLoginError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg p-2.5 leading-relaxed"></p>
 
-          <!-- Встроенная быстрая настройка Firebase Auth, если ещё не задан config -->
           <div id="fbSetupBox" class="hidden bg-paper border border-gold/40 rounded-xl p-4 space-y-3 text-xs">
             <p class="font-semibold text-ink">Быстрая настройка входа через GitHub (1 раз)</p>
             <ol class="list-decimal list-inside space-y-1 text-[11px] text-taupe leading-relaxed">
               <li>Создайте OAuth App в GitHub и скопируйте <strong>Client ID</strong> и <strong>Client Secret</strong>.</li>
               <li>Вставьте их в Firebase Console → <strong>Authentication → Sign-in method → GitHub</strong>.</li>
-              <li>Добавьте домен сайта в <strong>Authorized domains</strong> и вставьте <code>firebaseConfig</code> ниже.</li>
+              <li>Добавьте домен сайта в <strong>Authorized domains</strong> и вставьте публичный <code>firebaseConfig</code> ниже.</li>
             </ol>
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2 bg-card border border-line rounded-lg px-2.5 py-1.5">
@@ -577,7 +564,7 @@
           </div>
         </div>
 
-        <!-- 2. РЕЗЕРВНЫЙ СПОСОБ: вход по GitHub Fine-grained PAT -->
+        <!-- 2. Резервный вход по GitHub PAT -->
         <form id="ghLoginForm" class="hidden space-y-3.5">
           <div>
             <label class="block text-xs font-medium text-taupe mb-1">Репозиторий (owner/repo)</label>
@@ -588,13 +575,13 @@
             <input id="ghBranchInput" type="text" value="main" required class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-taupe mb-1">GitHub Fine-grained Token (PAT)</label>
-            <input id="ghTokenInput" type="password" required placeholder="github_pat_..." class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold" />
+            <label class="block text-xs font-medium text-taupe mb-1">GitHub Token (PAT)</label>
+            <input id="ghTokenInput" type="password" autocomplete="off" required placeholder="github_pat_... или ghp_..." class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold" />
             <p class="text-[11px] text-taupe mt-1">Токен не сохраняется в коде сайта и не попадает в <code>data.json</code>.</p>
           </div>
-          <label class="flex items-center gap-2 text-xs text-taupe cursor-pointer select-none">
-            <input id="ghRememberCheck" type="checkbox" class="rounded border-line accent-[#2E2A26]" />
-            <span>Запомнить токен в этом браузере</span>
+          <label class="flex items-start gap-2 text-xs text-taupe cursor-pointer select-none">
+            <input id="ghRememberCheck" type="checkbox" class="mt-0.5 rounded border-line accent-[#2E2A26]" />
+            <span>Запомнить токен в этом браузере <span class="text-[10px] text-taupe/80">(не включайте на чужих устройствах и при наличии других ненадёжных сайтов на вашем <code>*.github.io</code>)</span></span>
           </label>
           <button type="submit" id="ghLoginSubmit" class="w-full py-2.5 rounded-lg bg-ink text-card text-xs font-medium hover:bg-ink/90 transition-colors">
             Войти по токену GitHub
@@ -604,9 +591,8 @@
       </div>
     </div>
 
-    <!-- РАБОЧАЯ ОБЛАСТЬ АДМИН-ПАНЕЛИ (после авторизации) -->
+    <!-- РАБОЧАЯ ОБЛАСТЬ АДМИН-ПАНЕЛИ -->
     <div id="adminWorkView" class="hidden flex-1 flex flex-col min-h-0">
-      <!-- Вкладки админки -->
       <div class="bg-card border-b border-line px-4 sm:px-6 flex items-center gap-1 overflow-x-auto no-scrollbar flex-shrink-0">
         <button type="button" data-atab="texts" class="admin-tab px-3.5 py-3 text-xs font-medium border-b-2 border-gold text-ink whitespace-nowrap">Тексты и стиль</button>
         <button type="button" data-atab="media" class="admin-tab px-3.5 py-3 text-xs font-medium border-b-2 border-transparent text-taupe hover:text-ink whitespace-nowrap">Фото и видео</button>
@@ -614,7 +600,6 @@
         <button type="button" data-atab="qr" class="admin-tab px-3.5 py-3 text-xs font-medium border-b-2 border-transparent text-taupe hover:text-ink whitespace-nowrap">QR-код и экспорт</button>
       </div>
 
-      <!-- Контент вкладок -->
       <div class="flex-1 overflow-y-auto thin-scroll p-4 sm:p-6 pb-28">
         <div class="max-w-4xl mx-auto space-y-5">
 
@@ -664,6 +649,32 @@
                   <span>Показывать блок с QR-кодом внизу открытки</span>
                 </label>
               </div>
+
+              <!-- Иконка вкладки (favicon) -->
+              <div class="pt-3 border-t border-line space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg border border-line bg-paper flex items-center justify-center flex-shrink-0 overflow-hidden p-1">
+                    <img id="faviconPreviewImg" src="" alt="Иконка вкладки" class="w-full h-full object-contain rounded" />
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <label class="block text-xs font-medium text-taupe mb-1">Иконка вкладки браузера (favicon)</label>
+                    <select id="selFaviconPreset" class="w-full sm:max-w-xs rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold">
+                      <option value="moon">Полумесяц и звезда (в стиле открытки)</option>
+                      <option value="heart">Сердечко</option>
+                      <option value="sparkle">Четырёхлучевая звезда</option>
+                      <option value="snowflake">Снежинка</option>
+                      <option value="custom">Своя картинка (HTTPS-ссылка или JPG/PNG/WebP)</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="faviconCustomWrap" class="hidden flex flex-col sm:flex-row gap-2">
+                  <input id="inpFaviconUrl" type="text" placeholder="https://... или загрузите файл справа" class="flex-1 rounded-lg border border-line bg-paper px-3 py-2 text-xs focus:outline-none focus:border-gold" />
+                  <label class="px-3.5 py-2 rounded-lg border border-gold text-xs font-medium text-ink hover:bg-paper transition-colors cursor-pointer text-center whitespace-nowrap">
+                    Загрузить картинку
+                    <input id="faviconFileUpload" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden" />
+                  </label>
+                </div>
+              </div>
             </div>
 
             <div class="bg-card border border-line rounded-2xl p-4 sm:p-6 space-y-4">
@@ -674,17 +685,15 @@
 
           <!-- ВКЛАДКА 2: ФОТО И ВИДЕО -->
           <section id="atab-media" class="admin-panel hidden space-y-5">
-            <!-- Выбор месяца -->
             <div id="adminMonthPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
 
-            <!-- Зона загрузки -->
             <div id="dropZone" class="bg-card border-2 border-dashed border-line hover:border-gold/70 rounded-2xl p-5 sm:p-7 text-center transition-colors space-y-3">
               <p class="font-serif text-2xl text-ink">Добавить воспоминание</p>
-              <p class="text-xs text-taupe max-w-md mx-auto">Перетащите фото или короткие видео сюда, выберите файлы с устройства или добавьте ссылку (включая YouTube / Shorts).</p>
+              <p class="text-xs text-taupe max-w-md mx-auto">Поддерживаются только фото (JPG, PNG, WebP, GIF) и короткие видео (MP4, WebM, MOV). Длинные видео лучше добавлять по ссылке YouTube / Shorts.</p>
               <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
                 <label class="px-4 py-2 rounded-xl bg-ink text-card text-xs font-medium hover:bg-ink/90 transition-colors cursor-pointer">
                   Выбрать файлы
-                  <input id="adminFileUpload" type="file" accept="image/*,video/*" multiple class="hidden" />
+                  <input id="adminFileUpload" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" multiple class="hidden" />
                 </label>
                 <button id="openAddUrlModalBtn" type="button" class="px-4 py-2 rounded-xl border border-gold text-xs font-medium text-ink hover:bg-paper transition-colors">
                   Добавить по ссылке
@@ -702,13 +711,11 @@
               <p id="uploadProgressText" class="hidden text-xs font-medium text-gold"></p>
             </div>
 
-            <!-- Список карточек выбранного месяца -->
             <div id="adminMediaList" class="space-y-3"></div>
           </section>
 
           <!-- ВКЛАДКА 3: АККАУНТЫ GITHUB -->
           <section id="atab-accounts" class="admin-panel hidden space-y-5">
-            <!-- Карточка текущего входа -->
             <div class="bg-card border border-line rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="flex items-center gap-3.5 min-w-0">
                 <div class="w-12 h-12 rounded-full overflow-hidden border border-gold/50 bg-paper flex-shrink-0 flex items-center justify-center">
@@ -734,12 +741,15 @@
               </div>
             </div>
 
-            <!-- Управление списком разрешённых аккаунтов GitHub -->
+            <div id="editorReadonlyNotice" class="hidden bg-amber-50/70 border border-amber-200 rounded-xl px-4 py-3 text-xs text-amber-900">
+              Вы вошли с ролью <strong>Редактор</strong>. Вы можете менять тексты и фото, а управлять списком аккаунтов и привязкой репозитория может только <strong>Владелец</strong>.
+            </div>
+
             <div class="bg-card border border-line rounded-2xl p-4 sm:p-6 space-y-4">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h3 class="text-sm font-semibold text-ink">Разрешённые аккаунты GitHub</h3>
-                  <p class="text-[11px] text-taupe mt-0.5">Проверка идёт по числовому GitHub ID (защита от смены никнейма) и по логину.</p>
+                  <p class="text-[11px] text-taupe mt-0.5">Добавление возможно только после подтверждения числового GitHub ID через API (защита от смены логина).</p>
                 </div>
                 <label class="inline-flex items-center gap-2 text-xs text-ink cursor-pointer select-none">
                   <input id="chkEnforceAllowlist" type="checkbox" checked class="rounded border-line accent-[#2E2A26]" />
@@ -747,19 +757,17 @@
                 </label>
               </div>
 
-              <!-- Форма добавления нового аккаунта -->
               <div class="flex flex-col sm:flex-row gap-2">
                 <input id="addGhUserInput" type="text" placeholder="@username или https://github.com/username" class="flex-1 rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold" />
                 <select id="addGhRoleSelect" class="rounded-lg border border-line bg-paper px-3 py-2 text-xs focus:outline-none focus:border-gold">
                   <option value="editor">Редактор</option>
                   <option value="owner">Владелец</option>
                 </select>
-                <button id="addGhUserBtn" type="button" class="px-4 py-2 rounded-lg bg-ink text-card text-xs font-medium hover:bg-ink/90 whitespace-nowrap">
+                <button id="addGhUserBtn" type="button" class="px-4 py-2 rounded-lg bg-ink text-card text-xs font-medium hover:bg-ink/90 whitespace-nowrap disabled:opacity-40">
                   Найти и добавить
                 </button>
               </div>
 
-              <!-- Список аккаунтов -->
               <div id="allowedAccountsList" class="space-y-2.5"></div>
 
               <div class="pt-2 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -772,7 +780,6 @@
               </div>
             </div>
 
-            <!-- Привязка репозитория GitHub Pages -->
             <div class="bg-card border border-line rounded-2xl p-4 sm:p-6 space-y-4">
               <h3 class="text-sm font-semibold text-ink">Привязка репозитория GitHub Pages</h3>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -785,17 +792,16 @@
                   <input id="cfgBranchInput" type="text" value="main" class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold" />
                 </div>
                 <div>
-                  <label class="block text-xs font-medium text-taupe mb-1">Папка для медиа</label>
+                  <label class="block text-xs font-medium text-taupe mb-1">Папка для медиа (латиница)</label>
                   <input id="cfgMediaDirInput" type="text" value="media" class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm focus:outline-none focus:border-gold" />
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-3">
-                <button id="checkRepoBtn" type="button" class="px-4 py-2 rounded-lg border border-gold text-xs font-medium text-ink hover:bg-paper">Проверить репозиторий</button>
+                <button id="checkRepoBtn" type="button" class="px-4 py-2 rounded-lg border border-gold text-xs font-medium text-ink hover:bg-paper disabled:opacity-40">Проверить репозиторий</button>
                 <span id="checkRepoResult" class="text-xs text-taupe"></span>
               </div>
             </div>
 
-            <!-- Сворачиваемый блок настройки Firebase OAuth и Firestore Rules -->
             <details class="bg-card border border-line rounded-2xl p-4 sm:p-6 group">
               <summary class="text-sm font-semibold text-ink cursor-pointer select-none flex items-center justify-between">
                 <span>Настройка входа через GitHub (Firebase OAuth) и правила безопасности</span>
@@ -821,17 +827,17 @@
                 <div>
                   <label class="block text-xs font-medium text-taupe mb-1">Публичный firebaseConfig JSON (без client_secret и токенов)</label>
                   <textarea id="accFbConfigInput" rows="3" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full rounded-lg border border-line bg-paper px-3 py-2 text-[11px] font-mono focus:outline-none focus:border-gold"></textarea>
-                  <button type="button" id="accSaveFbConfigBtn" class="mt-2 px-4 py-1.5 rounded-lg bg-ink text-card text-xs font-medium hover:bg-ink/90">Сохранить firebaseConfig</button>
+                  <button type="button" id="accSaveFbConfigBtn" class="mt-2 px-4 py-1.5 rounded-lg bg-ink text-card text-xs font-medium hover:bg-ink/90 disabled:opacity-40">Сохранить firebaseConfig</button>
                 </div>
                 <div class="space-y-2">
                   <div class="flex items-center justify-between">
-                    <span class="font-medium text-ink">Готовые Firestore Security Rules</span>
+                    <span class="font-medium text-ink">Готовые строгие Firestore Security Rules (разделение Владелец / Редактор)</span>
                     <button type="button" id="copyFirestoreRulesBtn" class="px-3 py-1 rounded-lg border border-gold text-[11px] font-medium text-ink hover:bg-paper">Скопировать Rules</button>
                   </div>
                   <pre id="firestoreRulesPreview" class="bg-paper border border-line rounded-xl p-3 text-[10px] font-mono overflow-x-auto thin-scroll text-ink/90"></pre>
                 </div>
                 <p class="text-[11px] text-taupe leading-relaxed">
-                  <strong>Памятка по безопасности:</strong> на GitHub Pages запись защищает сам GitHub (владелец репозитория и приглашённые Collaborators), в Firestore — приведённые Security Rules. Секреты (<code>client_secret</code> и PAT-токены) никогда не сохраняются в коде сайта или в <code>data.json</code>.
+                  <strong>Памятка по безопасности:</strong> правила жёстко фиксируют <code>appId</code>, проверяют формат UID/ID и разрешают изменять список доступа (<code>card_config/access</code>) только владельцам. Секреты (<code>client_secret</code> и PAT-токены) никогда не сохраняются в коде сайта или в <code>data.json</code>.
                 </p>
               </div>
             </details>
@@ -882,6 +888,7 @@
 
             <div class="bg-card border border-line rounded-2xl p-4 sm:p-6 space-y-3">
               <h3 class="text-sm font-semibold text-ink">Экспорт и резервная копия</h3>
+              <p class="text-[11px] text-taupe">При импорте обновляются только тексты и карточки — настройки доступа, репозитория и Firebase остаются нетронутыми.</p>
               <div class="flex flex-wrap gap-2 pt-1">
                 <button id="exportDataBtn" type="button" class="px-4 py-2 rounded-lg border border-gold text-xs font-medium text-ink hover:bg-paper">Скачать data.json</button>
                 <label class="px-4 py-2 rounded-lg border border-line text-xs font-medium text-taupe hover:text-ink cursor-pointer">
@@ -898,7 +905,6 @@
         </div>
       </div>
 
-      <!-- Плавающая полоска несохранённых изменений -->
       <div id="unsavedBar" class="hidden fixed bottom-0 left-0 right-0 z-[75] bg-ink text-card px-4 py-3 border-t border-gold/40 shadow-2xl">
         <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2 text-xs">
@@ -918,10 +924,8 @@
     </div>
   </div>
 
-  <!-- Скрытый input для замены файла у существующей карточки -->
-  <input id="replaceFileInput" type="file" accept="image/*,video/*" class="hidden" />
+  <input id="replaceFileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" class="hidden" />
 
-  <!-- Тост-уведомления -->
   <div id="toastWrap" aria-live="polite"></div>
 
   <script>
@@ -929,8 +933,37 @@
       'use strict';
 
       /* =========================================================
-         1. ДАННЫЕ ПО УМОЛЧАНИЮ И МЕСЯЦЫ
+         1. ДАННЫЕ ПО УМОЛЧАНИЮ, МЕСЯЦЫ И ИКОНКИ ВКЛАДКИ
          ========================================================= */
+      const FAVICON_PRESETS = {
+        moon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="16" fill="#F7F4EE" stroke="#C4B08A" stroke-width="3"/><path d="M27.42 18.21A16 16 0 1 0 45.79 36.58A13 13 0 0 1 27.42 18.21Z" fill="#B7A27A"/><path d="M44 13l1.7 5.3L51 20l-5.3 1.7L44 27l-1.7-5.3L37 20l5.3-1.7z" fill="#2E2A26"/></svg>`,
+        heart: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="16" fill="#F7F4EE" stroke="#C4B08A" stroke-width="3"/><g transform="translate(10 11.5) scale(1.83)"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#B7A27A"/></g></svg>`,
+        sparkle: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="16" fill="#F7F4EE" stroke="#C4B08A" stroke-width="3"/><path d="M32 12l4.2 15.8L52 32l-15.8 4.2L32 52l-4.2-15.8L12 32l15.8-4.2z" fill="#B7A27A"/><circle cx="32" cy="32" r="3" fill="#2E2A26"/></svg>`,
+        snowflake: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="16" fill="#F7F4EE" stroke="#C4B08A" stroke-width="3"/><g stroke="#B7A27A" stroke-width="3" stroke-linecap="round" fill="none" transform="translate(32 32)"><path d="M0 -18V18M-4.5 -13L0 -8.5L4.5 -13M-4.5 13L0 8.5L4.5 13"/><path d="M0 -18V18M-4.5 -13L0 -8.5L4.5 -13M-4.5 13L0 8.5L4.5 13" transform="rotate(60)"/><path d="M0 -18V18M-4.5 -13L0 -8.5L4.5 -13M-4.5 13L0 8.5L4.5 13" transform="rotate(120)"/></g></svg>`,
+      };
+
+      const ALLOWED_SEASONS = new Set(['winter', 'spring', 'summer', 'autumn']);
+      const ALLOWED_MEDIA = {
+        'image/jpeg': { kind: 'photo', ext: 'jpg' },
+        'image/png': { kind: 'photo', ext: 'png' },
+        'image/webp': { kind: 'photo', ext: 'webp' },
+        'image/gif': { kind: 'photo', ext: 'gif' },
+        'video/mp4': { kind: 'video', ext: 'mp4' },
+        'video/webm': { kind: 'video', ext: 'webm' },
+        'video/quicktime': { kind: 'video', ext: 'mov' },
+      };
+      const YOUTUBE_HOSTS = new Set([
+        'youtube.com',
+        'www.youtube.com',
+        'm.youtube.com',
+        'youtube-nocookie.com',
+        'www.youtube-nocookie.com',
+      ]);
+
+      function svgToDataUri(svg) {
+        return 'data:image/svg+xml,' + encodeURIComponent(svg);
+      }
+
       const DEFAULT_MONTHS = [
         { num: 1, key: '01', short: 'Янв', name: 'Январь', season: 'winter', quote: 'Начало года, тихие вечера и тёплые планы.' },
         { num: 2, key: '02', short: 'Фев', name: 'Февраль', season: 'winter', quote: 'Хрустящий воздух, шарфы и ожидание весны.' },
@@ -958,18 +991,12 @@
             footerYear: '2026',
             hideEmptyMonths: false,
             showQrBlock: true,
+            faviconPreset: 'moon',
+            faviconUrl: '',
             months: DEFAULT_MONTHS.map(m => ({ ...m })),
           },
-          repo: {
-            owner: '',
-            repo: '',
-            branch: 'main',
-            mediaDir: 'media',
-          },
-          access: {
-            enforceAllowlist: true,
-            allowedGithubAccounts: [],
-          },
+          repo: { owner: '', repo: '', branch: 'main', mediaDir: 'media' },
+          access: { enforceAllowlist: true, allowedGithubAccounts: [] },
           firebaseConfig: null,
           items: [
             { id: 'demo_1', month: 1, type: 'photo', date: '4 января', caption: 'Первые зимние прогулки и горячий шоколад', fav: true, demo: true, artVariant: 1, order: 1 },
@@ -990,63 +1017,272 @@
       }
 
       /* =========================================================
-         2. БЕЗОПАСНОСТЬ (XSS, URL, YouTube)
+         2. БЕЗОПАСНОСТЬ (XSS, URL, ПУТИ, MIME, YouTube, CONFIG)
          ========================================================= */
       function escapeHtml(str) {
         return String(str ?? '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
       }
 
-      function sanitizeUrl(url) {
-        const s = String(url || '').trim();
-        if (!s) return '';
-        if (s.startsWith('./') || s.startsWith('data:image/') || s.startsWith('https://') || s.startsWith('http://')) {
-          return s;
+      function isValidGithubSlug(val) {
+        const s = String(val || '').trim();
+        return /^[a-zA-Z0-9_.-]{1,100}$/.test(s) && s !== '.' && s !== '..';
+      }
+
+      function isValidGithubUsername(val) {
+        const s = String(val || '').trim();
+        return /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/.test(s);
+      }
+
+      function isValidBranchName(val) {
+        const s = String(val || '').trim();
+        return s.length > 0 && s.length <= 120 && !/\s|\.\.|[\\?#%~^:*\[\]]/.test(s) && !s.startsWith('/') && !s.endsWith('/') && !s.startsWith('.');
+      }
+
+      function normalizeMediaDir(dir) {
+        const s = String(dir || '').trim();
+        if (/^[a-zA-Z0-9_-]{1,32}$/.test(s)) return s;
+        return 'media';
+      }
+
+      function isStrictMediaDir(dir) {
+        return /^[a-zA-Z0-9_-]{1,32}$/.test(String(dir || '').trim());
+      }
+
+      /* F-02: строгая проверка пути в репозитории (без .., %, ?, #, \) */
+      function normalizeSafeRepoPath(rawPath, requiredDir) {
+        if (typeof rawPath !== 'string') return null;
+        let s = rawPath.trim();
+        if (s.startsWith('./')) s = s.slice(2);
+        if (!s || /[\\?#%]|[\u0000-\u001f\u007f]/.test(s)) return null;
+        const parts = s.split('/');
+        if (parts.length < 2) return null;
+        for (const seg of parts) {
+          if (!seg || seg === '.' || seg === '..' || !/^[a-zA-Z0-9._-]+$/.test(seg)) return null;
         }
+        if (requiredDir && parts[0] !== requiredDir) return null;
+        return parts.join('/');
+      }
+
+      function encodeRepoPath(filePath) {
+        return String(filePath).split('/').map(encodeURIComponent).join('/');
+      }
+
+      /* F-08: строгий санитайзер URL (только HTTPS, безопасные ./ пути и растровые data:image/) */
+      function sanitizeUrl(url, externalOnly = false) {
+        const s = String(url || '').trim();
+        if (!s || /[\u0000-\u001f\u007f]/.test(s)) return '';
+        if (!externalOnly) {
+          if (s.startsWith('./')) {
+            const p = normalizeSafeRepoPath(s, null);
+            return p ? `./${p}` : '';
+          }
+          if (/^data:image\/(jpeg|jpg|png|webp|gif);base64,[a-zA-Z0-9+/=\s]+$/i.test(s)) {
+            return s;
+          }
+        }
+        try {
+          const u = new URL(s);
+          if (u.protocol === 'https:') return u.href;
+        } catch {}
         return '';
       }
 
+      /* F-08: точная проверка хостов YouTube и формата ID (11 символов) */
       function getYouTubeId(url) {
-        if (!url) return null;
+        const safe = sanitizeUrl(url, true);
+        if (!safe) return null;
         try {
-          const u = new URL(url);
-          if (u.hostname.includes('youtu.be')) {
-            return u.pathname.replace('/', '').split('?')[0] || null;
+          const u = new URL(safe);
+          const host = u.hostname.toLowerCase();
+          let id = '';
+          if (host === 'youtu.be') {
+            id = u.pathname.replace(/^\/+/, '').split('/')[0] || '';
+          } else if (YOUTUBE_HOSTS.has(host)) {
+            const parts = u.pathname.split('/').filter(Boolean);
+            if ((parts[0] === 'shorts' || parts[0] === 'embed' || parts[0] === 'live') && parts[1]) {
+              id = parts[1];
+            } else {
+              id = u.searchParams.get('v') || '';
+            }
+          } else {
+            return null;
           }
-          if (u.hostname.includes('youtube.com')) {
-            if (u.pathname.startsWith('/shorts/')) return u.pathname.split('/')[2] || null;
-            if (u.pathname.startsWith('/embed/')) return u.pathname.split('/')[2] || null;
-            return u.searchParams.get('v');
-          }
-        } catch {}
+          return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+        } catch {
+          return null;
+        }
+      }
+
+      /* F-01: определение реального типа медиа по сигнатуре (magic bytes) */
+      async function detectRealMediaType(file) {
+        const buf = await file.slice(0, 16).arrayBuffer();
+        const b = new Uint8Array(buf);
+        if (b.length >= 3 && b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) return 'image/jpeg';
+        if (b.length >= 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47 && b[4] === 0x0D && b[5] === 0x0A && b[6] === 0x1A && b[7] === 0x0A) return 'image/png';
+        if (b.length >= 6 && b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x38 && (b[4] === 0x37 || b[4] === 0x39) && b[5] === 0x61) return 'image/gif';
+        if (b.length >= 12 && b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return 'image/webp';
+        if (b.length >= 4 && b[0] === 0x1A && b[1] === 0x45 && b[2] === 0xDF && b[3] === 0xA3) return 'video/webm';
+        if (b.length >= 8 && b[4] === 0x66 && b[5] === 0x74 && b[6] === 0x79 && b[7] === 0x70) {
+          if (b.length >= 10 && b[8] === 0x71 && b[9] === 0x74) return 'video/quicktime';
+          return 'video/mp4';
+        }
         return null;
+      }
+
+      /* Валидация публичного firebaseConfig (без секретов) */
+      function validateFirebaseConfig(cfg) {
+        if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) {
+          throw new Error('Конфигурация должна быть JSON-объектом.');
+        }
+        const forbidden = ['client_secret', 'clientSecret', 'private_key', 'privateKey'];
+        for (const k of forbidden) {
+          if (k in cfg) throw new Error(`Не вставляйте секретное поле "${k}" в публичный код сайта.`);
+        }
+        if (typeof cfg.apiKey !== 'string' || !cfg.apiKey.trim()) {
+          throw new Error('В firebaseConfig отсутствует корректное поле apiKey.');
+        }
+        if (typeof cfg.authDomain !== 'string' || !/^[a-zA-Z0-9.-]+$/.test(cfg.authDomain.trim())) {
+          throw new Error('В firebaseConfig отсутствует корректный домен authDomain.');
+        }
+        return {
+          apiKey: cfg.apiKey.trim(),
+          authDomain: cfg.authDomain.trim(),
+          projectId: typeof cfg.projectId === 'string' ? cfg.projectId.trim() : '',
+          storageBucket: typeof cfg.storageBucket === 'string' ? cfg.storageBucket.trim() : '',
+          messagingSenderId: typeof cfg.messagingSenderId === 'string' ? cfg.messagingSenderId.trim() : '',
+          appId: typeof cfg.appId === 'string' ? cfg.appId.trim() : '',
+        };
+      }
+
+      /* Санитизация импортируемых / загружаемых месяцев и карточек (F-06) */
+      function sanitizeMonths(rawMonths) {
+        if (!Array.isArray(rawMonths) || rawMonths.length === 0) {
+          return DEFAULT_MONTHS.map(m => ({ ...m }));
+        }
+        return DEFAULT_MONTHS.map((def, i) => {
+          const found = rawMonths.find(x => Number(x && x.num) === def.num) || rawMonths[i] || {};
+          const season = ALLOWED_SEASONS.has(found.season) ? found.season : def.season;
+          return {
+            num: def.num,
+            key: def.key,
+            short: typeof found.short === 'string' && found.short.trim() ? found.short.trim().slice(0, 12) : def.short,
+            name: typeof found.name === 'string' && found.name.trim() ? found.name.trim().slice(0, 40) : def.name,
+            season,
+            quote: typeof found.quote === 'string' ? found.quote.slice(0, 240) : def.quote,
+          };
+        });
+      }
+
+      function sanitizeConfig(rawCfg) {
+        const def = createDefaultData().config;
+        const c = (rawCfg && typeof rawCfg === 'object') ? rawCfg : {};
+        const allowedPresets = new Set(['moon', 'heart', 'sparkle', 'snowflake', 'custom']);
+        const preset = allowedPresets.has(c.faviconPreset) ? c.faviconPreset : 'moon';
+        return {
+          heroTitle: typeof c.heroTitle === 'string' ? c.heroTitle.slice(0, 120) : def.heroTitle,
+          para1: typeof c.para1 === 'string' ? c.para1.slice(0, 800) : def.para1,
+          para2: typeof c.para2 === 'string' ? c.para2.slice(0, 800) : def.para2,
+          sectionHeading: typeof c.sectionHeading === 'string' ? c.sectionHeading.slice(0, 140) : def.sectionHeading,
+          qrCaption: typeof c.qrCaption === 'string' ? c.qrCaption.slice(0, 200) : def.qrCaption,
+          footerSign: typeof c.footerSign === 'string' ? c.footerSign.slice(0, 80) : def.footerSign,
+          footerYear: typeof c.footerYear === 'string' ? c.footerYear.slice(0, 20) : def.footerYear,
+          hideEmptyMonths: Boolean(c.hideEmptyMonths),
+          showQrBlock: c.showQrBlock !== false,
+          faviconPreset: preset,
+          faviconUrl: preset === 'custom' ? sanitizeUrl(c.faviconUrl) : '',
+          months: sanitizeMonths(c.months),
+        };
+      }
+
+      function sanitizeItems(rawItems) {
+        if (!Array.isArray(rawItems)) return [];
+        const out = [];
+        for (const it of rawItems) {
+          if (!it || typeof it !== 'object') continue;
+          const mNum = Math.round(Number(it.month));
+          const month = (mNum >= 1 && mNum <= 12) ? mNum : 1;
+          const id = String(it.id || ('m_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64) || ('m_' + Math.random().toString(36).slice(2, 8));
+          const type = it.type === 'video' ? 'video' : 'photo';
+          const src = it.src ? sanitizeUrl(it.src) : '';
+          out.push({
+            id,
+            month,
+            type,
+            src,
+            date: typeof it.date === 'string' ? it.date.slice(0, 60) : '',
+            caption: typeof it.caption === 'string' ? it.caption.slice(0, 400) : '',
+            duration: typeof it.duration === 'string' ? it.duration.slice(0, 16) : '',
+            fav: Boolean(it.fav),
+            demo: Boolean(it.demo),
+            artVariant: Math.max(1, Math.min(3, Math.round(Number(it.artVariant) || 1))),
+            order: Number.isFinite(Number(it.order)) ? Number(it.order) : out.length + 1,
+          });
+        }
+        return out;
+      }
+
+      function applyFavicon() {
+        const cfg = state.data.config || {};
+        const preset = cfg.faviconPreset || 'moon';
+        const customUrl = sanitizeUrl(cfg.faviconUrl || '');
+        let href = svgToDataUri(FAVICON_PRESETS.moon);
+        let mime = 'image/svg+xml';
+
+        if (preset === 'custom' && customUrl) {
+          href = customUrl;
+          if (customUrl.startsWith('data:image/png')) mime = 'image/png';
+          else if (customUrl.startsWith('data:image/jpeg')) mime = 'image/jpeg';
+          else if (customUrl.startsWith('data:image/webp')) mime = 'image/webp';
+          else if (customUrl.startsWith('data:image/gif')) mime = 'image/gif';
+          else mime = '';
+        } else if (FAVICON_PRESETS[preset]) {
+          href = svgToDataUri(FAVICON_PRESETS[preset]);
+          mime = 'image/svg+xml';
+        }
+
+        let link = document.getElementById('dynamicFavicon');
+        if (!link) {
+          link = document.createElement('link');
+          link.id = 'dynamicFavicon';
+          link.rel = 'icon';
+          document.head.appendChild(link);
+        }
+        if (mime) link.setAttribute('type', mime);
+        else link.removeAttribute('type');
+        link.setAttribute('href', href);
+
+        const previewImg = document.getElementById('faviconPreviewImg');
+        if (previewImg) previewImg.src = href;
       }
 
       /* =========================================================
          3. ВСТРОЕННЫЕ СЕЗОННЫЕ SVG-ИЛЛЮСТРАЦИИ (ДЕМО)
          ========================================================= */
       function getSeasonSvg(season = 'winter', variant = 1) {
+        const safeSeason = ALLOWED_SEASONS.has(season) ? season : 'winter';
         const pal = {
           winter: { a: '#ECEEEF', b: '#D9DFE0', c: '#C6CECA', l: '#7A8682', g: '#B7A27A' },
           spring: { a: '#F3EAE6', b: '#E6DBD4', c: '#D6DDD2', l: '#899485', g: '#C29A8E' },
           summer: { a: '#F5EFE3', b: '#EADBC8', c: '#DEC6AF', l: '#9E876C', g: '#C49A74' },
           autumn: { a: '#EFE7D9', b: '#E1CFB6', c: '#C9AF90', l: '#8A6F54', g: '#B68A57' },
-        }[season] || { a: '#ECEEEF', b: '#D9DFE0', c: '#C6CECA', l: '#7A8682', g: '#B7A27A' };
-        const id = `sg_${season}_${variant}_${Math.random().toString(36).slice(2, 6)}`;
+        }[safeSeason];
+        const safeVar = Math.max(1, Math.min(3, Math.round(Number(variant) || 1)));
+        const id = `sg_${safeSeason}_${safeVar}_${Math.random().toString(36).slice(2, 6)}`;
         let motif = '';
-        if (season === 'winter') {
-          motif = variant === 1
+        if (safeSeason === 'winter') {
+          motif = safeVar === 1
             ? `<circle cx="240" cy="108" r="34" fill="${pal.g}" fill-opacity="0.14"/>
                <path d="M210 205C225 165 250 130 278 96" fill="none" stroke="${pal.g}" stroke-width="1.2" stroke-linecap="round"/>
                <path d="M225 182L210 172M235 164L220 155M247 146L232 138M259 128L244 120" fill="none" stroke="${pal.g}" stroke-width="1" stroke-linecap="round"/>
                <path d="M225 182L242 186M235 164L252 167M247 146L264 149" fill="none" stroke="${pal.g}" stroke-width="1" stroke-linecap="round"/>`
             : `<path d="M200 72V188M142 130H258M159 89L241 171M241 89L159 171" fill="none" stroke="${pal.g}" stroke-width="1" opacity="0.5"/>
                <circle cx="200" cy="130" r="50" stroke="${pal.l}" stroke-width="0.9" opacity="0.35" fill="none"/>`;
-        } else if (season === 'spring') {
+        } else if (safeSeason === 'spring') {
           motif = `<path d="M165 255C185 190 215 135 255 85" stroke="${pal.l}" stroke-width="1.2" fill="none"/>
                    <circle cx="222" cy="138" r="14" fill="${pal.g}" fill-opacity="0.28"/>
                    <circle cx="202" cy="168" r="10" fill="${pal.g}" fill-opacity="0.22"/>
                    <circle cx="242" cy="112" r="11" fill="${pal.g}" fill-opacity="0.26"/>`;
-        } else if (season === 'summer') {
+        } else if (safeSeason === 'summer') {
           motif = `<circle cx="200" cy="138" r="46" fill="${pal.g}" fill-opacity="0.22"/>
                    <path d="M60 205Q200 175 340 205" stroke="${pal.l}" stroke-width="1.1" opacity="0.45" fill="none"/>
                    <path d="M85 228Q200 204 315 228" stroke="${pal.g}" stroke-width="0.9" opacity="0.45" fill="none"/>`;
@@ -1069,21 +1305,22 @@
          4. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
          ========================================================= */
       const state = {
-        mode: 'guest', // 'guest' | 'github' | 'firebase'
-        authMethod: '', // 'oauth' | 'pat' | ''
+        mode: 'guest',
+        authMethod: '',
         authenticated: false,
         deniedProfile: null,
-        currentProfile: null, // { id, login, name, avatarUrl, firebaseUid, role }
+        currentProfile: null,
         data: createDefaultData(),
         savedSnapshot: null,
-        activeMonthFilter: 'all', // 'all' | 'fav' | 1..12
+        dataLoadStatus: 'loading', // 'loading' | 'loaded' | 'missing_404' | 'error'
+        lastDataSha: null,
+        fbAccessLoadStatus: 'loading', // 'loading' | 'loaded' | 'missing' | 'error'
+        activeMonthFilter: 'all',
         adminMonth: 1,
         dirty: false,
         visibleItems: [],
         lbIndex: -1,
-        // GitHub
         gh: { owner: '', repo: '', branch: 'main', mediaDir: 'media', token: '' },
-        // Firebase
         fb: { config: null, app: null, auth: null, db: null, user: null, unsubMedia: null },
         replaceItemId: null,
       };
@@ -1097,7 +1334,10 @@
       let replaceAccountIdx = null;
       let firebaseSdkPromise = null;
 
-      /* Тост-уведомления */
+      function isCurrentUserOwner() {
+        return Boolean(state.authenticated && state.currentProfile && state.currentProfile.role === 'owner');
+      }
+
       function toast(message, type = 'info') {
         const wrap = document.getElementById('toastWrap');
         if (!wrap) return;
@@ -1110,18 +1350,17 @@
           el.style.transform = 'translateY(8px)';
           el.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
           setTimeout(() => el.remove(), 260);
-        }, type === 'error' ? 4200 : 3000);
+        }, type === 'error' ? 4400 : 3000);
       }
 
-      /* Идентификатор приложения в Firestore */
       function getAppId() {
         if (typeof __app_id !== 'undefined' && __app_id) {
-          return String(__app_id).replace(/[^a-zA-Z0-9_-]/g, '_');
+          const clean = String(__app_id).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 80);
+          if (clean) return clean;
         }
         return 'default-card-2026';
       }
 
-      /* Динамическая загрузка Firebase Modular SDK */
       async function loadFirebaseSdk() {
         if (firebaseSdkPromise) return firebaseSdkPromise;
         firebaseSdkPromise = (async () => {
@@ -1157,7 +1396,14 @@
         }
       }
 
-      function copyTextSafe(text, okMsg = 'Скопировано!') {
+      async function copyTextSafe(text, okMsg = 'Скопировано!') {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            toast(okMsg, 'success');
+            return;
+          }
+        } catch {}
         const ta = document.createElement('textarea');
         ta.value = text;
         ta.style.position = 'fixed';
@@ -1199,21 +1445,25 @@
       function markDirty(val = true) {
         state.dirty = val;
         const bar = document.getElementById('unsavedBar');
-        if (val && state.authenticated) {
-          bar.classList.remove('hidden');
-        } else {
-          bar.classList.add('hidden');
-        }
+        if (val && state.authenticated) bar.classList.remove('hidden');
+        else bar.classList.add('hidden');
       }
 
       /* =========================================================
-         5. УТИЛИТЫ КОДИРОВАНИЯ UTF-8 → BASE64 И СЖАТИЯ ФОТО
+         5. КОДИРОВАНИЕ UTF-8 ↔ BASE64 И СЖАТИЕ ФОТО
          ========================================================= */
       function utf8ToBase64(str) {
         const bytes = new TextEncoder().encode(str);
         let binary = '';
         for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
         return btoa(binary);
+      }
+
+      function base64ToUtf8(b64) {
+        const bin = atob(String(b64 || '').replace(/\s+/g, ''));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
       }
 
       function arrayBufferToBase64(buffer) {
@@ -1226,11 +1476,10 @@
         return btoa(binary);
       }
 
-      function safeFilename(name) {
-        const parts = String(name || 'file').split('.');
-        const ext = parts.length > 1 ? parts.pop().toLowerCase().replace(/[^a-z0-9]/g, '') : 'bin';
-        const base = Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-        return `${base}.${ext || 'bin'}`;
+      /* F-01: имя формируется исключительно из проверенного расширения из белого списка */
+      function buildSafeFilename(verifiedExt) {
+        const ext = String(verifiedExt || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+        return `${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
       }
 
       function compressImage(file, maxDim = 1400, quality = 0.82, maxBytes = 0) {
@@ -1239,7 +1488,7 @@
           const url = URL.createObjectURL(file);
           img.onload = () => {
             URL.revokeObjectURL(url);
-            let { width, height } = img;
+            const { width, height } = img;
             let scale = Math.min(1, maxDim / Math.max(width, height));
             const canvas = document.createElement('canvas');
             const ctx = canvas.getContext('2d');
@@ -1273,17 +1522,40 @@
       }
 
       /* =========================================================
-         6. GITHUB REST API КЛИЕНТ
+         6. GITHUB REST API КЛИЕНТ (С ВАЛИДАЦИЕЙ ПУТЕЙ И SHA)
          ========================================================= */
       function detectGithubFromLocation() {
         const host = window.location.hostname;
         if (host.endsWith('.github.io')) {
-          const owner = host.replace('.github.io', '');
+          const owner = host.replace(/\.github\.io$/, '');
           const seg = window.location.pathname.split('/').filter(Boolean);
           const repo = seg[0] || `${owner}.github.io`;
-          return { owner, repo };
+          if (isValidGithubSlug(owner) && isValidGithubSlug(repo)) {
+            return { owner, repo };
+          }
         }
         return null;
+      }
+
+      function parseRepoInput(raw) {
+        const cleaned = String(raw || '').trim()
+          .replace(/^https?:\/\/github\.com\//i, '')
+          .replace(/\/+$/, '');
+        const parts = cleaned.split('/').filter(Boolean);
+        if (parts.length !== 2) return null;
+        const [owner, repo] = parts;
+        if (!isValidGithubSlug(owner) || !isValidGithubSlug(repo)) return null;
+        return { owner, repo };
+      }
+
+      function assertSafeRepoFilePath(filePath) {
+        if (filePath === 'data.json') return 'data.json';
+        const mediaDir = normalizeMediaDir(state.data.repo?.mediaDir || state.gh.mediaDir);
+        const safe = normalizeSafeRepoPath(filePath, mediaDir);
+        if (!safe) {
+          throw new Error(`Небезопасный путь файла в репозитории: ${filePath}`);
+        }
+        return safe;
       }
 
       async function ghRequest(path, options = {}) {
@@ -1297,94 +1569,198 @@
         if (!res.ok) {
           let detail = '';
           try { const j = await res.json(); detail = j.message || ''; } catch {}
-          if (res.status === 401) throw new Error('Неверный токен GitHub (401).');
-          if (res.status === 403) throw new Error('Нет прав на запись или превышен лимит запросов (403).');
-          if (res.status === 404) throw new Error(`Не найдено в репозитории (404): ${detail}`);
-          if (res.status === 409) { const e = new Error('Конфликт версии файла (409).'); e.status = 409; throw e; }
-          throw new Error(`Ошибка GitHub API (${res.status}): ${detail}`);
+          let err;
+          if (res.status === 401) err = new Error('Неверный или истёкший токен GitHub (401).');
+          else if (res.status === 403) err = new Error('Нет прав на запись или превышен лимит запросов (403).');
+          else if (res.status === 404) err = new Error(`Не найдено в репозитории (404): ${detail}`);
+          else if (res.status === 409) err = new Error('Конфликт версии файла на GitHub (409). Обновите страницу.');
+          else err = new Error(`Ошибка GitHub API (${res.status}): ${detail}`);
+          err.status = res.status;
+          throw err;
         }
         return res.status === 204 ? null : res.json();
       }
 
+      function buildRepoBase() {
+        const { owner, repo } = state.gh;
+        if (!isValidGithubSlug(owner) || !isValidGithubSlug(repo)) {
+          throw new Error('Некорректное имя репозитория GitHub.');
+        }
+        return `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+      }
+
       async function ghGetFileSha(filePath) {
+        const safePath = assertSafeRepoFilePath(filePath);
         try {
-          const { owner, repo, branch } = state.gh;
-          const res = await ghRequest(`/repos/${owner}/${repo}/contents/${filePath}?ref=${encodeURIComponent(branch)}`);
+          const { branch } = state.gh;
+          const res = await ghRequest(`${buildRepoBase()}/contents/${encodeRepoPath(safePath)}?ref=${encodeURIComponent(branch)}`);
           return res && res.sha ? res.sha : null;
         } catch (e) {
-          if (String(e.message).includes('404')) return null;
+          if (e.status === 404) return null;
           throw e;
         }
       }
 
-      async function ghPutFile(filePath, base64Content, message, retries = 1) {
-        const { owner, repo, branch } = state.gh;
-        const sha = await ghGetFileSha(filePath);
+      async function ghPutFile(filePath, base64Content, message, explicitSha = undefined) {
+        const safePath = assertSafeRepoFilePath(filePath);
+        const { branch } = state.gh;
+        const sha = explicitSha !== undefined ? explicitSha : await ghGetFileSha(safePath);
         const body = { message, content: base64Content, branch };
         if (sha) body.sha = sha;
-        try {
-          return await ghRequest(`/repos/${owner}/${repo}/contents/${filePath}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body),
-          });
-        } catch (err) {
-          if (err.status === 409 && retries > 0) {
-            return ghPutFile(filePath, base64Content, message, retries - 1);
-          }
-          throw err;
-        }
+        return await ghRequest(`${buildRepoBase()}/contents/${encodeRepoPath(safePath)}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
       }
 
       async function ghDeleteFile(filePath, message) {
-        const { owner, repo, branch } = state.gh;
-        const sha = await ghGetFileSha(filePath);
+        const safePath = assertSafeRepoFilePath(filePath);
+        const { branch } = state.gh;
+        const sha = await ghGetFileSha(safePath);
         if (!sha) return;
-        await ghRequest(`/repos/${owner}/${repo}/contents/${filePath}`, {
+        await ghRequest(`${buildRepoBase()}/contents/${encodeRepoPath(safePath)}`, {
           method: 'DELETE',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ message, sha, branch }),
         });
       }
 
+      /* F-04: загрузка data.json напрямую через GitHub API (получает свежий контент и точный SHA) */
+      async function ghSyncDataFromApi() {
+        try {
+          const { branch } = state.gh;
+          const res = await ghRequest(`${buildRepoBase()}/contents/data.json?ref=${encodeURIComponent(branch)}`);
+          if (!res || !res.sha) {
+            state.dataLoadStatus = 'error';
+            return false;
+          }
+          state.lastDataSha = res.sha;
+          let jsonText = '';
+          if (res.content) {
+            jsonText = base64ToUtf8(res.content);
+          } else if (res.download_url && sanitizeUrl(res.download_url, true)) {
+            const dl = await fetch(res.download_url, { cache: 'no-store' });
+            if (!dl.ok) throw new Error('Не удалось скачать data.json');
+            jsonText = await dl.text();
+          }
+          const json = JSON.parse(jsonText);
+          if (!json || typeof json !== 'object' || !json.config || !Array.isArray(json.items)) {
+            state.dataLoadStatus = 'error';
+            return false;
+          }
+          applyLoadedData(json);
+          state.dataLoadStatus = 'loaded';
+          state.savedSnapshot = JSON.stringify(state.data);
+          return true;
+        } catch (e) {
+          if (e.status === 404) {
+            state.lastDataSha = null;
+            state.dataLoadStatus = 'missing_404';
+            return true;
+          }
+          state.dataLoadStatus = 'error';
+          return false;
+        }
+      }
+
+      /* F-04: защита от перезаписи при ошибке загрузки и при конфликте SHA */
       async function ghSaveDataJson() {
+        if (state.dataLoadStatus === 'error') {
+          throw new Error('Сохранение заблокировано: ранее не удалось корректно загрузить data.json. Обновите страницу.');
+        }
+        const remoteSha = await ghGetFileSha('data.json');
+        if (state.lastDataSha && remoteSha && remoteSha !== state.lastDataSha) {
+          const overwrite = await confirmDialog(
+            'data.json изменился на GitHub',
+            'Пока вы редактировали, файл data.json уже был обновлён другим участником или в другой вкладке. Перезаписать его вашими текущими изменениями?'
+          );
+          if (!overwrite) return;
+        }
         const jsonStr = JSON.stringify(state.data, null, 2);
         const b64 = utf8ToBase64(jsonStr);
-        await ghPutFile('data.json', b64, 'Обновление архива воспоминаний (data.json)', 2);
+        const putRes = await ghPutFile('data.json', b64, 'Обновление архива воспоминаний (data.json)', remoteSha || null);
+        state.lastDataSha = putRes?.content?.sha || null;
+        state.dataLoadStatus = 'loaded';
         state.savedSnapshot = JSON.stringify(state.data);
         markDirty(false);
         toast('Сохранено в GitHub! На сайте обновится примерно через 30–60 секунд.', 'success');
       }
 
+      function applyLoadedData(json) {
+        const next = createDefaultData();
+        next.config = sanitizeConfig(json.config);
+        next.items = sanitizeItems(json.items);
+        if (json.repo && typeof json.repo === 'object') {
+          const o = isValidGithubSlug(json.repo.owner) ? String(json.repo.owner).trim() : '';
+          const r = isValidGithubSlug(json.repo.repo) ? String(json.repo.repo).trim() : '';
+          const br = isValidBranchName(json.repo.branch) ? String(json.repo.branch).trim() : 'main';
+          const md = normalizeMediaDir(json.repo.mediaDir);
+          next.repo = { owner: o, repo: r, branch: br, mediaDir: md };
+        }
+        if (json.access && typeof json.access === 'object') {
+          next.access = {
+            enforceAllowlist: json.access.enforceAllowlist !== false,
+            allowedGithubAccounts: Array.isArray(json.access.allowedGithubAccounts)
+              ? json.access.allowedGithubAccounts.filter(a => a && typeof a.login === 'string').map(a => ({
+                  id: (Number.isInteger(Number(a.id)) && Number(a.id) > 0) ? Number(a.id) : null,
+                  login: String(a.login).trim().slice(0, 40),
+                  name: typeof a.name === 'string' ? a.name.slice(0, 80) : String(a.login).trim().slice(0, 40),
+                  avatarUrl: sanitizeUrl(a.avatarUrl, true),
+                  role: a.role === 'owner' ? 'owner' : 'editor',
+                  addedAt: typeof a.addedAt === 'string' ? a.addedAt.slice(0, 20) : '',
+                  firebaseUid: (typeof a.firebaseUid === 'string' && /^[a-zA-Z0-9_-]{1,128}$/.test(a.firebaseUid)) ? a.firebaseUid : '',
+                }))
+              : [],
+          };
+        }
+        if (json.firebaseConfig) {
+          try { next.firebaseConfig = validateFirebaseConfig(json.firebaseConfig); } catch { next.firebaseConfig = null; }
+        }
+        state.data = next;
+      }
+
       async function ghLoadPublicData() {
         try {
           const res = await fetch(`./data.json?v=${Date.now()}`, { cache: 'no-store' });
-          if (res.ok) {
-            const json = await res.json();
-            if (json && json.config && Array.isArray(json.items)) {
-              state.data = json;
-              return true;
-            }
+          if (res.status === 404) {
+            state.dataLoadStatus = 'missing_404';
+            return false;
           }
-        } catch {}
-        return false;
+          if (!res.ok) {
+            state.dataLoadStatus = 'error';
+            return false;
+          }
+          const json = await res.json();
+          if (json && json.config && Array.isArray(json.items)) {
+            applyLoadedData(json);
+            state.dataLoadStatus = 'loaded';
+            return true;
+          }
+          state.dataLoadStatus = 'error';
+          return false;
+        } catch {
+          state.dataLoadStatus = 'error';
+          return false;
+        }
       }
 
       /* =========================================================
-         7. FIREBASE MODULAR SDK (ДИНАМИЧЕСКИЙ IMPORT В TRY/CATCH)
+         7. FIREBASE AUTH / FIRESTORE И ПРОВЕРКА ДОСТУПА
          ========================================================= */
       function getGlobalFirebaseConfig() {
         if (typeof __firebase_config !== 'undefined' && __firebase_config) {
           try {
-            return typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+            const raw = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+            return validateFirebaseConfig(raw);
           } catch {}
         }
         if (state.data && state.data.firebaseConfig && state.data.firebaseConfig.apiKey) {
-          return state.data.firebaseConfig;
+          try { return validateFirebaseConfig(state.data.firebaseConfig); } catch {}
         }
         try {
           const saved = localStorage.getItem(STORAGE_FB_CONFIG);
-          if (saved) return JSON.parse(saved);
+          if (saved) return validateFirebaseConfig(JSON.parse(saved));
         } catch {}
         return null;
       }
@@ -1404,32 +1780,53 @@
             'Authorization': `Bearer ${token}`,
           },
         });
-        if (!res.ok) throw new Error(`Ошибка проверки профиля GitHub (${res.status}).`);
+        if (!res.ok) {
+          const err = new Error(`Ошибка проверки профиля GitHub (${res.status}).`);
+          err.status = res.status;
+          throw err;
+        }
         const u = await res.json();
+        const id = Number(u.id);
         return {
-          id: Number(u.id) || null,
+          id: (Number.isInteger(id) && id > 0) ? id : null,
           login: String(u.login || ''),
           name: String(u.name || u.login || ''),
-          avatarUrl: String(u.avatar_url || ''),
+          avatarUrl: sanitizeUrl(u.avatar_url, true),
         };
       }
 
+      function clearAllTokens() {
+        state.gh.token = '';
+        localStorage.removeItem(STORAGE_GH_TOKEN_LOCAL);
+        sessionStorage.removeItem(STORAGE_GH_TOKEN_SESSION);
+        sessionStorage.removeItem(STORAGE_GH_OAUTH_TOKEN);
+      }
+
+      /* F-04 & F-05: строгая проверка allowlist (без fail-open и без TOFU-захвата пустого ID) */
       async function verifyAllowlistAndEnter(profile, method, hasRepoPush = false) {
         normalizeAccessData(state.data);
         const acc = state.data.access;
         const list = acc.allowedGithubAccounts;
         const loginLow = String(profile.login || '').toLowerCase();
 
-        // Первый вход при пустом списке: автоматически назначаем владельцем
+        // Первый вход при пустом списке (ТОЛЬКО если загрузка данных НЕ завершилась ошибкой!)
         if (list.length === 0) {
+          const loadFailed = (method === 'pat' && state.dataLoadStatus === 'error')
+            || (state.mode === 'firebase' && state.fbAccessLoadStatus === 'error');
+          if (loadFailed) {
+            throw new Error('Не удалось загрузить текущий список доступа. Обновите страницу и повторите попытку.');
+          }
           if (method === 'pat' && !hasRepoPush) {
             throw new Error('Для первичной привязки нужны права записи (push) в репозиторий GitHub.');
           }
+          if (!profile.id) {
+            throw new Error('Не удалось подтвердить числовой ID аккаунта GitHub.');
+          }
           const ownerEntry = {
-            id: profile.id || null,
+            id: profile.id,
             login: profile.login,
             name: profile.name || profile.login,
-            avatarUrl: profile.avatarUrl || '',
+            avatarUrl: sanitizeUrl(profile.avatarUrl, true),
             role: 'owner',
             addedAt: new Date().toISOString().slice(0, 10),
             firebaseUid: profile.firebaseUid || '',
@@ -1449,22 +1846,19 @@
           return true;
         }
 
-        // Проверка по строгому списку (числовой ID приоритетнее логина)
+        // Проверка по числовому ID (если он задан в записи) — логин используется только если ID отсутствует
         const match = list.find(entry => {
-          if (entry.id && profile.id && Number(entry.id) > 0 && Number(profile.id) > 0) {
-            return Number(entry.id) === Number(profile.id);
+          if (entry.id && Number(entry.id) > 0) {
+            return Boolean(profile.id && Number(entry.id) === Number(profile.id));
           }
           return String(entry.login || '').toLowerCase() === loginLow;
         });
 
         if (acc.enforceAllowlist && !match) {
-          // Немедленный выход и показ экрана «Доступ закрыт»
-          state.gh.token = '';
-          sessionStorage.removeItem(STORAGE_GH_OAUTH_TOKEN);
-          sessionStorage.removeItem(STORAGE_GH_TOKEN_SESSION);
-          localStorage.removeItem(STORAGE_GH_TOKEN_LOCAL);
+          clearAllTokens();
           if (state.fb.auth && state.fb.user) {
             try { const fb = await loadFirebaseSdk(); await fb.signOut(state.fb.auth); } catch {}
+            state.fb.user = null;
           }
           state.authenticated = false;
           state.currentProfile = null;
@@ -1473,14 +1867,17 @@
           return false;
         }
 
-        // Совпало (или allowlist временно выключен)
         if (match) {
           let changed = false;
-          if (profile.login && match.login !== profile.login) { match.login = profile.login; changed = true; }
-          if (profile.avatarUrl && match.avatarUrl !== profile.avatarUrl) { match.avatarUrl = profile.avatarUrl; changed = true; }
-          if (profile.name && match.name !== profile.name) { match.name = profile.name; changed = true; }
-          if (profile.firebaseUid && match.firebaseUid !== profile.firebaseUid) { match.firebaseUid = profile.firebaseUid; changed = true; }
-          if (profile.id && !match.id) { match.id = profile.id; changed = true; }
+          // Обновляем отображаемый логин/аватар ТОЛЬКО если совпал подтверждённый числовой ID (без TOFU для id: null)
+          if (match.id && profile.id && Number(match.id) === Number(profile.id)) {
+            if (profile.login && match.login !== profile.login) { match.login = profile.login; changed = true; }
+            if (profile.avatarUrl && match.avatarUrl !== profile.avatarUrl) { match.avatarUrl = profile.avatarUrl; changed = true; }
+            if (profile.name && match.name !== profile.name) { match.name = profile.name; changed = true; }
+            if (profile.firebaseUid && match.firebaseUid !== profile.firebaseUid) { match.firebaseUid = profile.firebaseUid; changed = true; }
+          } else if (!match.id) {
+            toast(`Внимание: у @${match.login} не привязан числовой GitHub ID — передобавьте аккаунт во вкладке «Аккаунты GitHub».`);
+          }
           state.currentProfile = { ...match };
           if (changed) markDirty(true);
         } else {
@@ -1509,9 +1906,10 @@
 
       async function initFirebase(config) {
         try {
+          const validCfg = validateFirebaseConfig(config);
           const fb = await loadFirebaseSdk();
-          state.fb.config = config;
-          state.fb.app = fb.getApps().length ? fb.getApps()[0] : fb.initializeApp(config);
+          state.fb.config = validCfg;
+          state.fb.app = fb.getApps().length ? fb.getApps()[0] : fb.initializeApp(validCfg);
           state.fb.auth = fb.getAuth(state.fb.app);
           state.fb.db = fb.getFirestore(state.fb.app);
           state.mode = 'firebase';
@@ -1524,16 +1922,21 @@
             const [snap, accSnap] = await Promise.all([fb.getDoc(configRef), fb.getDoc(accessRef)]);
             if (snap.exists()) {
               const d = snap.data();
-              if (d.config) state.data.config = { ...state.data.config, ...d.config };
+              if (d.config) state.data.config = sanitizeConfig({ ...state.data.config, ...d.config });
             }
             if (accSnap.exists()) {
               const ad = accSnap.data();
               if (Array.isArray(ad.allowedGithubAccounts)) state.data.access.allowedGithubAccounts = ad.allowedGithubAccounts;
               if (typeof ad.enforceAllowlist === 'boolean') state.data.access.enforceAllowlist = ad.enforceAllowlist;
+              state.fbAccessLoadStatus = 'loaded';
+            } else {
+              state.fbAccessLoadStatus = 'missing';
             }
-          } catch {}
+          } catch (readErr) {
+            console.warn('Firestore config/access read error:', readErr);
+            state.fbAccessLoadStatus = 'error';
+          }
 
-          // Обработка возврата после signInWithRedirect
           try {
             const redRes = await fb.getRedirectResult(state.fb.auth);
             if (redRes && redRes.user) {
@@ -1543,14 +1946,13 @@
             console.warn('Redirect result error:', rErr);
           }
 
-          // Чтение элементов галереи
           const mediaCol = fb.collection(state.fb.db, 'artifacts', appId, 'public', 'data', 'card_media');
           if (state.fb.unsubMedia) state.fb.unsubMedia();
           state.fb.unsubMedia = fb.onSnapshot(mediaCol, (qs) => {
             const list = [];
             qs.forEach(docSnap => list.push({ id: docSnap.id, ...docSnap.data() }));
             if (list.length > 0) {
-              state.data.items = list.sort((a, b) => (a.month - b.month) || ((a.order || 0) - (b.order || 0)));
+              state.data.items = sanitizeItems(list).sort((a, b) => (a.month - b.month) || ((a.order || 0) - (b.order || 0)));
               renderPublic();
               if (state.authenticated) renderAdminMedia();
             }
@@ -1563,21 +1965,18 @@
         }
       }
 
+      /* F-07: токен OAuth сохраняется в sessionStorage ТОЛЬКО после успешного прохождения allowlist */
       async function handleFirebaseOAuthResult(result) {
         const fb = await loadFirebaseSdk();
         const cred = fb.GithubAuthProvider.credentialFromResult(result);
         const accessToken = cred?.accessToken || '';
-        if (accessToken) {
-          state.gh.token = accessToken;
-          sessionStorage.setItem(STORAGE_GH_OAUTH_TOKEN, accessToken);
-        }
         state.fb.user = result.user;
 
         let profile = {
           id: null,
           login: result?.additionalUserInfo?.username || result.user?.providerData?.[0]?.displayName || '',
           name: result.user?.displayName || '',
-          avatarUrl: result.user?.photoURL || '',
+          avatarUrl: sanitizeUrl(result.user?.photoURL, true),
           firebaseUid: result.user?.uid || '',
         };
 
@@ -1588,7 +1987,20 @@
           } catch {}
         }
 
-        await verifyAllowlistAndEnter(profile, 'oauth', Boolean(accessToken));
+        try {
+          const allowed = await verifyAllowlistAndEnter(profile, 'oauth', Boolean(accessToken));
+          if (allowed && accessToken) {
+            state.gh.token = accessToken;
+            sessionStorage.setItem(STORAGE_GH_OAUTH_TOKEN, accessToken);
+          }
+        } catch (err) {
+          clearAllTokens();
+          state.fb.user = null;
+          if (state.fb.auth) {
+            try { await fb.signOut(state.fb.auth); } catch {}
+          }
+          throw err;
+        }
       }
 
       async function fbSaveConfig() {
@@ -1600,7 +2012,9 @@
           repo: state.data.repo,
           updatedAt: Date.now(),
         }, { merge: true });
-        await fbSaveAccess();
+        if (isCurrentUserOwner()) {
+          await fbSaveAccess();
+        }
         markDirty(false);
         state.savedSnapshot = JSON.stringify(state.data);
         toast('Сохранено в Firebase!', 'success');
@@ -1625,13 +2039,19 @@
          ========================================================= */
       function renderPublic() {
         const cfg = state.data.config;
-        document.getElementById('publicTitle').textContent = cfg.heroTitle || 'С Новым годом!';
+        const heroTitle = cfg.heroTitle || 'С Новым годом!';
+        const yearStr = cfg.footerYear || '2026';
+
+        document.getElementById('publicTitle').textContent = heroTitle;
         document.getElementById('publicPara1').textContent = cfg.para1 || '';
         document.getElementById('publicPara2').textContent = cfg.para2 || '';
         document.getElementById('publicSectionHeading').textContent = cfg.sectionHeading || 'Наши моменты по месяцам';
         document.getElementById('publicQrCaption').textContent = cfg.qrCaption || '';
         document.getElementById('publicFooterSign').textContent = cfg.footerSign || 'С теплом';
-        document.getElementById('publicFooterYear').textContent = cfg.footerYear || '2026';
+        document.getElementById('publicFooterYear').textContent = yearStr;
+
+        document.title = yearStr ? `${heroTitle} — Наши моменты ${yearStr}` : heroTitle;
+        applyFavicon();
 
         const qrBlock = document.getElementById('publicQrBlock');
         qrBlock.classList.toggle('hidden', cfg.showQrBlock === false);
@@ -1647,11 +2067,11 @@
         const pills = [
           { id: 'all', label: 'Все' },
           { id: 'fav', label: '♥ Любимые' },
-          ...months.map(m => ({ id: String(m.num), label: m.short })),
+          ...months.map(m => ({ id: String(Number(m.num)), label: m.short })),
         ];
         bar.innerHTML = pills.map(p => {
           const active = String(state.activeMonthFilter) === p.id;
-          return `<button type="button" data-mf="${p.id}" class="flex-shrink-0 px-3 py-1 rounded-full font-sans text-[11px] tracking-[0.04em] transition-all border ${active ? 'bg-gold/20 text-ink font-medium border-gold-light/80' : 'text-taupe hover:text-ink border-transparent'}">${escapeHtml(p.label)}</button>`;
+          return `<button type="button" data-mf="${escapeHtml(p.id)}" class="flex-shrink-0 px-3 py-1 rounded-full font-sans text-[11px] tracking-[0.04em] transition-all border ${active ? 'bg-gold/20 text-ink font-medium border-gold-light/80' : 'text-taupe hover:text-ink border-transparent'}">${escapeHtml(p.label)}</button>`;
         }).join('');
 
         bar.querySelectorAll('[data-mf]').forEach(btn => {
@@ -1661,7 +2081,7 @@
             renderPublicNav();
             renderPublicMonths();
             if (val !== 'all' && val !== 'fav') {
-              const sec = document.getElementById(`month-sec-${val}`);
+              const sec = document.getElementById(`month-sec-${Number(val)}`);
               if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
           });
@@ -1695,17 +2115,17 @@
           : months.filter(m => String(m.num) === String(state.activeMonthFilter));
 
         targetMonths.forEach(m => {
+          const mNum = Number(m.num);
           const list = filtered
-            .filter(it => Number(it.month) === Number(m.num))
+            .filter(it => Number(it.month) === mNum)
             .sort((a, b) => (a.order || 0) - (b.order || 0));
 
           if (list.length === 0 && (cfg.hideEmptyMonths || state.activeMonthFilter === 'fav')) return;
-          if (list.length === 0 && state.activeMonthFilter === 'all' && cfg.hideEmptyMonths) return;
 
           state.visibleItems.push(...list);
 
           html += `
-            <section id="month-sec-${m.num}" class="scroll-mt-20 reveal">
+            <section id="month-sec-${escapeHtml(String(mNum))}" class="scroll-mt-20 reveal">
               <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 mb-6 border-b border-line/80">
                 <div class="flex items-baseline gap-3">
                   <span class="font-serif text-3xl sm:text-4xl text-gold leading-none">${escapeHtml(m.key)}</span>
@@ -1782,6 +2202,14 @@
         `;
       }
 
+      /* F-08: в QR-коде кодируем чистый URL без чужих query/hash параметров */
+      function getCanonicalPageUrl() {
+        if (window.location.origin && window.location.origin !== 'null') {
+          return window.location.origin + window.location.pathname;
+        }
+        return window.location.href;
+      }
+
       function renderPublicQr() {
         const box = document.getElementById('publicQrCanvas');
         box.innerHTML = '';
@@ -1791,7 +2219,7 @@
         }
         try {
           new QRCode(box, {
-            text: window.location.href,
+            text: getCanonicalPageUrl(),
             width: 144,
             height: 144,
             colorDark: '#2E2A26',
@@ -1858,7 +2286,7 @@
         } else if (it.type === 'photo') {
           wrap.innerHTML = `<img src="${escapeHtml(src)}" alt="${escapeHtml(it.caption)}" class="max-h-[68vh] w-auto max-w-full object-contain" />`;
         } else if (ytId) {
-          wrap.innerHTML = `<div class="w-full aspect-video max-h-[68vh] bg-black"><iframe src="https://www.youtube.com/embed/${escapeHtml(ytId)}?autoplay=1&rel=0" class="w-full h-full" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen frameborder="0"></iframe></div>`;
+          wrap.innerHTML = `<div class="w-full aspect-video max-h-[68vh] bg-black"><iframe src="https://www.youtube-nocookie.com/embed/${escapeHtml(ytId)}?autoplay=1&rel=0" class="w-full h-full" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen frameborder="0"></iframe></div>`;
         } else {
           wrap.innerHTML = `<video src="${escapeHtml(src)}" controls playsinline autoplay class="max-h-[68vh] w-full object-contain bg-black"></video>`;
         }
@@ -1932,7 +2360,6 @@
         const deniedView = document.getElementById('adminDeniedView');
         const workView = document.getElementById('adminWorkView');
 
-        // Заполнение подсказок Callback URL и Authorized Domain
         const host = window.location.hostname || 'localhost';
         const fbCfg = state.fb.config || getGlobalFirebaseConfig();
         const cbUrl = fbCfg?.authDomain ? `https://${fbCfg.authDomain}/__/auth/handler` : 'https://<authDomain>/__/auth/handler';
@@ -1951,8 +2378,9 @@
           document.getElementById('deniedIdText').textContent = state.deniedProfile.id ? ` (#${state.deniedProfile.id})` : '';
           const av = document.getElementById('deniedAvatar');
           const fbSvg = document.getElementById('deniedFallbackSvg');
-          if (state.deniedProfile.avatarUrl) {
-            av.src = state.deniedProfile.avatarUrl; av.classList.remove('hidden'); fbSvg.classList.add('hidden');
+          const safeAv = sanitizeUrl(state.deniedProfile.avatarUrl, true);
+          if (safeAv) {
+            av.src = safeAv; av.classList.remove('hidden'); fbSvg.classList.add('hidden');
           } else {
             av.classList.add('hidden'); fbSvg.classList.remove('hidden');
           }
@@ -1967,8 +2395,9 @@
           logoutBtn.classList.remove('hidden');
           const p = state.currentProfile || {};
           openLabel.textContent = p.login ? `@${p.login} · Админ-панель` : 'Админ-панель';
-          if (p.avatarUrl) {
-            openAvatar.src = p.avatarUrl;
+          const safeOpenAv = sanitizeUrl(p.avatarUrl, true);
+          if (safeOpenAv) {
+            openAvatar.src = safeOpenAv;
             openAvatarWrap.classList.remove('hidden');
             openLockSvg.classList.add('hidden');
           } else {
@@ -1992,7 +2421,6 @@
           openAvatarWrap.classList.add('hidden');
           openLockSvg.classList.remove('hidden');
           badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-taupe/60"></span><span>Гостевой режим</span>`;
-          // Автоподстановка GitHub repo
           const det = detectGithubFromLocation();
           const savedMeta = JSON.parse(localStorage.getItem(STORAGE_GH_META) || 'null');
           const repoInp = document.getElementById('ghRepoInput');
@@ -2001,13 +2429,13 @@
             else if (savedMeta?.owner && savedMeta?.repo) repoInp.value = `${savedMeta.owner}/${savedMeta.repo}`;
             else if (det) repoInp.value = `${det.owner}/${det.repo}`;
           }
-          if (savedMeta?.branch) document.getElementById('ghBranchInput').value = savedMeta.branch;
-          // Показать блок быстрой настройки, если Firebase ещё не подключён
+          if (savedMeta?.branch && isValidBranchName(savedMeta.branch)) {
+            document.getElementById('ghBranchInput').value = savedMeta.branch;
+          }
           document.getElementById('fbSetupBox').classList.toggle('hidden', Boolean(fbCfg));
         }
       }
 
-      // Кнопки экрана отказа
       document.getElementById('deniedSwitchBtn').addEventListener('click', () => {
         state.deniedProfile = null;
         updateAdminUiState();
@@ -2020,7 +2448,6 @@
         updateAdminUiState();
       });
 
-      // Переключение режима входа: OAuth / PAT
       const authModeOAuthBtn = document.getElementById('authModeOAuthBtn');
       const authModePatBtn = document.getElementById('authModePatBtn');
       authModeOAuthBtn.addEventListener('click', () => {
@@ -2040,13 +2467,11 @@
         authModeOAuthBtn.classList.add('text-taupe');
       });
 
-      // Копирование домена / callback URL
       document.getElementById('copySetupDomainBtn').addEventListener('click', () => copyTextSafe(window.location.hostname || 'localhost', 'Домен скопирован'));
       document.getElementById('copySetupCallbackBtn').addEventListener('click', () => copyTextSafe(document.getElementById('setupCallbackText').textContent, 'Callback URL скопирован'));
       document.getElementById('copyAccDomainBtn').addEventListener('click', () => copyTextSafe(window.location.hostname || 'localhost', 'Домен скопирован'));
       document.getElementById('copyAccCallbackBtn').addEventListener('click', () => copyTextSafe(document.getElementById('accCallbackText').textContent, 'Callback URL скопирован'));
 
-      // Главный вход через GitHub OAuth (Firebase Auth GithubAuthProvider)
       async function startGithubOAuth(useRedirect = false) {
         const errEl = document.getElementById('oauthLoginError');
         const redHint = document.getElementById('oauthRedirectHint');
@@ -2099,60 +2524,73 @@
       document.getElementById('ghOAuthBtn').addEventListener('click', () => startGithubOAuth(false));
       document.getElementById('ghOAuthRedirectBtn').addEventListener('click', () => startGithubOAuth(true));
 
-      // Ручное подключение Firebase Config из окна входа
       document.getElementById('fbApplyConfigBtn').addEventListener('click', async () => {
         try {
-          const cfg = JSON.parse(document.getElementById('fbManualConfigInput').value.trim());
-          if (!cfg.apiKey || !cfg.authDomain) throw new Error();
+          const cfg = validateFirebaseConfig(JSON.parse(document.getElementById('fbManualConfigInput').value.trim()));
           localStorage.setItem(STORAGE_FB_CONFIG, JSON.stringify(cfg));
           state.data.firebaseConfig = cfg;
           const ok = await initFirebase(cfg);
           if (ok) { toast('Firebase подключён! Теперь нажмите «Войти через GitHub».', 'success'); updateAdminUiState(); }
           else toast('Не удалось подключиться к Firebase', 'error');
-        } catch {
-          toast('Некорректный JSON конфигурации Firebase (нужны apiKey и authDomain)', 'error');
+        } catch (err) {
+          toast(err.message || 'Некорректный JSON конфигурации Firebase', 'error');
         }
       });
 
-      // Резервный вход по GitHub PAT
+      /* Резервный вход по GitHub PAT (с проверкой slug, прав push, синхронизацией data.json и сохранением токена только после допуска) */
       document.getElementById('ghLoginForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const errEl = document.getElementById('ghLoginError');
         errEl.classList.add('hidden');
-        const repoStr = document.getElementById('ghRepoInput').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
-        const [owner, repo] = repoStr.split('/');
+
+        const parsedRepo = parseRepoInput(document.getElementById('ghRepoInput').value);
         const branch = document.getElementById('ghBranchInput').value.trim() || 'main';
         const token = document.getElementById('ghTokenInput').value.trim();
         const remember = document.getElementById('ghRememberCheck').checked;
 
-        if (!owner || !repo) {
-          errEl.textContent = 'Укажите репозиторий в формате owner/repo.';
+        if (!parsedRepo) {
+          errEl.textContent = 'Укажите корректный репозиторий в формате owner/repo.';
           errEl.classList.remove('hidden');
           return;
         }
+        if (!isValidBranchName(branch)) {
+          errEl.textContent = 'Укажите корректное имя ветки (например, main).';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const { owner, repo } = parsedRepo;
         const btn = document.getElementById('ghLoginSubmit');
         btn.disabled = true; btn.textContent = 'Проверка...';
         try {
           const profile = await fetchGithubUserProfile(token);
-          state.gh = { owner, repo, branch, mediaDir: state.data.repo?.mediaDir || 'media', token };
-          const info = await ghRequest(`/repos/${owner}/${repo}`);
+          state.gh = { owner, repo, branch, mediaDir: normalizeMediaDir(state.data.repo?.mediaDir), token };
+          const info = await ghRequest(`${buildRepoBase()}`);
           const hasPush = Boolean(info.permissions && info.permissions.push === true);
           if (!hasPush) {
             throw new Error('У этого токена нет прав на запись (Contents: Read and write) в указанный репозиторий.');
           }
-          state.data.repo = { owner, repo, branch, mediaDir: state.gh.mediaDir };
-          localStorage.setItem(STORAGE_GH_META, JSON.stringify({ owner, repo, branch }));
-          if (remember) {
-            localStorage.setItem(STORAGE_GH_TOKEN_LOCAL, token);
-            sessionStorage.removeItem(STORAGE_GH_TOKEN_SESSION);
-          } else {
-            sessionStorage.setItem(STORAGE_GH_TOKEN_SESSION, token);
-            localStorage.removeItem(STORAGE_GH_TOKEN_LOCAL);
-          }
+          // Получаем актуальный data.json и его SHA прямо с GitHub API перед проверкой списка доступа
           state.mode = 'github';
-          await verifyAllowlistAndEnter(profile, 'pat', hasPush);
+          await ghSyncDataFromApi();
+          if (state.dataLoadStatus === 'error') {
+            throw new Error('Не удалось прочитать data.json из репозитория. Повторите попытку позже.');
+          }
+          const allowed = await verifyAllowlistAndEnter(profile, 'pat', hasPush);
+          if (allowed) {
+            state.data.repo = { owner, repo, branch, mediaDir: normalizeMediaDir(state.data.repo?.mediaDir) };
+            localStorage.setItem(STORAGE_GH_META, JSON.stringify({ owner, repo, branch }));
+            if (remember) {
+              localStorage.setItem(STORAGE_GH_TOKEN_LOCAL, token);
+              sessionStorage.removeItem(STORAGE_GH_TOKEN_SESSION);
+            } else {
+              sessionStorage.setItem(STORAGE_GH_TOKEN_SESSION, token);
+              localStorage.removeItem(STORAGE_GH_TOKEN_LOCAL);
+            }
+          }
+          document.getElementById('ghTokenInput').value = '';
         } catch (err) {
-          state.gh.token = '';
+          clearAllTokens();
           errEl.textContent = err.message || 'Ошибка входа в GitHub.';
           errEl.classList.remove('hidden');
         } finally {
@@ -2160,18 +2598,16 @@
         }
       });
 
-      // Выход
       async function doLogout(openAuthAfter = false) {
-        state.gh.token = '';
-        localStorage.removeItem(STORAGE_GH_TOKEN_LOCAL);
-        sessionStorage.removeItem(STORAGE_GH_TOKEN_SESSION);
-        sessionStorage.removeItem(STORAGE_GH_OAUTH_TOKEN);
+        clearAllTokens();
         if (state.fb.auth && state.fb.user) {
           try { const fb = await loadFirebaseSdk(); await fb.signOut(state.fb.auth); } catch {}
         }
+        state.fb.user = null;
         state.authenticated = false;
         state.currentProfile = null;
         state.deniedProfile = null;
+        state.authMethod = '';
         markDirty(false);
         toast(openAuthAfter ? 'Вы вышли. Выберите другой аккаунт GitHub.' : 'Вы вышли. Токен удалён с устройства.');
         updateAdminUiState();
@@ -2180,7 +2616,6 @@
       document.getElementById('accLogoutBtn').addEventListener('click', () => doLogout(false));
       document.getElementById('accSwitchAccountBtn').addEventListener('click', () => doLogout(true));
 
-      // Вкладки админки
       document.querySelectorAll('.admin-tab').forEach(tab => {
         tab.addEventListener('click', () => {
           document.querySelectorAll('.admin-tab').forEach(t => {
@@ -2198,49 +2633,101 @@
 
       /* --- Вкладка 3: Аккаунты GitHub --- */
       function parseGithubUsernameInput(raw) {
-        return String(raw || '').trim()
+        const cleaned = String(raw || '').trim()
           .replace(/^https?:\/\/github\.com\//i, '')
           .replace(/^@/, '')
           .split('/')[0]
           .split('?')[0]
           .trim();
+        return isValidGithubUsername(cleaned) ? cleaned : '';
       }
 
+      /* F-05: передаём токен (если есть) и НЕ допускаем добавление непроверенных аккаунтов с id: null */
       async function lookupGithubUser(username) {
+        if (!isValidGithubUsername(username)) {
+          return { error: 'Некорректный формат GitHub-логина.' };
+        }
         try {
-          const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, {
-            headers: { 'Accept': 'application/vnd.github+json' },
-          });
+          const headers = { 'Accept': 'application/vnd.github+json' };
+          if (state.gh.token) headers['Authorization'] = `Bearer ${state.gh.token}`;
+          const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, { headers });
           if (res.status === 404) return { error: 'Пользователь GitHub не найден.' };
-          if (!res.ok) return { id: null, login: username, name: username, avatarUrl: '', unverified: true };
+          if (!res.ok) return { error: `GitHub API недоступен (код ${res.status}). Попробуйте чуть позже.` };
           const u = await res.json();
+          const id = Number(u.id);
+          if (!Number.isInteger(id) || id <= 0) {
+            return { error: 'Не удалось получить числовой ID пользователя GitHub.' };
+          }
           return {
-            id: Number(u.id) || null,
+            id,
             login: String(u.login || username),
             name: String(u.name || u.login || username),
-            avatarUrl: String(u.avatar_url || ''),
-            unverified: false,
+            avatarUrl: sanitizeUrl(u.avatar_url, true),
           };
         } catch {
-          return { id: null, login: username, name: username, avatarUrl: '', unverified: true };
+          return { error: 'Ошибка сети при проверке пользователя в GitHub API.' };
         }
       }
 
+      /* F-03: строгие правила Firestore — разделение owner/editor, валидация UID/ID и конкретный appId */
       function generateFirestoreRules() {
         const list = state.data.access?.allowedGithubAccounts || [];
-        const uids = list.map(a => a.firebaseUid).filter(Boolean).map(u => `'${u}'`).join(', ');
-        const ids = list.map(a => a.id).filter(Boolean).map(i => `'${i}'`).join(', ');
+        const uidRe = /^[a-zA-Z0-9_-]{1,128}$/;
+        const idRe = /^\d{1,20}$/;
+
+        const ownerUids = [];
+        const ownerIds = [];
+        const allUids = [];
+        const allIds = [];
+
+        for (const a of list) {
+          if (!a) continue;
+          const uid = typeof a.firebaseUid === 'string' && uidRe.test(a.firebaseUid) ? a.firebaseUid : '';
+          const idStr = a.id !== null && a.id !== undefined ? String(a.id) : '';
+          const validId = idRe.test(idStr) ? idStr : '';
+          if (uid) {
+            allUids.push(`'${uid}'`);
+            if (a.role === 'owner') ownerUids.push(`'${uid}'`);
+          }
+          if (validId) {
+            allIds.push(`'${validId}'`);
+            if (a.role === 'owner') ownerIds.push(`'${validId}'`);
+          }
+        }
+
+        const appId = getAppId();
+        const emptyWarning = (!ownerUids.length && !ownerIds.length)
+          ? '    // Внимание: сначала добавьте хотя бы одного владельца с проверенным GitHub ID.\n'
+          : '';
+
         return `rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function isAllowedEditor() {
+${emptyWarning}    function hasGithubIdentity(ids) {
+      return request.auth.token.firebase.identities['github.com'] != null &&
+             request.auth.token.firebase.identities['github.com'].hasAny(ids);
+    }
+    function isOwner() {
       return request.auth != null && (
-        request.auth.uid in [${uids}] ||
-        (request.auth.token.firebase.identities['github.com'] != null &&
-         request.auth.token.firebase.identities['github.com'].hasAny([${ids}]))
+        request.auth.uid in [${ownerUids.join(', ')}] ||
+        hasGithubIdentity([${ownerIds.join(', ')}])
       );
     }
-    match /artifacts/{appId}/public/data/{doc=**} {
+    function isAllowedEditor() {
+      return request.auth != null && (
+        request.auth.uid in [${allUids.join(', ')}] ||
+        hasGithubIdentity([${allIds.join(', ')}])
+      );
+    }
+    match /artifacts/${appId}/public/data/card_config/access {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+    match /artifacts/${appId}/public/data/card_config/main {
+      allow read: if true;
+      allow write: if isAllowedEditor();
+    }
+    match /artifacts/${appId}/public/data/card_media/{itemId} {
       allow read: if true;
       allow write: if isAllowedEditor();
     }
@@ -2250,6 +2737,7 @@ service cloud.firestore {
 
       function renderAccountsTab() {
         normalizeAccessData(state.data);
+        const owner = isCurrentUserOwner();
         const p = state.currentProfile || {};
         document.getElementById('accCurrentLogin').textContent = p.login ? `@${p.login}` : 'Не определено';
         document.getElementById('accCurrentRoleBadge').textContent = p.role === 'owner' ? 'Владелец' : 'Редактор';
@@ -2257,17 +2745,30 @@ service cloud.firestore {
         document.getElementById('accCurrentMeta').textContent = `ID: ${p.id || 'не проверен'}${p.firebaseUid ? ' · UID привязан' : ''}`;
         const av = document.getElementById('accCurrentAvatar');
         const fb = document.getElementById('accCurrentFallback');
-        if (p.avatarUrl) { av.src = p.avatarUrl; av.classList.remove('hidden'); fb.classList.add('hidden'); }
+        const safeAv = sanitizeUrl(p.avatarUrl, true);
+        if (safeAv) { av.src = safeAv; av.classList.remove('hidden'); fb.classList.add('hidden'); }
         else { av.classList.add('hidden'); fb.classList.remove('hidden'); }
 
+        document.getElementById('editorReadonlyNotice').classList.toggle('hidden', owner);
         document.getElementById('chkEnforceAllowlist').checked = Boolean(state.data.access.enforceAllowlist);
+        document.getElementById('chkEnforceAllowlist').disabled = !owner;
+        document.getElementById('addGhUserInput').disabled = !owner;
+        document.getElementById('addGhRoleSelect').disabled = !owner;
+        document.getElementById('addGhUserBtn').disabled = !owner;
+        document.getElementById('cfgRepoInput').disabled = !owner;
+        document.getElementById('cfgBranchInput').disabled = !owner;
+        document.getElementById('cfgMediaDirInput').disabled = !owner;
+        document.getElementById('checkRepoBtn').disabled = !owner;
+        document.getElementById('accFbConfigInput').disabled = !owner;
+        document.getElementById('accSaveFbConfigBtn').disabled = !owner;
 
         const repo = state.data.repo || {};
-        document.getElementById('cfgRepoInput').value = (repo.owner && repo.repo) ? `${repo.owner}/${repo.repo}` : '';
+        const validPair = isValidGithubSlug(repo.owner) && isValidGithubSlug(repo.repo);
+        document.getElementById('cfgRepoInput').value = validPair ? `${repo.owner}/${repo.repo}` : '';
         document.getElementById('cfgBranchInput').value = repo.branch || 'main';
-        document.getElementById('cfgMediaDirInput').value = repo.mediaDir || 'media';
-        document.getElementById('openCollaboratorsLink').href = (repo.owner && repo.repo)
-          ? `https://github.com/${repo.owner}/${repo.repo}/settings/access`
+        document.getElementById('cfgMediaDirInput').value = normalizeMediaDir(repo.mediaDir);
+        document.getElementById('openCollaboratorsLink').href = validPair
+          ? `https://github.com/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.repo)}/settings/access`
           : 'https://github.com';
 
         const fbCfg = state.fb.config || getGlobalFirebaseConfig();
@@ -2280,11 +2781,13 @@ service cloud.firestore {
           listEl.innerHTML = `<p class="text-xs text-taupe bg-paper border border-line rounded-xl p-3">Список пока пуст.</p>`;
           return;
         }
-        listEl.innerHTML = list.map((a, idx) => `
+        listEl.innerHTML = list.map((a, idx) => {
+          const itemAv = sanitizeUrl(a.avatarUrl, true);
+          return `
           <div class="bg-paper border border-line rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-9 h-9 rounded-full overflow-hidden border border-line bg-card flex-shrink-0 flex items-center justify-center">
-                ${a.avatarUrl ? `<img src="${escapeHtml(a.avatarUrl)}" class="w-full h-full object-cover" />` : `<span class="text-xs text-gold font-serif">${escapeHtml((a.login || '?')[0].toUpperCase())}</span>`}
+                ${itemAv ? `<img src="${escapeHtml(itemAv)}" class="w-full h-full object-cover" />` : `<span class="text-xs text-gold font-serif">${escapeHtml((a.login || '?')[0].toUpperCase())}</span>`}
               </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
@@ -2293,18 +2796,21 @@ service cloud.firestore {
                     ${a.role === 'owner' ? 'Владелец' : 'Редактор'}
                   </span>
                 </div>
-                <p class="text-[10px] text-taupe">ID: ${a.id ? escapeHtml(a.id) : 'не проверен'} · добавлен ${escapeHtml(a.addedAt || '—')}</p>
+                <p class="text-[10px] text-taupe">ID: ${a.id ? escapeHtml(a.id) : '⚠ не проверен'} · добавлен ${escapeHtml(a.addedAt || '—')}</p>
               </div>
             </div>
+            ${owner ? `
             <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
               <button type="button" data-accrep="${idx}" class="px-2.5 py-1 rounded-lg border border-line bg-card hover:border-gold text-ink">Заменить</button>
               ${a.role !== 'owner' ? `<button type="button" data-accown="${idx}" class="px-2.5 py-1 rounded-lg border border-line bg-card hover:border-gold text-taupe hover:text-ink">Сделать владельцем</button>` : ''}
               <button type="button" data-accdel="${idx}" class="px-2.5 py-1 rounded-lg border border-line bg-card text-red-700 hover:bg-red-50">Удалить</button>
-            </div>
+            </div>` : ''}
           </div>
-        `).join('');
+        `;
+        }).join('');
 
-        // Открытие модального окна замены аккаунта GitHub (вместо старого незакрытого prompt-обработчика)
+        if (!owner) return;
+
         listEl.querySelectorAll('[data-accrep]').forEach(btn => btn.addEventListener('click', () => {
           replaceAccountIdx = Number(btn.dataset.accrep);
           const inp = document.getElementById('replaceAccInput');
@@ -2338,21 +2844,23 @@ service cloud.firestore {
       }
 
       document.getElementById('chkEnforceAllowlist').addEventListener('change', (e) => {
+        if (!isCurrentUserOwner()) return;
         state.data.access.enforceAllowlist = e.target.checked;
         markDirty(true);
       });
 
       document.getElementById('addGhUserBtn').addEventListener('click', async () => {
+        if (!isCurrentUserOwner()) return;
         const inp = document.getElementById('addGhUserInput');
         const uname = parseGithubUsernameInput(inp.value);
-        if (!uname) return toast('Введите GitHub username', 'error');
+        if (!uname) return toast('Введите корректный GitHub username', 'error');
         const btn = document.getElementById('addGhUserBtn');
         btn.disabled = true; btn.textContent = 'Поиск...';
         try {
           const found = await lookupGithubUser(uname);
-          if (found.error) return toast(found.error, 'error');
+          if (found.error || !found.id) return toast(found.error || 'Не удалось проверить GitHub ID', 'error');
           const exists = state.data.access.allowedGithubAccounts.some(a =>
-            (found.id && a.id && Number(a.id) === Number(found.id)) || a.login.toLowerCase() === found.login.toLowerCase()
+            (a.id && Number(a.id) === Number(found.id)) || a.login.toLowerCase() === found.login.toLowerCase()
           );
           if (exists) return toast(`@${found.login} уже есть в списке`, 'error');
           state.data.access.allowedGithubAccounts.push({
@@ -2360,36 +2868,40 @@ service cloud.firestore {
             login: found.login,
             name: found.name,
             avatarUrl: found.avatarUrl,
-            role: document.getElementById('addGhRoleSelect').value,
+            role: document.getElementById('addGhRoleSelect').value === 'owner' ? 'owner' : 'editor',
             addedAt: new Date().toISOString().slice(0, 10),
             firebaseUid: '',
           });
           inp.value = '';
           markDirty(true);
           renderAccountsTab();
-          toast(found.unverified ? `Добавлен @${found.login} (ID не проверен из-за лимита API)` : `Добавлен @${found.login}`, 'success');
+          toast(`Добавлен @${found.login} (ID: ${found.id})`, 'success');
         } finally {
           btn.disabled = false; btn.textContent = 'Найти и добавить';
         }
       });
 
       document.getElementById('checkRepoBtn').addEventListener('click', async () => {
+        if (!isCurrentUserOwner()) return;
         const resEl = document.getElementById('checkRepoResult');
-        const raw = document.getElementById('cfgRepoInput').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
-        const [owner, repo] = raw.split('/');
+        const parsedRepo = parseRepoInput(document.getElementById('cfgRepoInput').value);
         const branch = document.getElementById('cfgBranchInput').value.trim() || 'main';
         const mediaDir = document.getElementById('cfgMediaDirInput').value.trim() || 'media';
-        if (!owner || !repo) return toast('Укажите репозиторий в формате owner/repo', 'error');
+        if (!parsedRepo) return toast('Укажите корректный репозиторий owner/repo', 'error');
+        if (!isValidBranchName(branch)) return toast('Некорректное имя ветки', 'error');
+        if (!isStrictMediaDir(mediaDir)) return toast('Папка медиа: только латиница, цифры, "_" и "-" (до 32 символов)', 'error');
+
+        const { owner, repo } = parsedRepo;
         resEl.textContent = 'Проверка...';
         try {
           state.gh.owner = owner; state.gh.repo = repo; state.gh.branch = branch; state.gh.mediaDir = mediaDir;
-          const info = await ghRequest(`/repos/${owner}/${repo}`);
+          const info = await ghRequest(`${buildRepoBase()}`);
           const canPush = Boolean(info.permissions && info.permissions.push);
           state.data.repo = { owner, repo, branch, mediaDir };
           markDirty(true);
-          resEl.textContent = canPush ? `✓ Репозиторий доступен (есть права записи)` : `⚠ Только чтение (нет прав push)`;
+          resEl.textContent = canPush ? '✓ Репозиторий доступен (есть права записи)' : '⚠ Только чтение (нет прав push)';
           resEl.className = canPush ? 'text-xs text-emerald-700' : 'text-xs text-amber-700';
-          document.getElementById('openCollaboratorsLink').href = `https://github.com/${owner}/${repo}/settings/access`;
+          document.getElementById('openCollaboratorsLink').href = `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/settings/access`;
         } catch (err) {
           resEl.textContent = err.message;
           resEl.className = 'text-xs text-red-700';
@@ -2397,16 +2909,17 @@ service cloud.firestore {
       });
 
       document.getElementById('accSaveFbConfigBtn').addEventListener('click', async () => {
+        if (!isCurrentUserOwner()) return;
         try {
-          const cfg = JSON.parse(document.getElementById('accFbConfigInput').value.trim());
+          const cfg = validateFirebaseConfig(JSON.parse(document.getElementById('accFbConfigInput').value.trim()));
           localStorage.setItem(STORAGE_FB_CONFIG, JSON.stringify(cfg));
           state.data.firebaseConfig = cfg;
           markDirty(true);
           await initFirebase(cfg);
           updateAdminUiState();
           toast('firebaseConfig обновлён', 'success');
-        } catch {
-          toast('Некорректный JSON', 'error');
+        } catch (err) {
+          toast(err.message || 'Некорректный JSON', 'error');
         }
       });
 
@@ -2436,7 +2949,6 @@ service cloud.firestore {
         }
       });
 
-      /* Модалка замены аккаунта GitHub (вместо prompt) */
       const replaceAccountModal = document.getElementById('replaceAccountModal');
       const closeReplaceAccModal = () => {
         replaceAccountIdx = null;
@@ -2446,15 +2958,14 @@ service cloud.firestore {
       document.getElementById('closeReplaceAccBtn').addEventListener('click', closeReplaceAccModal);
       document.getElementById('cancelReplaceAccBtn').addEventListener('click', closeReplaceAccModal);
       document.getElementById('saveReplaceAccBtn').addEventListener('click', async () => {
-        if (replaceAccountIdx === null) return closeReplaceAccModal();
-        const raw = document.getElementById('replaceAccInput').value;
-        const uname = parseGithubUsernameInput(raw);
+        if (!isCurrentUserOwner() || replaceAccountIdx === null) return closeReplaceAccModal();
+        const uname = parseGithubUsernameInput(document.getElementById('replaceAccInput').value);
         if (!uname) return toast('Некорректный логин', 'error');
         const btn = document.getElementById('saveReplaceAccBtn');
         btn.disabled = true; btn.textContent = 'Поиск...';
         try {
           const found = await lookupGithubUser(uname);
-          if (found.error) return toast(found.error, 'error');
+          if (found.error || !found.id) return toast(found.error || 'Не удалось проверить GitHub ID', 'error');
           state.data.access.allowedGithubAccounts[replaceAccountIdx] = {
             ...state.data.access.allowedGithubAccounts[replaceAccountIdx],
             id: found.id,
@@ -2486,17 +2997,22 @@ service cloud.firestore {
         document.getElementById('chkHideEmptyMonths').checked = Boolean(cfg.hideEmptyMonths);
         document.getElementById('chkShowQrBlock').checked = cfg.showQrBlock !== false;
 
+        const favPreset = cfg.faviconPreset || 'moon';
+        document.getElementById('selFaviconPreset').value = favPreset;
+        document.getElementById('inpFaviconUrl').value = cfg.faviconUrl || '';
+        document.getElementById('faviconCustomWrap').classList.toggle('hidden', favPreset !== 'custom');
+        applyFavicon();
+
         const list = document.getElementById('adminMonthsTextList');
         list.innerHTML = (cfg.months || DEFAULT_MONTHS).map((m, idx) => `
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-paper border border-line rounded-xl p-2.5">
             <span class="sm:col-span-1 font-serif text-gold text-lg text-center">${escapeHtml(m.key)}</span>
-            <input type="text" data-mname="${idx}" value="${escapeHtml(m.name)}" class="sm:col-span-3 rounded-lg border border-line bg-card px-2.5 py-1.5 text-sm focus:outline-none focus:border-gold" />
-            <input type="text" data-mquote="${idx}" value="${escapeHtml(m.quote || '')}" placeholder="Поэтичное описание..." class="sm:col-span-8 rounded-lg border border-line bg-card px-2.5 py-1.5 text-sm focus:outline-none focus:border-gold" />
+            <input type="text" data-mname="${escapeHtml(String(idx))}" value="${escapeHtml(m.name)}" class="sm:col-span-3 rounded-lg border border-line bg-card px-2.5 py-1.5 text-sm focus:outline-none focus:border-gold" />
+            <input type="text" data-mquote="${escapeHtml(String(idx))}" value="${escapeHtml(m.quote || '')}" placeholder="Поэтичное описание..." class="sm:col-span-8 rounded-lg border border-line bg-card px-2.5 py-1.5 text-sm focus:outline-none focus:border-gold" />
           </div>
         `).join('');
 
-        // Авто-отслеживание правок
-        document.querySelectorAll('#atab-texts input, #atab-texts textarea').forEach(el => {
+        document.querySelectorAll('#atab-texts input:not([type="file"]), #atab-texts textarea, #atab-texts select').forEach(el => {
           el.oninput = () => { syncTextsFromInputs(); markDirty(true); };
           el.onchange = () => { syncTextsFromInputs(); markDirty(true); };
         });
@@ -2513,19 +3029,54 @@ service cloud.firestore {
         cfg.footerYear = document.getElementById('inpFooterYear').value;
         cfg.hideEmptyMonths = document.getElementById('chkHideEmptyMonths').checked;
         cfg.showQrBlock = document.getElementById('chkShowQrBlock').checked;
-        document.querySelectorAll('[data-mname]').forEach(el => { cfg.months[Number(el.dataset.mname)].name = el.value; });
-        document.querySelectorAll('[data-mquote]').forEach(el => { cfg.months[Number(el.dataset.mquote)].quote = el.value; });
+        cfg.faviconPreset = document.getElementById('selFaviconPreset').value;
+        const rawFav = document.getElementById('inpFaviconUrl').value.trim();
+        cfg.faviconUrl = rawFav ? sanitizeUrl(rawFav) : '';
+        document.getElementById('faviconCustomWrap').classList.toggle('hidden', cfg.faviconPreset !== 'custom');
+        document.querySelectorAll('[data-mname]').forEach(el => {
+          const i = Number(el.dataset.mname);
+          if (cfg.months[i]) cfg.months[i].name = el.value;
+        });
+        document.querySelectorAll('[data-mquote]').forEach(el => {
+          const i = Number(el.dataset.mquote);
+          if (cfg.months[i]) cfg.months[i].quote = el.value;
+        });
         renderPublic();
       }
+
+      /* F-01: проверка magic bytes и для favicon */
+      document.getElementById('faviconFileUpload').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        e.target.value = '';
+        if (!file) return;
+        try {
+          const detected = await detectRealMediaType(file);
+          if (!detected || !ALLOWED_MEDIA[detected] || ALLOWED_MEDIA[detected].kind !== 'photo') {
+            throw new Error('Для иконки разрешены только изображения JPG, PNG, WebP или GIF.');
+          }
+          const dataUrl = await compressImage(file, 128, 0.9, 60 * 1024);
+          state.data.config.faviconPreset = 'custom';
+          state.data.config.faviconUrl = dataUrl;
+          document.getElementById('selFaviconPreset').value = 'custom';
+          document.getElementById('inpFaviconUrl').value = dataUrl;
+          document.getElementById('faviconCustomWrap').classList.remove('hidden');
+          applyFavicon();
+          markDirty(true);
+          toast('Иконка вкладки обновлена. Не забудьте нажать «Сохранить».', 'success');
+        } catch (err) {
+          toast(err.message || 'Не удалось загрузить иконку', 'error');
+        }
+      });
 
       /* --- Вкладка 2: Фото и видео --- */
       function renderAdminMonthPills() {
         const wrap = document.getElementById('adminMonthPills');
         const months = state.data.config.months || DEFAULT_MONTHS;
         wrap.innerHTML = months.map(m => {
-          const count = state.data.items.filter(x => Number(x.month) === Number(m.num)).length;
-          const active = Number(state.adminMonth) === Number(m.num);
-          return `<button type="button" data-am="${m.num}" class="flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs border transition-colors ${active ? 'bg-ink text-card border-ink' : 'bg-card text-taupe border-line hover:text-ink'}">
+          const mNum = Number(m.num);
+          const count = state.data.items.filter(x => Number(x.month) === mNum).length;
+          const active = Number(state.adminMonth) === mNum;
+          return `<button type="button" data-am="${escapeHtml(String(mNum))}" class="flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs border transition-colors ${active ? 'bg-ink text-card border-ink' : 'bg-card text-taupe border-line hover:text-ink'}">
             <span>${escapeHtml(m.short)}</span>
             <span class="px-1.5 py-0.2 rounded-full text-[10px] ${active ? 'bg-white/20 text-card' : 'bg-paper text-taupe'}">${count}</span>
           </button>`;
@@ -2551,7 +3102,7 @@ service cloud.firestore {
         }
 
         const monthsOpts = (state.data.config.months || DEFAULT_MONTHS)
-          .map(m => `<option value="${m.num}" ${Number(m.num) === Number(state.adminMonth) ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('');
+          .map(m => `<option value="${escapeHtml(String(Number(m.num)))}" ${Number(m.num) === Number(state.adminMonth) ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('');
 
         listEl.innerHTML = items.map((it, idx) => {
           const src = sanitizeUrl(it.src);
@@ -2585,7 +3136,6 @@ service cloud.firestore {
           `;
         }).join('');
 
-        // Слушатели
         listEl.querySelectorAll('[data-ecap]').forEach(el => el.addEventListener('change', () => {
           const it = state.data.items.find(x => x.id === el.dataset.ecap);
           if (it) { it.caption = el.value; onItemChanged(it); }
@@ -2632,14 +3182,19 @@ service cloud.firestore {
         renderPublicMonths();
       }
 
+      /* F-02: строгое удаление файла ТОЛЬКО внутри настроенной mediaDir без path traversal */
       async function deleteItemFlow(id) {
         const it = state.data.items.find(x => x.id === id);
         if (!it) return;
         const ok = await confirmDialog('Удалить элемент?', `«${it.caption || 'Без подписи'}» будет удалено из архива.`);
         if (!ok) return;
         try {
-          if (state.mode === 'github' && it.src && it.src.startsWith('./media/')) {
-            await ghDeleteFile(it.src.replace('./', ''), `Удаление ${it.src}`);
+          if (state.mode === 'github' && it.src) {
+            const mediaDir = normalizeMediaDir(state.data.repo?.mediaDir || state.gh.mediaDir);
+            const safePath = it.src.startsWith('./') ? normalizeSafeRepoPath(it.src, mediaDir) : null;
+            if (safePath) {
+              await ghDeleteFile(safePath, `Удаление ${safePath}`);
+            }
           } else if (state.mode === 'firebase') {
             await fbDeleteItem(id);
           }
@@ -2654,7 +3209,6 @@ service cloud.firestore {
         }
       }
 
-      // Очистка всех демо-примеров
       document.getElementById('clearDemoBtn').addEventListener('click', async () => {
         const demos = state.data.items.filter(x => x.demo);
         if (!demos.length) return toast('Демо-примеров уже нет.');
@@ -2671,19 +3225,27 @@ service cloud.firestore {
         toast('Демо-примеры удалены');
       });
 
-      // Загрузка файлов (с телефона / ПК / drag-and-drop)
+      /* F-01 & F-02: проверка magic bytes (запрет .html/.svg/.js) и строгая валидация пути */
       async function handleFilesUpload(files, replaceId = null) {
         if (!files || !files.length) return;
         const prog = document.getElementById('uploadProgressText');
         prog.classList.remove('hidden');
         const compress = document.getElementById('chkCompressPhotos').checked;
         const monthObj = (state.data.config.months || DEFAULT_MONTHS).find(m => Number(m.num) === Number(state.adminMonth)) || DEFAULT_MONTHS[0];
+        let uploadedCount = 0;
 
         try {
           for (let i = 0; i < files.length; i++) {
             const file = files[i];
-            prog.textContent = `Загрузка ${i + 1} из ${files.length}...`;
-            const isVideo = file.type.startsWith('video/');
+            prog.textContent = `Проверка и загрузка ${i + 1} из ${files.length}...`;
+
+            const detectedMime = await detectRealMediaType(file);
+            const meta = detectedMime ? ALLOWED_MEDIA[detectedMime] : null;
+            if (!meta) {
+              toast(`Файл «${file.name}» отклонён: разрешены только JPG, PNG, WebP, GIF, MP4, WebM, MOV.`, 'error');
+              continue;
+            }
+            const isVideo = meta.kind === 'video';
 
             if (isVideo && state.mode === 'firebase') {
               toast('В режиме Firebase тяжёлые видео лучше добавлять по ссылке (YouTube/mp4).', 'error');
@@ -2697,20 +3259,23 @@ service cloud.firestore {
             let finalSrc = '';
             if (state.mode === 'github') {
               let b64 = '';
-              if (!isVideo && compress) {
+              let ext = meta.ext;
+              if (!isVideo && compress && detectedMime !== 'image/gif') {
                 const dUrl = await compressImage(file, 1400, 0.82);
                 b64 = dataUrlToBase64(dUrl);
+                ext = 'jpg';
               } else {
                 const buf = await file.arrayBuffer();
                 b64 = arrayBufferToBase64(buf);
               }
-              const fname = safeFilename(file.name);
-              const mediaDir = (state.data.repo?.mediaDir || state.gh.mediaDir || 'media').replace(/^\/+|\/+$/g, '') || 'media';
-              const repoPath = `${mediaDir}/${monthObj.key}/${fname}`;
+              const fname = buildSafeFilename(ext);
+              const mediaDir = normalizeMediaDir(state.data.repo?.mediaDir || state.gh.mediaDir);
+              const repoPath = normalizeSafeRepoPath(`${mediaDir}/${monthObj.key}/${fname}`, mediaDir);
+              if (!repoPath) throw new Error('Некорректный путь загрузки.');
               await ghPutFile(repoPath, b64, `Добавлен файл ${fname}`);
               finalSrc = `./${repoPath}`;
             } else {
-              // Firebase: сжатие <= 220 КБ
+              if (isVideo) continue;
               finalSrc = await compressImage(file, 960, 0.78, 220 * 1024);
             }
 
@@ -2739,11 +3304,14 @@ service cloud.firestore {
               if (state.mode === 'firebase') await fbSaveItem(newItem);
               else markDirty(true);
             }
+            uploadedCount++;
           }
-          renderAdminMonthPills();
-          renderAdminMedia();
-          renderPublicMonths();
-          toast('Файлы успешно загружены!', 'success');
+          if (uploadedCount > 0) {
+            renderAdminMonthPills();
+            renderAdminMedia();
+            renderPublicMonths();
+            toast(`Загружено файлов: ${uploadedCount}!`, 'success');
+          }
         } catch (err) {
           toast(err.message || 'Ошибка загрузки', 'error');
         } finally {
@@ -2770,7 +3338,6 @@ service cloud.firestore {
         handleFilesUpload(Array.from(e.dataTransfer.files || []));
       });
 
-      // Модалка «Добавить по ссылке»
       const addUrlModal = document.getElementById('addUrlModal');
       document.getElementById('openAddUrlModalBtn').addEventListener('click', () => {
         addUrlModal.classList.remove('hidden'); addUrlModal.classList.add('flex');
@@ -2779,8 +3346,9 @@ service cloud.firestore {
       document.getElementById('closeUrlModalBtn').addEventListener('click', closeUrlModal);
       document.getElementById('cancelUrlModalBtn').addEventListener('click', closeUrlModal);
       document.getElementById('saveUrlModalBtn').addEventListener('click', async () => {
-        const url = document.getElementById('urlModalInput').value.trim();
-        if (!url || !sanitizeUrl(url)) return toast('Введите корректную ссылку (http/https)', 'error');
+        const rawUrl = document.getElementById('urlModalInput').value.trim();
+        const url = sanitizeUrl(rawUrl, true);
+        if (!url) return toast('Введите корректную HTTPS-ссылку (https://...)', 'error');
         let type = document.getElementById('urlModalType').value;
         if (type === 'auto') {
           type = (getYouTubeId(url) || /\.(mp4|webm|mov)(\?|$)/i.test(url)) ? 'video' : 'photo';
@@ -2813,7 +3381,6 @@ service cloud.firestore {
         toast('Добавлено!', 'success');
       });
 
-      // Кнопка «Сохранить» в плавающей полоске
       document.getElementById('saveAllBtn').addEventListener('click', async () => {
         const btn = document.getElementById('saveAllBtn');
         btn.disabled = true; btn.textContent = 'Сохранение...';
@@ -2827,19 +3394,21 @@ service cloud.firestore {
         }
       });
 
-      /* --- Вкладка 3: QR-код --- */
+      /* --- Вкладка 4: QR-код --- */
       function initAdminQrUrl() {
         const inp = document.getElementById('adminQrUrl');
         if (!inp.value) {
-          inp.value = (state.mode === 'github' && state.gh.owner && state.gh.repo)
-            ? `https://${state.gh.owner}.github.io/${state.gh.repo}/`
-            : window.location.href;
+          if (state.mode === 'github' && isValidGithubSlug(state.gh.owner) && isValidGithubSlug(state.gh.repo)) {
+            inp.value = `https://${state.gh.owner}.github.io/${state.gh.repo}/`;
+          } else {
+            inp.value = getCanonicalPageUrl();
+          }
         }
       }
       function renderAdminQr() {
         const box = document.getElementById('adminQrPreview');
         box.innerHTML = '';
-        const url = document.getElementById('adminQrUrl').value.trim() || window.location.href;
+        const url = document.getElementById('adminQrUrl').value.trim() || getCanonicalPageUrl();
         if (typeof QRCode === 'undefined') {
           box.innerHTML = `<span class="text-xs text-taupe text-center">Библиотека QR недоступна</span>`;
           return;
@@ -2875,13 +3444,14 @@ service cloud.firestore {
         toast('QR-код скачан (1024×1024 PNG)', 'success');
       });
 
-      /* --- Вкладка 4: Экспорт / Импорт data.json --- */
+      /* --- Экспорт / безопасный импорт (F-06: не перезаписывает access, repo и firebaseConfig) --- */
       document.getElementById('exportDataBtn').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
         a.download = 'data.json';
         a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
         toast('Бэкап data.json скачан');
       });
       document.getElementById('importDataInput').addEventListener('change', async (e) => {
@@ -2889,14 +3459,15 @@ service cloud.firestore {
         if (!file) return;
         try {
           const json = JSON.parse(await file.text());
-          if (!json.config || !Array.isArray(json.items)) throw new Error();
-          state.data = json;
+          if (!json || typeof json !== 'object' || !json.config || !Array.isArray(json.items)) throw new Error();
+          state.data.config = sanitizeConfig(json.config);
+          state.data.items = sanitizeItems(json.items);
           markDirty(true);
           renderPublic();
           populateAdminTexts();
           renderAdminMonthPills();
           renderAdminMedia();
-          toast('data.json импортирован. Не забудьте нажать «Сохранить изменения».', 'success');
+          toast('Импортированы тексты и карточки. Настройки доступа и репозитория сохранены. Нажмите «Сохранить».', 'success');
         } catch {
           toast('Некорректный файл data.json', 'error');
         }
@@ -2904,18 +3475,18 @@ service cloud.firestore {
       });
 
       /* =========================================================
-         11. ЗАПУСК ПРИЛОЖЕНИЯ
+         11. ЗАПУСК ПРИЛОЖЕНИЯ (F-04 & F-07)
          ========================================================= */
       async function boot() {
         try {
           await ghLoadPublicData();
           normalizeAccessData(state.data);
           state.savedSnapshot = JSON.stringify(state.data);
-          if (state.data.repo?.owner && state.data.repo?.repo) {
+          if (isValidGithubSlug(state.data.repo?.owner) && isValidGithubSlug(state.data.repo?.repo)) {
             state.gh.owner = state.data.repo.owner;
             state.gh.repo = state.data.repo.repo;
-            state.gh.branch = state.data.repo.branch || 'main';
-            state.gh.mediaDir = state.data.repo.mediaDir || 'media';
+            state.gh.branch = isValidBranchName(state.data.repo.branch) ? state.data.repo.branch : 'main';
+            state.gh.mediaDir = normalizeMediaDir(state.data.repo.mediaDir);
           }
 
           const fbCfg = getGlobalFirebaseConfig();
@@ -2923,17 +3494,35 @@ service cloud.firestore {
             await initFirebase(fbCfg);
           }
 
-          // Проверка сохранённого GitHub токена (если Firebase не выполнил OAuth-вход)
-          if (!state.authenticated) {
-            const savedToken = localStorage.getItem(STORAGE_GH_TOKEN_LOCAL) || sessionStorage.getItem(STORAGE_GH_TOKEN_SESSION) || sessionStorage.getItem(STORAGE_GH_OAUTH_TOKEN);
-            const savedMeta = JSON.parse(localStorage.getItem(STORAGE_GH_META) || 'null');
-            if (savedToken && savedMeta?.owner && savedMeta?.repo) {
-              state.gh = { ...savedMeta, mediaDir: state.data.repo?.mediaDir || 'media', token: savedToken };
+          // Восстанавливаем GitHub PAT только если пользователь не авторизован через Firebase
+          if (!state.authenticated && state.mode !== 'firebase') {
+            const patToken = localStorage.getItem(STORAGE_GH_TOKEN_LOCAL) || sessionStorage.getItem(STORAGE_GH_TOKEN_SESSION);
+            let savedMeta = null;
+            try { savedMeta = JSON.parse(localStorage.getItem(STORAGE_GH_META) || 'null'); } catch {}
+            if (patToken && savedMeta && isValidGithubSlug(savedMeta.owner) && isValidGithubSlug(savedMeta.repo)) {
+              const branch = isValidBranchName(savedMeta.branch) ? savedMeta.branch : 'main';
+              state.gh = {
+                owner: savedMeta.owner,
+                repo: savedMeta.repo,
+                branch,
+                mediaDir: normalizeMediaDir(state.data.repo?.mediaDir),
+                token: patToken,
+              };
               state.mode = 'github';
               try {
-                const profile = await fetchGithubUserProfile(savedToken);
-                await verifyAllowlistAndEnter(profile, sessionStorage.getItem(STORAGE_GH_OAUTH_TOKEN) ? 'oauth' : 'pat', true);
-              } catch {}
+                const profile = await fetchGithubUserProfile(patToken);
+                const repoInfo = await ghRequest(`${buildRepoBase()}`);
+                const hasPush = Boolean(repoInfo.permissions && repoInfo.permissions.push === true);
+                if (!hasPush) throw new Error('Нет прав push');
+                await ghSyncDataFromApi();
+                if (state.dataLoadStatus !== 'error') {
+                  await verifyAllowlistAndEnter(profile, 'pat', true);
+                }
+              } catch (err) {
+                if (err.status === 401 || err.status === 403 || String(err.message).includes('push')) {
+                  clearAllTokens();
+                }
+              }
             }
           }
         } catch (err) {

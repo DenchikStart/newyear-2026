@@ -155,19 +155,6 @@
       "order": 1
     },
     {
-      "id": "demo_2",
-      "month": 1,
-      "type": "video",
-      "src": "",
-      "date": "18 января",
-      "caption": "Вечерние огоньки и тихий снегопад",
-      "duration": "0:24",
-      "fav": false,
-      "demo": true,
-      "artVariant": 2,
-      "order": 2
-    },
-    {
       "id": "demo_3",
       "month": 2,
       "type": "photo",
@@ -993,7 +980,7 @@
       "src": "./media/11/1798815004433_zuxhrq.jpg",
       "date": "Ноябрь",
       "caption": "Красивое селфи 3 часть",
-      "fav": false,
+      "fav": true,
       "demo": false,
       "order": 5
     },
@@ -1172,6 +1159,153 @@
       "fav": false,
       "demo": false,
       "order": 21
+    },
+    {
+      "id": "m_1798816184809_mf3i",
+      "month": 11,
+      "type": "video",
+      "src": "https://youtu.be/Btlrmqggmi4?si=-7pUin2HsQ2vJZw_",
+      "duration": "",
+      "date": "Ноябрь",
+      "caption": "Тёплый момент",
+      "fav": false,
+      "demo": false,
+      "order": 22
+    },
+    {
+      "id": "m_1798816277521_incq",
+      "month": 11,
+      "type": "video",
+      "src": "https://youtu.be/ImuiIi3LwGc?si=vPghlrsGCSfQIfUx",
+      "duration": "",
+      "date": "Ноябрь",
+      "caption": "Девушка не девушка....🌼",
+      "fav": false,
+      "demo": false,
+      "order": 23
+    },
+    {
+      "id": "m_1798816306201_p9aw",
+      "month": 11,
+      "type": "video",
+      "src": "https://youtu.be/nE-Z2w9Nwhs?si=Txt6z-mqE_jIXZmU",
+      "duration": "",
+      "date": "Ноябрь",
+      "caption": "Поздний вечер 1 часть",
+      "fav": false,
+      "demo": false,
+      "order": 24
+    },
+    {
+      "id": "m_1798816314833_b3g6",
+      "month": 11,
+      "type": "video",
+      "src": "https://youtu.be/gKwgW9_DN2M?si=iuQe8gGLs6zKTSQN",
+      "duration": "",
+      "date": "Ноябрь",
+      "caption": "Поздний вечер 2 часть",
+      "fav": false,
+      "demo": false,
+      "order": 25
+    },
+    {
+      "id": "m_1798816362578_yguj",
+      "month": 12,
+      "type": "photo",
+      "src": "./media/12/1798816359877_byrvov.jpg",
+      "date": "Декабрь",
+      "caption": "Тёплый момент",
+      "fav": false,
+      "demo": false,
+      "order": 2
+    },
+    {
+      "id": "m_1798816365032_iib2",
+      "month": 12,
+      "type": "photo",
+      "src": "./media/12/1798816362621_f7crko.jpg",
+      "date": "Декабрь",
+      "caption": "Тёплый момент",
+      "fav": false,
+      "demo": false,
+      "order": 3
+    },
+    {
+      "id": "m_1798816367646_zfqm",
+      "month": 12,
+      "type": "photo",
+      "src": "./media/12/1798816365072_io0w57.jpg",
+      "date": "Декабрь",
+      "caption": "Тёплый момент",
+      "fav": false,
+      "demo": false,
+      "order": 4
+    },
+    {
+      "id": "m_1798816370091_kpx1",
+      "month": 12,
+      "type": "photo",
+      "src": "./media/12/1798816367694_bytut4.jpg",
+      "date": "Декабрь",
+      "caption": "Тёплый момент",
+      "fav": false,
+      "demo": false,
+      "order": 5
+    },
+    {
+      "id": "m_1798816372332_94xp",
+      "month": 12,
+      "type": "photo",
+      "src": "./media/12/1798816370123_0hc7hh.jpg",
+      "date": "Декабрь",
+      "caption": "Тёплый момент",
+      "fav": false,
+      "demo": false,
+      "order": 6
+    },
+    {
+      "id": "m_1798816374662_8z46",
+      "month": 12,
+      "type": "photo",
+      "src": "./media/12/1798816372394_1ds6ft.jpg",
+      "date": "Декабрь",
+      "caption": "Тёплый момент",
+      "fav": false,
+      "demo": false,
+      "order": 7
+    },
+    {
+      "id": "m_1798816376979_zi4v",
+      "month": 12,
+      "type": "photo",
+      "src": "./media/12/1798816374726_uxpydr.jpg",
+      "date": "Декабрь",
+      "caption": "Тёплый момент",
+      "fav": false,
+      "demo": false,
+      "order": 8
+    },
+    {
+      "id": "m_1798816379100_tfn9",
+      "month": 12,
+      "type": "photo",
+      "src": "./media/12/1798816377045_00jwrc.jpg",
+      "date": "Декабрь",
+      "caption": "Тёплый момент",
+      "fav": false,
+      "demo": false,
+      "order": 9
+    },
+    {
+      "id": "m_1798816381509_u965",
+      "month": 12,
+      "type": "photo",
+      "src": "./media/12/1798816379167_jnma9d.jpg",
+      "date": "Декабрь",
+      "caption": "Тёплый момент",
+      "fav": false,
+      "demo": false,
+      "order": 10
     }
   ]
 }

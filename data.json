@@ -780,6 +780,51 @@
       "fav": false,
       "demo": false,
       "order": 33
+    },
+    {
+      "id": "m_1798811197334_4ak3",
+      "month": 7,
+      "type": "photo",
+      "src": "./media/07/1798811192978_91atuo.jpg",
+      "date": "Июль",
+      "caption": "Переезд Жаз✌️",
+      "fav": false,
+      "demo": false,
+      "order": 2
+    },
+    {
+      "id": "m_1798811232536_z46t",
+      "month": 7,
+      "type": "photo",
+      "src": "./media/07/1798811229289_6f9n6b.jpg",
+      "date": "Июль",
+      "caption": "Переезд Жас✌️🥀",
+      "fav": false,
+      "demo": false,
+      "order": 3
+    },
+    {
+      "id": "m_1798811263423_0aio",
+      "month": 7,
+      "type": "photo",
+      "src": "./media/07/1798811260838_q3vzfc.jpg",
+      "date": "Июль",
+      "caption": "Вайб от Алматы.",
+      "fav": false,
+      "demo": false,
+      "order": 4
+    },
+    {
+      "id": "m_1798811521185_gxo5",
+      "month": 7,
+      "type": "video",
+      "src": "https://youtu.be/FbpCl9EAsp4?si=Z7bl7vjFFh7-Wv4K",
+      "duration": "",
+      "date": "Июль",
+      "caption": "Вечер после аттракционов",
+      "fav": false,
+      "demo": false,
+      "order": 5
     }
   ]
 }

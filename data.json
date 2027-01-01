@@ -880,6 +880,42 @@
       "fav": false,
       "demo": false,
       "order": 6
+    },
+    {
+      "id": "m_1798812592493_0vz4",
+      "month": 8,
+      "type": "video",
+      "src": "https://youtu.be/6Gq4toZLu2c?si=hSQJmIuM5-GICp31",
+      "duration": "",
+      "date": "Август",
+      "caption": "Introdusing work💅  Изнутри",
+      "fav": false,
+      "demo": false,
+      "order": 7
+    },
+    {
+      "id": "m_1798812633589_gwty",
+      "month": 8,
+      "type": "video",
+      "src": "https://youtu.be/opmpVnncdKM?si=RbiJtz6XTVTr1F4-",
+      "duration": "",
+      "date": "Август",
+      "caption": "Introdusing work💅  снаружи",
+      "fav": false,
+      "demo": false,
+      "order": 8
+    },
+    {
+      "id": "m_1798812680677_hra0",
+      "month": 8,
+      "type": "video",
+      "src": "https://youtu.be/GPrYT8eFIDE?si=ix01OnV2jlDoftri",
+      "duration": "",
+      "date": "Август",
+      "caption": "Пожар в жаркенте😞",
+      "fav": false,
+      "demo": false,
+      "order": 9
     }
   ]
 }

@@ -303,8 +303,8 @@
       "type": "photo",
       "src": "./media/03/1798805182241_ruhb01.jpg",
       "date": "Март",
-      "caption": "Тёплый момент",
-      "fav": false,
+      "caption": "Начало аттракционов 1 часть",
+      "fav": true,
       "demo": false,
       "order": 2
     },
@@ -314,8 +314,8 @@
       "type": "photo",
       "src": "./media/03/1798805195399_b2wqan.jpg",
       "date": "Март",
-      "caption": "Тёплый момент",
-      "fav": false,
+      "caption": "Начало аттракционов 2 часть",
+      "fav": true,
       "demo": false,
       "order": 3
     },
@@ -325,7 +325,7 @@
       "type": "photo",
       "src": "./media/03/1798805218598_bzxtfd.jpg",
       "date": "Март",
-      "caption": "Тёплый момент",
+      "caption": "Ресничками",
       "fav": true,
       "demo": false,
       "order": 4
@@ -336,8 +336,8 @@
       "type": "photo",
       "src": "./media/03/1798805233424_6phetx.jpg",
       "date": "Март",
-      "caption": "Тёплый момент",
-      "fav": false,
+      "caption": "Реснички",
+      "fav": true,
       "demo": false,
       "order": 5
     },

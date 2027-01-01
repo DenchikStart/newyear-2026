@@ -1214,7 +1214,7 @@
       "type": "photo",
       "src": "./media/12/1798816359877_byrvov.jpg",
       "date": "Декабрь",
-      "caption": "Тёплый момент",
+      "caption": "Пухляш.",
       "fav": false,
       "demo": false,
       "order": 2
@@ -1225,7 +1225,7 @@
       "type": "photo",
       "src": "./media/12/1798816362621_f7crko.jpg",
       "date": "Декабрь",
-      "caption": "Тёплый момент",
+      "caption": "reference 1 часть",
       "fav": false,
       "demo": false,
       "order": 3
@@ -1236,8 +1236,8 @@
       "type": "photo",
       "src": "./media/12/1798816365072_io0w57.jpg",
       "date": "Декабрь",
-      "caption": "Тёплый момент",
-      "fav": false,
+      "caption": "reference 2 часть",
+      "fav": true,
       "demo": false,
       "order": 4
     },
@@ -1247,7 +1247,7 @@
       "type": "photo",
       "src": "./media/12/1798816367694_bytut4.jpg",
       "date": "Декабрь",
-      "caption": "Тёплый момент",
+      "caption": "возле магазина",
       "fav": false,
       "demo": false,
       "order": 5
@@ -1258,7 +1258,7 @@
       "type": "photo",
       "src": "./media/12/1798816370123_0hc7hh.jpg",
       "date": "Декабрь",
-      "caption": "Тёплый момент",
+      "caption": "Укладка мечты",
       "fav": false,
       "demo": false,
       "order": 6
@@ -1269,10 +1269,10 @@
       "type": "photo",
       "src": "./media/12/1798816372394_1ds6ft.jpg",
       "date": "Декабрь",
-      "caption": "Тёплый момент",
+      "caption": "Работа не волк, волк - ходить, работа - ворк. )",
       "fav": false,
       "demo": false,
-      "order": 7
+      "order": 10
     },
     {
       "id": "m_1798816376979_zi4v",
@@ -1280,10 +1280,10 @@
       "type": "photo",
       "src": "./media/12/1798816374726_uxpydr.jpg",
       "date": "Декабрь",
-      "caption": "Тёплый момент",
+      "caption": "Посылаем систему образования ведь мы выше этого",
       "fav": false,
       "demo": false,
-      "order": 8
+      "order": 7
     },
     {
       "id": "m_1798816379100_tfn9",
@@ -1291,10 +1291,10 @@
       "type": "photo",
       "src": "./media/12/1798816377045_00jwrc.jpg",
       "date": "Декабрь",
-      "caption": "Тёплый момент",
+      "caption": "Умираем от экзаменов 1 часть",
       "fav": false,
       "demo": false,
-      "order": 9
+      "order": 8
     },
     {
       "id": "m_1798816381509_u965",
@@ -1302,10 +1302,94 @@
       "type": "photo",
       "src": "./media/12/1798816379167_jnma9d.jpg",
       "date": "Декабрь",
-      "caption": "Тёплый момент",
+      "caption": "Умираем от экзаменов 2 часть",
       "fav": false,
       "demo": false,
-      "order": 10
+      "order": 9
+    },
+    {
+      "id": "m_1798817287805_y96c",
+      "month": 12,
+      "type": "video",
+      "src": "https://youtu.be/LRJ7TaGujCc?si=CgEf24Tjbvp9HpHt",
+      "duration": "",
+      "date": "Декабрь",
+      "caption": "Элитный ЖК 1 часть",
+      "fav": false,
+      "demo": false,
+      "order": 11
+    },
+    {
+      "id": "m_1798817297557_jlkn",
+      "month": 12,
+      "type": "video",
+      "src": "https://youtu.be/jxLTJ-BCSpg?si=d97oPmLKhCsr8t10",
+      "duration": "",
+      "date": "Декабрь",
+      "caption": "Элитный ЖК 2 часть",
+      "fav": false,
+      "demo": false,
+      "order": 12
+    },
+    {
+      "id": "m_1798817307117_vq3c",
+      "month": 12,
+      "type": "video",
+      "src": "https://youtu.be/K_d-iQVcchQ?si=Oo1rcE7PvHKpjirw",
+      "duration": "",
+      "date": "Декабрь",
+      "caption": "Элитный ЖК 3 часть",
+      "fav": false,
+      "demo": false,
+      "order": 13
+    },
+    {
+      "id": "m_1798817319197_93vh",
+      "month": 12,
+      "type": "video",
+      "src": "https://youtu.be/-v31BU_vtQM?si=TfYZ4h8_NLJP-rgV",
+      "duration": "",
+      "date": "Декабрь",
+      "caption": "Элитный ЖК 4 часть",
+      "fav": false,
+      "demo": false,
+      "order": 14
+    },
+    {
+      "id": "m_1798817341405_b020",
+      "month": 12,
+      "type": "video",
+      "src": "https://youtu.be/q5z7U36GNP4?si=DXz_iVdM7E8ZjIcH",
+      "duration": "",
+      "date": "Декабрь",
+      "caption": "Элитный ЖК 5 часть",
+      "fav": false,
+      "demo": false,
+      "order": 15
+    },
+    {
+      "id": "m_1798817350301_wfht",
+      "month": 12,
+      "type": "video",
+      "src": "https://youtu.be/T2w_jAYb9tk?si=8g5cP80LwAu6FJS_",
+      "duration": "",
+      "date": "Декабрь",
+      "caption": "Нашёл гитару в общаге 🤩",
+      "fav": false,
+      "demo": false,
+      "order": 16
+    },
+    {
+      "id": "m_1798817367853_4l6q",
+      "month": 12,
+      "type": "video",
+      "src": "https://youtu.be/OWK7addPcPc?si=E0V4eKP_4_CHSP5A",
+      "duration": "",
+      "date": "Декабрь",
+      "caption": "Поздравление с новым годом🎄",
+      "fav": false,
+      "demo": false,
+      "order": 17
     }
   ]
 }

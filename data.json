@@ -825,6 +825,61 @@
       "fav": false,
       "demo": false,
       "order": 5
+    },
+    {
+      "id": "m_1798811919453_1y3o",
+      "month": 8,
+      "type": "photo",
+      "src": "./media/08/1798811916951_s9gaiy.jpg",
+      "date": "Август",
+      "caption": "Вайб от геншина❤️‍🩹 1 часть",
+      "fav": false,
+      "demo": false,
+      "order": 2
+    },
+    {
+      "id": "m_1798811962809_v89o",
+      "month": 8,
+      "type": "photo",
+      "src": "./media/08/1798811959918_6d6lyy.jpg",
+      "date": "Август",
+      "caption": "Твоя работа😩 1 часть (уставшая эмодзи тип)",
+      "fav": false,
+      "demo": false,
+      "order": 4
+    },
+    {
+      "id": "m_1798811983493_cvvh",
+      "month": 8,
+      "type": "photo",
+      "src": "./media/08/1798811980727_jypazr.jpg",
+      "date": "Август",
+      "caption": "Вайб от геншина❤️‍🩹 2 часть",
+      "fav": false,
+      "demo": false,
+      "order": 3
+    },
+    {
+      "id": "m_1798812053662_rfnc",
+      "month": 8,
+      "type": "photo",
+      "src": "./media/08/1798812051069_oj5fx5.jpg",
+      "date": "Август",
+      "caption": "Твоя работа😩 2 часть ",
+      "fav": false,
+      "demo": false,
+      "order": 5
+    },
+    {
+      "id": "m_1798812082528_pzkf",
+      "month": 8,
+      "type": "video",
+      "src": "./media/08/1798812080078_ud9hk8.mp4",
+      "date": "Август",
+      "caption": "Это мы🥰 кушаем",
+      "fav": false,
+      "demo": false,
+      "order": 6
     }
   ]
 }

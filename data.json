@@ -339,7 +339,7 @@
       "src": "./media/03/1798805218598_bzxtfd.jpg",
       "date": "Март",
       "caption": "Тёплый момент",
-      "fav": false,
+      "fav": true,
       "demo": false,
       "order": 4
     },
@@ -386,7 +386,7 @@
       "duration": "",
       "date": "Март",
       "caption": "Стрельба из лука 2 часть",
-      "fav": false,
+      "fav": true,
       "demo": false,
       "order": 8
     },
@@ -822,7 +822,7 @@
       "duration": "",
       "date": "Июль",
       "caption": "Вечер после аттракционов",
-      "fav": false,
+      "fav": true,
       "demo": false,
       "order": 5
     },
@@ -952,6 +952,226 @@
       "fav": false,
       "demo": false,
       "order": 4
+    },
+    {
+      "id": "m_1798814998940_rt2b",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798814995412_7c0loe.jpg",
+      "date": "Ноябрь",
+      "caption": "Параллельный я заказал себе телевизор (А мог бы мне)",
+      "fav": false,
+      "demo": false,
+      "order": 2
+    },
+    {
+      "id": "m_1798815001498_ssgc",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798814999006_88x1e0.jpg",
+      "date": "Ноябрь",
+      "caption": "Красивое селфи 1 часть",
+      "fav": false,
+      "demo": false,
+      "order": 3
+    },
+    {
+      "id": "m_1798815004368_qoha",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798815001574_xzv80y.jpg",
+      "date": "Ноябрь",
+      "caption": "Красивое селфи 2 часть",
+      "fav": false,
+      "demo": false,
+      "order": 4
+    },
+    {
+      "id": "m_1798815006825_hx0c",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798815004433_zuxhrq.jpg",
+      "date": "Ноябрь",
+      "caption": "Красивое селфи 3 часть",
+      "fav": false,
+      "demo": false,
+      "order": 5
+    },
+    {
+      "id": "m_1798815009590_dh7b",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798815006909_lo3qkj.jpg",
+      "date": "Ноябрь",
+      "caption": "Интересно, какой монстр на вкус будет🤔",
+      "fav": false,
+      "demo": false,
+      "order": 6
+    },
+    {
+      "id": "m_1798815012662_wypa",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798815009655_695lnu.jpg",
+      "date": "Ноябрь",
+      "caption": "Завал на работе часть 3 ",
+      "fav": false,
+      "demo": false,
+      "order": 7
+    },
+    {
+      "id": "m_1798815458253_m8dm",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798815454989_a3s9mm.jpg",
+      "date": "Ноябрь",
+      "caption": "Завал на работ 4 ",
+      "fav": false,
+      "demo": false,
+      "order": 8
+    },
+    {
+      "id": "m_1798815460332_rd89",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798815458304_7dxgy5.jpg",
+      "date": "Ноябрь",
+      "caption": "Извините❌️ Извиняйтесь✅",
+      "fav": false,
+      "demo": false,
+      "order": 9
+    },
+    {
+      "id": "m_1798815462664_5sri",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798815460371_wbn8fb.jpg",
+      "date": "Ноябрь",
+      "caption": "Подарок всегда вкуснее😋",
+      "fav": false,
+      "demo": false,
+      "order": 10
+    },
+    {
+      "id": "m_1798815464887_ei7t",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798815462692_nsyhw5.jpg",
+      "date": "Ноябрь",
+      "caption": "Интересно в таких удобно ходить?🤔",
+      "fav": false,
+      "demo": false,
+      "order": 11
+    },
+    {
+      "id": "m_1798815467383_czu7",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798815464948_hfbl7w.jpg",
+      "date": "Ноябрь",
+      "caption": "Барс!",
+      "fav": false,
+      "demo": false,
+      "order": 12
+    },
+    {
+      "id": "m_1798815469576_0sxj",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798815467421_4c9mvy.jpg",
+      "date": "Ноябрь",
+      "caption": "Грустный мем 1 часть",
+      "fav": false,
+      "demo": false,
+      "order": 13
+    },
+    {
+      "id": "m_1798815471741_jhvr",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798815469616_m1gu7y.jpg",
+      "date": "Ноябрь",
+      "caption": "Грустный мем 2 часть",
+      "fav": false,
+      "demo": false,
+      "order": 14
+    },
+    {
+      "id": "m_1798815473957_axgn",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798815471773_zhizhu.jpg",
+      "date": "Ноябрь",
+      "caption": "Грустный мем 3 часть",
+      "fav": false,
+      "demo": false,
+      "order": 15
+    },
+    {
+      "id": "m_1798815475950_5v4m",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798815474000_tvcot7.jpg",
+      "date": "Ноябрь",
+      "caption": "Грустный мем 4 часть",
+      "fav": false,
+      "demo": false,
+      "order": 16
+    },
+    {
+      "id": "m_1798815478280_ibhj",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798815475996_0s6cer.jpg",
+      "date": "Ноябрь",
+      "caption": "тут я всплакнул 5 часть кульминация",
+      "fav": false,
+      "demo": false,
+      "order": 17
+    },
+    {
+      "id": "m_1798815480653_mzfv",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798815478317_dpt6ve.jpg",
+      "date": "Ноябрь",
+      "caption": "Закат в такси",
+      "fav": false,
+      "demo": false,
+      "order": 18
+    },
+    {
+      "id": "m_1798815482649_5j1g",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798815480668_jpgom7.jpg",
+      "date": "Ноябрь",
+      "caption": "Просто смешная картинка",
+      "fav": false,
+      "demo": false,
+      "order": 19
+    },
+    {
+      "id": "m_1798815485046_hsjo",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798815482687_xjcmjg.jpg",
+      "date": "Ноябрь",
+      "caption": "ИИ тронул Жаз",
+      "fav": false,
+      "demo": false,
+      "order": 20
+    },
+    {
+      "id": "m_1798815487489_j5r2",
+      "month": 11,
+      "type": "photo",
+      "src": "./media/11/1798815485059_xz6g2x.jpg",
+      "date": "Ноябрь",
+      "caption": "Моя реакция на это",
+      "fav": false,
+      "demo": false,
+      "order": 21
     }
   ]
 }
